@@ -14,8 +14,12 @@ page_header("📊", "THE FINDING", "An Apparent Legacy Effect, Tested Against Ra
 
 
 def load(name):
-    with open(os.path.join(PROJECT_ROOT, "outputs", "robustness", name), encoding="utf-8") as f:
+    with open(os.path.join(PROJECT_ROOT, "outputs", RESULTS_DIR, name), encoding="utf-8") as f:
         return json.load(f)
+
+
+# v2.2 main results (corrected site layer): walking network and services extended 2 km beyond the city boundary
+RESULTS_DIR = "robustness_buffer2km"
 
 
 rob, pop = load("robustness_results.json"), load("population_results.json")
@@ -50,10 +54,10 @@ card(card_body(
     f"comparison. <strong>{pct(A['share_null_d_positive'])}</strong> of random sets show the same 'reversed' pattern, "
     f"and <strong>{pct(A['share_null_d_ge_observed'])}</strong> reach an effect at least as large as the real sites. "
     "Low-access streets sit at the low-density edge of the city, so almost any set of points inside the "
-    "built-up area looks 'close to good access'.",
+    "built-up area looks 'close to good access'. The real sites do no better than the average random set.",
     large=True,
 ))
-img = os.path.join(PROJECT_ROOT, "outputs", "robustness", "null_model.png")
+img = os.path.join(PROJECT_ROOT, "outputs", RESULTS_DIR, "null_model.png")
 if os.path.exists(img):
     st.image(img, use_container_width=True,
              caption="Cohen's d for 1,000 random site sets (bars) versus the real historical sites (line)")
@@ -71,11 +75,12 @@ card(card_body(
     "Using the Zensus 2022 100 m population grid, the real sites are compared with random populated "
     "locations. Random sets reach the real effect "
     f"{pct(P['points_only']['share_null_d_ge_observed'])} (point services) and "
-    f"{pct(P['all_services']['share_null_d_ge_observed'])} (all services) of the time. Neither comes close to "
-    "the 95% line that was fixed in advance.",
+    f"{pct(P['all_services']['share_null_d_ge_observed'])} (all services) of the time. Neither passes the 95% line "
+    "that was fixed before this analysis. With only 17 sites, the test cannot rule out a moderate effect, "
+    "but it shows no mining-specific one.",
     large=True,
 ))
-img = os.path.join(PROJECT_ROOT, "outputs", "robustness", "null_model_population.png")
+img = os.path.join(PROJECT_ROOT, "outputs", RESULTS_DIR, "null_model_population.png")
 if os.path.exists(img):
     st.image(img, use_container_width=True, caption="Population-weighted null model, both cities")
 
@@ -84,14 +89,17 @@ st.markdown("<h3>What this means</h3>", unsafe_allow_html=True)
 card(
     kicker("Answer to the research question")
     + card_body(
-        "The coal-mining sites are <strong>not</strong> associated with walking access beyond what general "
-        "urban form explains. The apparent legacy signal is real as a description but not specific to mining. "
-        "What does distinguish the gaps is settlement age: residents of areas built up after 1975 are much "
-        "more often without access. See <strong>Robustness: Both Cities &amp; Settlement Age</strong>.",
+        "Under the test fixed in advance, the coal-mining sites are <strong>not</strong> shown to be associated "
+        "with walking access beyond what general urban form explains. "
+        "The apparent legacy signal is real as a description but not specific to mining. Settlement age "
+        "distinguishes the gaps in part: residents of areas built up after 1975 are more often without access, "
+        "although most residents without access live in older areas. See "
+        "<strong>Robustness: Both Cities &amp; Settlement Age</strong>.",
         large=True,
     ),
     dark=True,
 )
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE v2.0 — numbers read from outputs/robustness/*.json")
+footer_caption("GHOST INFRASTRUCTURE v2.2 — numbers read from outputs/robustness_buffer2km/*.json "
+               "(walking network and services extended 2 km beyond the city boundary)")

@@ -1,0 +1,66 @@
+{
+  "bochum": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/bochum_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/bochum_essential_services_buffer2km.gpkg",
+    "n_cells": 6924,
+    "n_cells_classifiable": 6874,
+    "n_cells_excluded_no_builtup_2020": 50,
+    "residents_excluded": 418,
+    "pct_residents_in_post1975_cells": 11.78,
+    "points_only": {
+      "residents_pre1975": 311625,
+      "pct_without_access_pre1975": 9.49,
+      "residents_post1975": 41618,
+      "pct_without_access_post1975": 20.71,
+      "coef_post1975": -0.21844241806174142,
+      "p_post1975": 3.498508219995703e-40,
+      "coef_hist": 0.0002563402365927898,
+      "p_hist": 1.735571580313809e-242,
+      "odds_ratio_post1975": 0.804
+    },
+    "all_services": {
+      "residents_pre1975": 311625,
+      "pct_without_access_pre1975": 1.27,
+      "residents_post1975": 41618,
+      "pct_without_access_post1975": 4.09,
+      "coef_post1975": -0.24543675766820297,
+      "p_post1975": 1.47519613162829e-12,
+      "coef_hist": -0.00033336662540171423,
+      "p_hist": 2.106413748151703e-113,
+      "odds_ratio_post1975": 0.782
+    }
+  },
+  "essen": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/essen_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/essen_essential_services_buffer2km.gpkg",
+    "n_cells": 9755,
+    "n_cells_classifiable": 9686,
+    "n_cells_excluded_no_builtup_2020": 69,
+    "residents_excluded": 384,
+    "pct_residents_in_post1975_cells": 12.86,
+    "points_only": {
+      "residents_pre1975": 497286,
+      "pct_without_access_pre1975": 4.1,
+      "residents_post1975": 73361,
+      "pct_without_access_post1975": 13.23,
+      "coef_post1975": -0.09901390515405044,
+      "p_post1975": 5.61201078376225e-09,
+      "coef_hist": 2.4893371488598127e-05,
+      "p_hist": 9.751887947894375e-09,
+      "odds_ratio_post1975": 0.906
+    },
+    "all_services": {
+      "residents_pre1975": 497286,
+      "pct_without_access_pre1975": 0.3,
+      "residents_post1975": 73361,
+      "pct_without_access_post1975": 2.63,
+      "coef_post1975": -1.0335613344983023,
+      "p_post1975": 1.4547117962010223e-127,
+      "coef_hist": -9.38093708866221e-05,
+      "p_hist": 7.264276052391847e-15,
+      "odds_ratio_post1975": 0.356
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "buffer_m": 2000,
+  "osmnx_version": "2.1.1",
+  "tags": {
+    "amenity": [
+      "hospital",
+      "clinic",
+      "pharmacy",
+      "school",
+      "kindergarten"
+    ],
+    "shop": [
+      "supermarket",
+      "convenience"
+    ],
+    "leisure": [
+      "park"
+    ]
+  },
+  "cities": {
+    "bochum": {
+      "nodes": 112977,
+      "edges": 279420,
+      "network_downloaded_utc": "2026-12-16T17:50:45+00:00",
+      "network_overpass_url": "https://overpass-api.de/api",
+      "service_features": 1435,
+      "service_points": 426,
+      "services_downloaded_utc": "2026-12-16T17:52:23+00:00",
+      "services_overpass_url": "https://overpass-api.de/api"
+    },
+    "essen": {
+      "nodes": 103877,
+      "edges": 269270,
+      "network_downloaded_utc": "2026-12-16T17:56:19+00:00",
+      "network_overpass_url": "https://overpass-api.de/api",
+      "service_features": 1913,
+      "service_points": 497,
+      "services_downloaded_utc": "2026-12-16T17:58:09+00:00",
+      "services_overpass_url": "https://overpass-api.de/api"
+    }
+  }
+}

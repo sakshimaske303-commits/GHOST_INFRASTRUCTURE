@@ -3,11 +3,11 @@
 **Sakshi D. Maske**
 Independent Geospatial Researcher
 
-*Version 2.0 (October 2026). This version replaces v1.1 after a full internal review; Section 9 lists what changed and why.*
+*Version 2.2 (December 2026). This version replaces v2.1; Section 9 lists what changed and why.*
 
 ## Abstract
 
-Cities of the Ruhr were built around coal mines and workers' housing colonies, and it is often assumed that this industrial past still shapes which neighbourhoods are well served today. This study asks a single question: is present-day 15-minute walking access in Bochum and Essen associated with the location of historical coal-mining sites, beyond what general urban form explains? Seventeen major mine and colony sites in Bochum and eight in Essen were compiled from documentary sources. Walking access to essential services was modelled on the full OpenStreetMap pedestrian network (69,393 and 72,027 nodes). Residents were counted from the Zensus 2022 100 m grid, and settlement age was taken from the satellite-derived GHSL built-up surface for 1975 and 2020. A naive comparison suggests a strong "legacy" effect: street nodes without access lie farther from the historical sites (Cohen's d = 0.589 in Bochum). However, a null model shows that 1,000 random sets of 17 locations drawn from the same street network reproduce an effect at least this large 22.5% of the time (83.1% in Essen). Once access is measured for residents rather than street nodes, the real sites are not distinguishable from random built-up locations in either city, under either service definition. The apparent legacy signal is therefore best explained by general urban form: almost any location inside the built-up area is close to well-served streets, while gaps sit at the low-density edge. What does distinguish the gaps is settlement age. Residents of areas first built up after 1975 are two to eight times more likely to lack 15-minute access than residents of older areas, in both cities. With all mapped services counted, only 2.1% of Bochum's and 0.69% of Essen's residents lack such access. The study shows why claims of industrial legacy need a null model and a population-based outcome before they are accepted.
+Cities of the Ruhr were built around coal mines and workers' housing colonies, and it is often assumed that this industrial past still shapes which neighbourhoods are well served today. This study asks a single question: is present-day 15-minute walking access in Bochum and Essen associated with the location of historical coal-mining sites, beyond what general urban form explains? Seventeen major mine and colony sites in Bochum and eight in Essen were compiled from documentary sources and checked one by one against heritage records. Walking access to essential services was modelled on the OpenStreetMap pedestrian network for the 69,393 and 72,027 street nodes inside the two cities, with the network and services extended 2 km beyond each city boundary so that walks can reach services in neighbouring towns. Residents were counted from the Zensus 2022 100 m grid, and settlement age was taken from the satellite-derived GHSL built-up surface for 1975 and 2020. A naive comparison suggests a "legacy" effect. Street nodes without access lie farther from the historical sites (Cohen's d = 0.343 in Bochum and 0.335 in Essen). However, a null model shows that random sets of the same number of locations (17 in Bochum, 8 in Essen), drawn 1,000 times from the same street network, reproduce an effect at least this large 57.8% of the time in Bochum and 83.7% in Essen. The real sites do not pass the pre-set 95% threshold in either city, under either service definition, for street nodes or for residents. The apparent legacy signal is therefore consistent with general urban form: almost any location inside the built-up area is close to well-served streets, while gaps are more common at the low-density edge. Settlement age does distinguish the gaps in part. Residents of areas first built up after 1975 are two to nine times more likely to lack 15-minute access than residents of older areas, in both cities. Because most people live in older areas, however, most residents without access (68–77% in three of the four cases) still live in areas built up before 1975. With all mapped services counted, only 1.6% of Bochum's and 0.62% of Essen's residents lack such access. A fact audit of the site layer also showed how fragile such a signal is. Two misplaced colony points in an earlier version had made the Bochum result look close to the threshold. The study shows why claims of industrial legacy need checked site data, a null model and a population-based outcome before they are accepted.
 
 **Keywords:** 15-minute city; walking accessibility; path dependence; historical GIS; null model; Monte Carlo; GHSL; Zensus 2022; Ruhr
 
@@ -30,7 +30,7 @@ Two hypotheses follow:
 
 The contribution is twofold. Substantively, the study tests an industrial-legacy claim for walking access in two Ruhr cities with a design that can reject it. Methodologically, it shows how much an apparent legacy effect depends on three choices that are often left implicit: the comparison set (a random-location null model rather than a simple group comparison), the unit of analysis (residents rather than street-network nodes), and the measurement of services. It also adds an Earth-observation layer (GHSL) to locate where access gaps actually are.
 
-The decision rules for interpreting the results (Section 3.8) were fixed before the population-weighted and settlement-age analyses were run.
+The decision rule for interpreting the results (Section 3.8) was fixed before the population-weighted and settlement-age analyses were run.
 
 ## 2. Background
 
@@ -60,28 +60,34 @@ Bochum (about 354,000 residents in the Zensus 2022 grid used here) and Essen (ab
   <img src="outputs/plots/study_area_bochum.png" width="600">
 </p>
 
-**Figure 1.** Bochum, the primary study area (administrative boundary, GADM v4.1).
+**Figure 1.** Bochum, the primary study area, with its neighbouring cities and the 2 km buffer within which the walking network and services were downloaded (boundaries: GADM v4.1).
 
 ### 3.2 Historical sites
 
-For Bochum, 13 major coal mines and 4 worker colonies were compiled: mine coordinates from Mindat.org, and colony coordinates from Wikipedia, the Route Industriekultur and ruhr-bauten.de. For Essen, 4 mines and 4 colonies were compiled from KuLaDig (the North Rhine-Westphalia cultural-heritage information system) and German Wikipedia. Only large, well-documented sites were included. Smaller operations in the cities' full mining registers (several hundred in Bochum and around 1,700 mining-related locations in Essen) were not. Sites are represented as points. They were not digitized from georeferenced historical maps.
+The site layer is a defined subset, not a full register. Bochum had about 287 collieries over its history, most of them small adit mines. The study uses the 13 large deep-mining collieries and 4 colliery housing estates (Zechensiedlungen) in Bochum that are documented in the regional and municipal heritage record, the Route Industriekultur of the Regionalverband Ruhr (Themenroute 29) and the monument list of the City of Bochum. For Essen, 4 collieries and 4 estates were compiled in the same way from KuLaDig (the North Rhine-Westphalia cultural-heritage information system) and German Wikipedia. Each site is one point. For a colliery it is one shaft of the main shaft complex, and for an estate it is a point inside the estate. Sites were not digitized from georeferenced historical maps.
+
+Every site was checked against these sources and against the German Wikipedia articles on each colliery, which cite Huske (2006). A point within 500 m of the documented location was accepted. Two Bochum estates were further away and were corrected: Kolonie Hannover by 1.29 km and Siedlung Am Schamberge by 2.06 km. Five dates and several names were also corrected. The full audit, with a source for every site, is in `data/historical_maps/SITE_AUDIT.md`. The last colliery in the pre-1975 city of Bochum, Zeche Hannover, closed in 1973. Zeche Holland in Wattenscheid closed in 1974, and Wattenscheid became part of Bochum in 1975.
 
 <p align="center">
   <img src="outputs/plots/historical_geography.png" width="600">
 </p>
 
-**Figure 2.** The 13 coal mines and 4 worker colonies in Bochum, plotted as points on the current city boundary.
+**Figure 2.** The 13 coal mines and 4 worker colonies in Bochum, plotted as points on the current city boundary. The inset shows Hordel, where Zeche Hannover and the Am Rübenkamp houses lie 49 m apart.
 
 ### 3.3 Street network and services
 
-The pedestrian networks were downloaded from OpenStreetMap with OSMnx (Boeing, 2017): Bochum on 18 July 2026 (69,393 nodes, 169,668 edges) and Essen on 13 August 2026 (72,027 nodes, 188,198 edges). Each network forms a single connected component. Essential services were requested in eight categories: hospitals, clinics, pharmacies, schools, kindergartens, supermarkets, convenience stores and parks. Two service definitions are used throughout:
+The pedestrian networks were downloaded from OpenStreetMap with OSMnx (Boeing, 2017). The units of analysis are the street nodes inside each city, taken from the city networks downloaded for v1: Bochum on 18 July 2026 (69,393 nodes, 169,668 edges) and Essen on 13 August 2026 (72,027 nodes, 188,198 edges).
 
-- **Point services** (the definition of v1): only features mapped as points. This is 248 of 786 features in Bochum and 366 of 1,410 in Essen. In Bochum, every hospital and every park, and most schools, are mapped as polygons, so they are absent from this definition.
+Bochum and Essen lie in a continuous urban region, so a network that stops at the city boundary cuts off services that residents near the boundary can reach on foot in the neighbouring town. Accessibility is therefore computed on a second download, made on 16 December 2026, that covers each city boundary buffered by 2 km: 112,977 nodes and 279,420 edges for Bochum, and 103,877 nodes and 269,270 edges for Essen. The buffer is wider than one 15-minute walk (1,125 m), so every service that an in-city node can reach is included. Of the in-city nodes, 69,046 (Bochum) and 71,727 (Essen) were matched to the buffered network by their OpenStreetMap identifier. The remaining 347 and 300 nodes, whose identifiers differ between the two downloads, take the nearest node of the buffered network. Results with the boundary-clipped network of v2.0 are reported as a sensitivity check (Section 4.8).
+
+Essential services were requested in eight categories: hospitals, clinics, pharmacies, schools, kindergartens, supermarkets, convenience stores and parks. The buffered download contains 1,435 features in and around Bochum (426 mapped as points) and 1,913 in and around Essen (497 points). Inside the city boundaries, 784 and 1,417 features were found, almost the same as in the summer 2026 downloads (786 and 1,410). Two service definitions are used throughout:
+
+- **Point services** (the definition of v1): only features mapped as points. In the summer download this was 248 of 786 features in Bochum and 366 of 1,410 in Essen. In Bochum, every hospital and every park, and most schools, are mapped as polygons, so they are absent from this definition.
 - **All services:** every feature, with polygons represented by their centroid.
 
 ### 3.4 Accessibility
 
-Each service is snapped to its nearest network node. A multi-source shortest-path search then marks every node within 1,125 m of network distance of at least one service (15 minutes at 75 m per minute). The outcome is binary: access or no access. Distances from each location to the nearest historical site and to the city centre are straight-line (Euclidean) distances in EPSG:32632. The centre is a point in central Bochum (7.2162°E, 51.4818°N, near the Rathaus) and Essen Hauptbahnhof.
+Each service is snapped to its nearest node of the buffered network. A multi-source shortest-path search then marks every node within 1,125 m of network distance of at least one service (15 minutes at 75 m per minute). The outcome is binary: access or no access. Distances from each location to the nearest historical site and to the city centre are straight-line (Euclidean) distances in EPSG:32632. The centre is a point in central Bochum (7.2162°E, 51.4818°N, near the Rathaus) and Essen Hauptbahnhof.
 
 ### 3.5 Population
 
@@ -98,42 +104,43 @@ Settlement age comes from GHSL GHS-BUILT-S R2023A (Pesaresi & Politis, 2023), wh
 3. **Urban-form controls and spatial dependence.** The regression adds distance to the city boundary and the number of street nodes within 500 m (an urban-density proxy), and the null model is applied to the resulting coefficient. A grid-cluster bootstrap with 2 km cells (999 resamples) and a leave-one-site-out check address spatial dependence and the influence of individual sites.
 4. **Service definition.** Analyses 1 and 2 are repeated with all services.
 5. **Population weighting.** For residents, population-weighted Cohen's d is computed, with a null model whose 1,000 random site sets are drawn from populated cells. A population-weighted logistic regression controls for distance to the centre and the number of residents within 500 m. Both service definitions are used.
-6. **Settlement age.** The share of residents without access is compared between pre- and post-1975 cells, and the post-1975 flag is added to the population-weighted regression.
+6. **Settlement age.** The share of residents without access is compared between pre- and post-1975 cells, and the post-1975 flag is added to the population-weighted regression. As a description, the residents without access are also split by settlement age and by distance to the city boundary.
+7. **City-boundary check.** Analyses 1 to 6 are repeated with the boundary-clipped network and services of v2.0.
 
-### 3.8 Decision rules (fixed in advance)
+### 3.8 Decision rule
 
-H1 is supported for a city only if the real sites beat at least 95% of random site sets, consistently across both service definitions **and** in the population-weighted analysis. Otherwise, the result is reported as "explained by general urban form" or as mixed. No analysis was added after the results were seen. The specification and its timeline are recorded in `DEFENSIBILITY_PLAN.md`.
+H1 is supported for a city only if the real sites beat at least 95% of random site sets, consistently across both service definitions **and** in the population-weighted analysis. Otherwise, the result is reported as "consistent with general urban form" or as mixed. The rule was written after the street-node analyses (1 to 4 in Section 3.7) had been run, when the one street-node result above the 95% line at that time (Bochum, all services, with the uncorrected site layer) was already known, and before the population-weighted and settlement-age analyses (5 and 6) were run. It has not been changed since. Version 2.1 corrected a measurement problem, the cut-off of the network at the city boundary (Section 3.3), and re-ran all analyses with the same specification and the same rule. Version 2.2 corrected the site layer after a fact audit (Section 3.2) and again re-ran all analyses with the same specification and rule. The timeline is recorded in the development log (`GI_Development_Log.md`, Entries 17 to 20).
 
 ### 3.9 Software and reproducibility
 
-The analysis uses Python with OSMnx, NetworkX, GeoPandas, SciPy and statsmodels (Seabold & Perktold, 2010); Local Moran's I in v1 used PySAL (Rey et al., 2022). All scripts, inputs and frozen outputs are in the project repository (`robustness_v2.py`, `robustness_v2_population.py`, `robustness_v2_settlement_age.py`).
+The analysis uses Python with OSMnx, NetworkX, GeoPandas, SciPy and statsmodels (Seabold & Perktold, 2010); Local Moran's I in v1 used PySAL (Rey et al., 2022). All scripts, inputs and frozen outputs are in the project repository: `download_network_buffered.py` (buffered network and services), `robustness_v2.py`, `robustness_v2_population.py`, `robustness_v2_settlement_age.py` and `robustness_v2_residents_breakdown.py`, each run with the `--buffered` option for the main results (outputs in `outputs/robustness_buffer2km/`) and without it for the boundary-clipped check (outputs in `outputs/robustness/`).
 
 ## 4. Results
 
 ### 4.1 Coverage: street nodes versus residents
 
-With point services, 85.8% of Bochum's street nodes and 88.5% of Essen's have 15-minute access. With all services, these figures rise to 96.7% and 97.7%. Counted for residents, the gaps are smaller still:
+With point services, 86.6% of Bochum's street nodes and 89.1% of Essen's have 15-minute access. With all services, these figures rise to 97.1% and 97.9%. Counted for residents, the gaps are smaller still:
 
 **Table 1.** Share of residents without 15-minute access.
 
 | | Bochum | Essen |
 |---|---|---|
-| Point services | 11.7% (41,521 residents) | 5.6% (32,228) |
-| All services | 2.1% (7,315) | 0.69% (3,958) |
+| Point services | 10.8% (38,311 residents) | 5.3% (30,290) |
+| All services | 1.6% (5,684) | 0.62% (3,535) |
 
-Many street nodes without access lie where few or no people live. The median distance to the city boundary is 1,064 m for nodes without access versus 1,925 m for nodes with access in Bochum. The median number of street nodes within 500 m is 244 versus 568.
+Many street nodes without access lie where few or no people live. In Bochum, the median distance to the city boundary is 1,140 m for nodes without access versus 1,909 m for nodes with access, and the median number of street nodes within 500 m is 253 versus 566.
 
 <p align="center">
   <img src="outputs/plots/ghost_infrastructure_overlay.png" width="650">
 </p>
 
-**Figure 3.** Bochum street nodes with (green) and without (red) 15-minute access to a point-mapped service, with the historical sites.
+**Figure 3.** Bochum street nodes with (green) and without (red) 15-minute access to a point-mapped service, with the historical sites. Access is computed on the walking network extended 2 km beyond the city boundary; 13.4% of street nodes lack access.
 
 ### 4.2 The naive comparison
 
-The v1 result is reproduced exactly. In Bochum, nodes without access lie on average 1,984 m from the nearest historical site, versus 1,450 m for nodes with access (Welch's t = 42.887, Cohen's d = 0.589). In Essen, the figures are 3,693 m versus 3,130 m (t = 24.732, d = 0.338). The direction holds at 10- and 20-minute thresholds in Bochum (d = 0.413 and 0.661).
+In Bochum, nodes without access lie on average 1,675 m from the nearest historical site, versus 1,409 m for nodes with access (Welch's t = 24.851, Cohen's d = 0.343). In Essen, the figures are 3,693 m versus 3,134 m (t = 23.395, d = 0.335).
 
-The regression coefficient for distance to the nearest site, controlling for distance to the centre, is -4.76e-4 per metre in Bochum. In Essen it is +1.14e-4, so there the sign reverses (distance to site and to centre correlate at r = 0.405 in Essen, versus 0.063 in Bochum). Taken at face value, the Bochum numbers look like strong evidence for an industrial legacy.
+The regression coefficient for distance to the nearest site, controlling for distance to the centre, is -3.51e-4 per metre in Bochum. In Essen it is +1.35e-4, so there the sign reverses. Taken at face value, the Bochum numbers look like evidence for an industrial legacy.
 
 ### 4.3 Null model: real sites versus random locations
 
@@ -141,29 +148,29 @@ The regression coefficient for distance to the nearest site, controlling for dis
 
 | | Bochum | Essen |
 |---|---|---|
-| Observed Cohen's d (point services) | 0.589 | 0.338 |
-| Mean d of random sets [5th–95th percentile] | 0.430 [0.080, 0.790] | 0.589 [0.082, 0.977] |
-| Random sets with a positive "reversed" effect | 98.1% | 96.7% |
-| Random sets with d ≥ observed | **22.5%** | **83.1%** |
-| Random sets with a coefficient ≤ observed (centre controlled) | 34.4% | 82.9% |
+| Observed Cohen's d (point services) | 0.343 | 0.335 |
+| Mean d of random sets [5th–95th percentile] | 0.393 [0.038, 0.774] | 0.618 [0.082, 1.045] |
+| Random sets with a positive "reversed" effect | 97.2% | 96.8% |
+| Random sets with d ≥ observed | **57.8%** | **83.7%** |
+| Random sets with a coefficient ≤ observed (centre controlled) | 44.8% | 84.6% |
 
-Almost every random set of locations shows the "reversed" pattern. The real Bochum sites sit in the upper part of the random distribution but well within it: about one random set in five does as well. In Essen, the real sites do worse than most random sets.
+Almost every random set of locations shows the "reversed" pattern. The real sites do worse than the average random set in both cities. In Bochum, more than half of the random sets do at least as well.
 
 <p align="center">
-  <img src="outputs/robustness/null_model.png" width="750">
+  <img src="outputs/robustness_buffer2km/null_model.png" width="750">
 </p>
 
 **Figure 4.** Cohen's d for 1,000 random site sets (bars) and for the real historical sites (line), street-node level, point services.
 
 ### 4.4 Urban form and spatial dependence
 
-Adding distance to the boundary and local street density shrinks the Bochum coefficient from -4.76e-4 to -1.57e-4. Random site sets reach that value 25.4% of the time (Essen: -6.28e-5, 35.6%). The grid-cluster bootstrap gives a 95% interval for the raw distance difference of [197 m, 907 m] in Bochum (52 cells) and [-2 m, 1,147 m] in Essen (75 cells). The difference is therefore real as a description, but not specific to mining sites. Leaving out one site at a time gives d between 0.369 and 0.697 in Bochum, and between 0.011 and 0.450 in Essen, where a single site drives most of the effect.
+Adding distance to the boundary and local street density shrinks the Bochum coefficient from -3.51e-4 to -1.03e-5, close to zero. Random site sets reach that value 41.2% of the time (Essen: -3.15e-5, 39.0%). The grid-cluster bootstrap gives a 95% interval for the raw distance difference of [-35 m, 606 m] in Bochum (52 cells) and [-28 m, 1,154 m] in Essen (75 cells), so in both cities the interval includes zero. Leaving out one site at a time gives d between 0.136 and 0.613 in Bochum, and between -0.076 and 0.458 in Essen. In Essen a single site, Zeche Vereinigte Helene & Amalie, carries the effect: without it, d falls to -0.076.
 
-The sites themselves are not uniformly well served. In Bochum, 5 of the 17 sites have fewer than half of the street nodes within 750 m covered: Hannover (36.3%), Utd. Engelsburg (33.3%), Neu-Iserlohn (0%), Kolonie Hannover (34.2%), Am Ruebenkamp (42.4%). Three of the four worker colonies are among them, so the residential part of the industrial legacy is, if anything, less well served than average.
+The sites themselves are not uniformly well served. In Bochum, 4 of the 17 sites have fewer than half of the street nodes within 750 m covered: Zeche Hannover (46.5%), Zeche Vereinigte Engelsburg (33.6%), Zeche Neu-Iserlohn (42.3%) and Siedlung Am Schamberge (0.0%). In Essen, one site does, Zeche Pörtingsiepen (9.2%). Zeche Hannover and Am Rübenkamp (51.0%) lie 49 m apart in Hordel, so that place is counted twice.
 
 ### 4.5 Service definition
 
-With all services, Bochum's naive effect becomes larger (d = 1.499), and the real sites beat 95.7% of random sets (random sets with d ≥ observed: 4.3%). This is the only node-level result that crosses the 95% line. In Essen, the real sites remain unremarkable (d = 0.532; 77.7% of random sets reach it). Under the decision rule, this Bochum result counts only if it also holds for residents.
+With all services, Bochum's naive effect becomes larger (d = 1.366), and the real sites beat 89.4% of random sets (random sets with d ≥ observed: 10.6%). This is the strongest node-level result, but it does not reach the 95% line. In Essen, the real sites remain unremarkable (d = 0.442; 80.3% of random sets reach it).
 
 ### 4.6 Population-weighted results
 
@@ -171,15 +178,17 @@ With all services, Bochum's naive effect becomes larger (d = 1.499), and the rea
 
 | | Bochum, point | Bochum, all | Essen, point | Essen, all |
 |---|---|---|---|---|
-| Weighted d, real sites | 0.404 | 0.994 | 0.392 | 0.861 |
-| Mean d of random sets | 0.299 | 0.527 | 0.327 | 0.694 |
-| Random sets with d ≥ real | 35.2% | 10.6% | 43.0% | 41.3% |
-| Random sets with coefficient ≤ real (centre and resident density controlled) | 58.6% | 23.6% | 35.7% | 34.2% |
+| Weighted d, real sites | 0.152 | 0.942 | 0.349 | 0.953 |
+| Mean d of random sets | 0.244 | 0.375 | 0.328 | 0.704 |
+| Random sets with d ≥ real | 62.1% | 8.6% | 47.8% | 37.3% |
+| Random sets with coefficient ≤ real (centre and resident density controlled) | 73.4% | 10.4% | 49.5% | 21.1% |
 
-None of the four cases reaches the 95% line. The Bochum all-services signal from Section 4.5 falls to the 89.4% level once residents rather than street nodes are counted. **H0 is not rejected in either city.**
+None of the four cases reaches the 95% line. The closest is Bochum with all services, where the real sites beat 91.4% of random sets. With point services, the same sites beat only 37.9%, and in the regression with point services the coefficient has the opposite sign in both cities. **H0 is not rejected in either city.**
+
+The test also has limited power. With 17 or 8 sites, the random distributions are wide: at street-node level, the 5th–95th percentile range of d is 0.04 to 0.77 in Bochum. A real but moderate legacy effect would often fall inside this range. "Not rejected" therefore means that the data do not show a mining-specific effect, not that such an effect is shown to be absent.
 
 <p align="center">
-  <img src="outputs/robustness/null_model_population.png" width="750">
+  <img src="outputs/robustness_buffer2km/null_model_population.png" width="750">
 </p>
 
 **Figure 5.** Population-weighted null model for both cities and both service definitions.
@@ -190,40 +199,60 @@ None of the four cases reaches the 95% line. The Bochum all-services signal from
 
 | | Bochum, point | Bochum, all | Essen, point | Essen, all |
 |---|---|---|---|---|
-| Pre-1975 cells | 10.4% | 1.7% | 4.4% | 0.35% |
-| Post-1975 cells | **22.0%** | **5.1%** | **14.2%** | **2.9%** |
-| Odds ratio of access, post-1975 (adjusted) | 0.939 | 0.873 | 0.900 | 0.379 |
+| Pre-1975 cells | 9.5% | 1.3% | 4.1% | 0.30% |
+| Post-1975 cells | **20.7%** | **4.1%** | **13.2%** | **2.6%** |
+| Odds ratio of access, post-1975 (adjusted) | 0.804 | 0.782 | 0.906 | 0.356 |
+| Share of residents without access who live in pre-1975 cells | 77.4% | 70.0% | 67.7% | 43.8% |
 
-Post-1975 cells hold 11.8% of Bochum's residents and 12.9% of Essen's. In all four cases, these residents are two to eight times more likely to lack 15-minute access, and the adjusted odds ratio is below 1. **H2 is supported.** The regression treats each resident as an observation and ignores spatial dependence, so its p-values are over-confident and are not used; the consistent direction and the size of the rate differences carry the result.
+Post-1975 cells hold 11.8% of Bochum's residents and 12.9% of Essen's. In all four cases, these residents are two to nine times more likely to lack 15-minute access (2.2, 3.2, 3.2 and 8.8 times), and the adjusted odds ratio is below 1. **H2 is supported.** Three qualifications apply. First, the rate is higher in newer areas, but most people live in older areas, so in three of the four cases most residents without access (68–77%) still live in areas built up before 1975. Second, after adjusting for distance to the centre, resident density and distance to the sites, the difference is much smaller than the raw rates suggest in three of the four cases (odds ratios 0.80, 0.78 and 0.91); only Essen with all services shows a large adjusted difference (0.36). Third, the difference is not a boundary artefact: among residents living more than 1,125 m from the city boundary, the rates in post-1975 cells are still 1.8 to 13 times those in pre-1975 cells. The regression treats each resident as an observation and ignores spatial dependence, so its p-values are over-confident and are not used; the consistent direction and the size of the rate differences carry the result.
 
 <p align="center">
-  <img src="outputs/robustness/settlement_age.png" width="700">
+  <img src="outputs/robustness_buffer2km/settlement_age.png" width="700">
 </p>
 
 **Figure 6.** Share of residents without 15-minute access in areas built up before and after 1975.
 
+### 4.8 Sensitivity: networks clipped at the city boundary
+
+**Table 5.** Main results with the buffered network and with the boundary-clipped network of v2.0, both with the corrected site layer.
+
+| | Bochum, clipped | Bochum, buffered | Essen, clipped | Essen, buffered |
+|---|---|---|---|---|
+| Residents without access, point services | 11.7% | 10.8% | 5.6% | 5.3% |
+| Residents without access, all services | 2.1% | 1.6% | 0.69% | 0.62% |
+| Random sets with d ≥ real, street nodes, point services | 67.7% | 57.8% | 83.1% | 83.7% |
+| Random sets with d ≥ real, street nodes, all services | 10.6% | 10.6% | 77.7% | 80.3% |
+| Random sets with d ≥ real, residents, point services | 71.2% | 62.1% | 43.0% | 47.8% |
+| Random sets with d ≥ real, residents, all services | 10.6% | 8.6% | 41.3% | 37.3% |
+| Residents without access (all services) living within 1,125 m of the boundary | 72.4% | 64.4% | 55.5% | 50.1% |
+
+Allowing walks to cross the city boundary lowers the share of residents without access in Bochum from 11.7% to 10.8% (point services) and from 2.1% to 1.6% (all services), and slightly less in Essen. Because the services inside the cities were almost unchanged between the two downloads (Section 3.3), this difference comes from services just across the boundary. The conclusions do not change: under the decision rule, H1 is not supported with either network, and the settlement-age difference holds with both (`outputs/robustness/` and `outputs/robustness_buffer2km/`). Even with the buffer, about half or more of the residents without access (all services) live within one 15-minute walk of the city boundary, compared with 28% of all residents in Bochum and 23% in Essen, so the remaining gaps are concentrated at the edge of the cities.
+
 ## 5. Discussion
 
-The answer to the research question is no. In neither city are historical coal-mining sites associated with 15-minute access beyond what general urban form explains. The naive result that motivated v1 of this study is real as a description: places near the old sites do have better access on average. But it is not specific to mining. Almost any set of locations inside the built-up city produces the same pattern, because access is better inside the city than at its low-density edges, and the historical sites lie inside the city.
+The answer to the research question is: not under the test applied here. In neither city do historical coal-mining sites pass the pre-set test of being associated with 15-minute access beyond what general urban form explains. The naive result that motivated v1 of this study is real as a description: places near the old sites do have better access on average. But it is not specific to mining. Almost any set of locations inside the built-up city produces a similar pattern, because access is better inside the city than at its low-density edges, and the historical sites lie inside the city. With the corrected site layer, none of the eight null-model tests (two cities, two service definitions, street nodes and residents) passes the threshold, and in half of them the real sites do worse than the average random set. With only 17 sites, the test still cannot rule out a moderate effect.
 
-Two parts of the result are robust. First, the unit of analysis matters a great deal. Most street nodes without access are footpaths and tracks in forests, fields and along the Ruhr valley, where few people live. Counted for residents, access gaps shrink to a few percent, and the apparent legacy effect disappears. Second, the gaps that remain are concentrated in newer development. Residents of areas first built up after 1975 are consistently more likely to lack walking access. This fits the familiar pattern of later, lower-density and more car-oriented suburban growth at the city edge, although the data here describe where gaps are, not why.
+The fact audit is part of the result. In v2.1, two estates were placed 1.3 and 2.1 km from their documented locations. With those points, Bochum with all services came within a fraction of a percentage point of the 95% line for residents. With the corrected points, it is at 91.4%, and with point services the real sites fall below the average random set. A legacy signal that depends on two misplaced points is not a robust signal. Historical site layers built from secondary sources should be checked point by point before they are used as exposure measures.
+
+Two parts of the result are robust. First, the unit of analysis matters a great deal. Many street nodes without access lie in low-density areas near the city boundary, where few people live. Counted for residents, access gaps shrink to a few percent. Second, residents of areas first built up after 1975 are consistently more likely to lack walking access. This fits the familiar pattern of later, lower-density and more car-oriented growth at the city edge, although the data here describe where gaps are, not why. Higher rates in newer areas do not mean that most affected residents live there: in three of the four cases, most residents without access live in older areas.
 
 Path-dependence arguments are not refuted by this study; the historical layer is too thin for that (Section 6). What the study shows is that, for walking access in these two cities, a simple proximity test cannot separate an industrial legacy from general urban form. A credible legacy claim would need a counterfactual comparable to those used in the persistence literature (Davis & Weinstein, 2002; Bleakley & Lin, 2012), not only a correlation.
 
-For planning, the evidence supports a modest conclusion. Improving 15-minute access is mainly a question for the post-1975 periphery, not for the historical mining districts as such. The analysis does not show that heritage-led regeneration of mining districts is unnecessary or that it would improve access.
+For planning, the evidence supports a modest conclusion. Gaps in 15-minute access are concentrated near the city edges (Section 4.8). They are proportionally more common in post-1975 development, but in absolute numbers most affected residents live in older areas. The historical mining districts as such do not stand out. The analysis does not show that heritage-led regeneration of mining districts is unnecessary or that it would improve access.
 
 ## 6. Limitations
 
-- **Historical layer.** Only 17 (Bochum) and 8 (Essen) large sites were used, from secondary sources and as points. Their selection favours well-documented sites, which may themselves be the ones best integrated into today's city. A fuller register, mapped footprints, or historical rail and road networks could change the exposure measure.
-- **Accessibility measure.** Access is binary (at least one service of any type within 1,125 m), all services are weighted equally, and polygon services are represented by centroids rather than entrances. OSM completeness and tagging style differ between cities, which is one reason why both service definitions are reported.
+- **Historical layer.** Only 17 (Bochum) and 8 (Essen) large sites were used, from secondary sources and as points. Their selection favours well-documented heritage sites, which may themselves be the ones best integrated into today's city. Two Bochum sites lie 49 m apart. Two coordinates could not be confirmed independently (Zeche Hasenwinkel and Am Rübenkamp), and two Essen collieries had several shaft sites, of which one was used. A fuller register, mapped footprints, or historical rail and road networks could change the exposure measure.
+- **Statistical power.** With so few sites, the null model can detect only large effects (Section 4.6). The result is a failure to find a mining-specific effect, not proof that none exists.
+- **Accessibility measure.** Access is binary (at least one service of any type within 1,125 m), all services are weighted equally, and polygon services are represented by centroids rather than entrances. OSM completeness and tagging style differ between cities, which is one reason why both service definitions are reported. The buffered network and services were downloaded about five months after the city networks; inside the cities the number of services is almost unchanged.
 - **Distances.** Distances to sites and to the centre are straight-line. A single centre point simplifies two polycentric cities.
 - **Population data.** Zensus grid values are slightly perturbed for confidentiality (cell-key method) and empty cells are not published. The Zensus (2022), network (2026) and GHSL (1975 and 2020) dates differ.
-- **Settlement age.** The 50% rule is one simple definition of post-1975 development, and GHSL built-up surface is a satellite-derived estimate, not a building-age record. The settlement-age result is a consistent association, not a causal effect, and its regression p-values are over-confident.
+- **Settlement age.** The 50% rule is one simple definition of post-1975 development, and GHSL built-up surface is a satellite-derived estimate, not a building-age record. The 1975 epoch is based on older Landsat imagery and is less accurate than recent epochs, so some cells may be misclassified. The settlement-age result is a consistent association, not a causal effect, and its regression p-values are over-confident.
 - **Scope.** Two cities, one point in time, and no socioeconomic variables (income, age structure, car ownership).
 
 ## 7. Conclusion
 
-A widely held intuition, that a city's coal-mining past shapes who can walk to everyday services today, does not survive a test against random locations in Bochum or Essen. The apparent legacy signal is explained by general urban form. Where access gaps exist, they are concentrated among residents of areas built up after 1975, and they are small when all mapped services are counted. More broadly, legacy claims in urban accessibility should be tested against a null model and on a population basis before they are accepted.
+A widely held intuition, that a city's coal-mining past shapes who can walk to everyday services today, is not supported by a test against random locations in Bochum or Essen. The apparent legacy signal is consistent with general urban form. An earlier, borderline Bochum result depended on two misplaced site points and disappeared when they were corrected. Access gaps are small when all mapped services are counted. They are more common near the city edges and, proportionally, in areas built up after 1975, although most affected residents live in older areas. More broadly, legacy claims in urban accessibility should rest on checked site data and be tested against a null model and on a population basis before they are accepted.
 
 ## 8. Future work
 
@@ -232,7 +261,28 @@ A widely held intuition, that a city's coal-mining past shapes who can walk to e
 - Use a graded accessibility measure (number of service types, travel time) and socioeconomic data from the Zensus grid.
 - Model settlement age with additional GHSL epochs to track when access gaps emerged.
 
-## 9. Changes from version 1.1
+## 9. Changes from earlier versions
+
+### Version 2.2 (December 2026)
+
+A fact audit checked every historical site against heritage records and the sources cited in Section 3.2. In v2.2:
+
+- **Site coordinates.** Two Bochum estates were misplaced in v2.1. Kolonie Hannover lay 1.29 km away in Hordel instead of Günnigfeld, and Siedlung Am Schamberge lay 2.06 km away. Both were corrected. All other sites lie within 500 m of their documented location.
+- **Results.** All analyses were re-run. In Bochum, the real sites now do worse than the average random set at street-node level (random sets with d ≥ observed: 57.8%, previously 14.8%). With all services, the share rises from 2.8% to 10.6% for street nodes and from 5.2% to 8.6% for residents. The borderline result of v2.1 is therefore withdrawn. Essen is unchanged. The settlement-age rates do not depend on the sites and are unchanged. The adjusted odds ratios for Bochum change slightly (0.804 and 0.782).
+- **Dates, names and sources.** Five dates and several names were corrected, and the mine coordinates are now attributed to the German Wikipedia articles and Huske (2006) rather than Mindat.org. Earlier versions stated that mining in Bochum ended in 1974. This is true only for today's city area (Section 3.2).
+- **Hordel.** v2.1 described three sites within 330 m in Hordel. With Kolonie Hannover corrected, two sites lie 49 m apart there.
+
+### Version 2.1 (December 2026)
+
+A further review found that the walking networks and services of v2.0 stopped at the city boundary, although both cities lie in a continuous urban region. In v2.1:
+
+- **Network.** Accessibility is computed on a network and services extended 2 km beyond each city boundary (Section 3.3). The units of analysis are unchanged. The v2.0 results are kept as a sensitivity check (Section 4.8); the conclusions are the same.
+- **Bochum, all services.** With the buffered network, this case came close to the decision threshold for residents (94.8%) and was reported as borderline. This result was withdrawn in v2.2 (see above).
+- **Settlement age.** The interpretation was corrected: rates of no access are higher in post-1975 areas, but most residents without access live in older areas in three of the four cases (Section 4.7).
+- **Site coverage.** v2.0 stated that three of the four Bochum worker colonies were poorly served; the v2.0 data showed two. With the buffered network, one is. Section 4.4 now also notes that three of the 17 sites form one cluster.
+- **Wording.** The timing of the decision rule (Section 3.8) and the limited power of the test (Section 4.6) are now stated explicitly.
+
+### Version 2.0 (October 2026), changes from version 1.1
 
 Version 1.1 reported the naive comparison (Section 4.2) as evidence of a "path dependency of centrality". An internal forensic review in October 2026 found that this claim had not been tested against random locations, and the analysis was redesigned. In summary:
 
@@ -249,7 +299,7 @@ Code, inputs and outputs are available at [github.com/sakshimaske303-commits/GHO
 - Street network and services: © OpenStreetMap contributors, available under the Open Database Licence (ODbL).
 - Population: Zensus 2022, © Statistische Ämter des Bundes und der Länder, Datenlizenz Deutschland – Namensnennung 2.0 (dl-de/by-2-0).
 - Built-up surface: GHSL, © European Union 2023, reuse authorised with acknowledgement.
-- Boundaries: GADM v4.1. GADM files are not redistributed in the repository; a script extracts the city boundaries from the user's own GADM download.
+- Boundaries: GADM v4.1. GADM files are not redistributed in the repository; a script extracts the city boundaries from a local GADM download.
 
 ## References
 
@@ -281,6 +331,8 @@ Hansen, W. G. (1959). How accessibility shapes land use. *Journal of the America
 
 Hein, C., & Schubert, D. (2021). Resilience and path dependence: A comparative study of the port cities of London, Hamburg, and Philadelphia. *Journal of Urban History*, 47(2), 389–419. https://doi.org/10.1177/0096144220925098
 
+Huske, J. (2006). *Die Steinkohlenzechen im Ruhrrevier: Daten und Fakten von den Anfängen bis 2005* (3rd ed.). Deutsches Bergbau-Museum Bochum.
+
 Logan, T. M., Hobbs, M. H., Conrow, L. C., Reid, N. L., Young, R. A., & Anderson, M. J. (2022). The x-minute city: Measuring the 10, 15, 20-minute city and an evaluation of its use for sustainable urban design. *Cities*, 131, 103924. https://doi.org/10.1016/j.cities.2022.103924
 
 Martin, R., & Sunley, P. (2006). Path dependence and regional economic evolution. *Journal of Economic Geography*, 6(4), 395–437. https://doi.org/10.1093/jeg/lbl012
@@ -297,8 +349,12 @@ Pesaresi, M., & Politis, P. (2023). *GHS-BUILT-S R2023A – GHS built-up surface
 
 Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodębska, K., Uhl, J. H., Carioli, A., et al. (2024). Advances on the Global Human Settlement Layer by joint assessment of Earth observation and population survey data. *International Journal of Digital Earth*, 17(1). https://doi.org/10.1080/17538947.2024.2390454
 
+Regionalverband Ruhr. (n.d.). *Route Industriekultur, Themenroute 29: Bochum. Industriekultur im Herzen des Reviers*. https://e-pflicht.ulb.hhu.de/download/pdf/386568
+
 Rey, S. J., Anselin, L., Amaral, P., et al. (2022). The PySAL ecosystem: Philosophy and implementation. *Geographical Analysis*, 54(3), 467–487. https://doi.org/10.1111/gean.12276
 
 Seabold, S., & Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. In *Proceedings of the 9th Python in Science Conference* (pp. 92–96).
+
+Stadt Bochum. (n.d.). *Denkmalliste der Stadt Bochum: Siedlungen*. https://www.bochum.de/Denkmalschutz-/-Denkmalpflege/Denkmalliste-der-Stadt-Bochum/Siedlungen
 
 Statistisches Bundesamt. (2024). *Zensus 2022: Bevölkerungszahlen in Gitterzellen* [Data set, version 2, 30 September 2024]. https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Zensus2022/_publikationen.html

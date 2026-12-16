@@ -17,16 +17,18 @@ abstract: >-
   Tests whether present-day 15-minute walking access in Bochum and Essen
   (Ruhr, Germany) is associated with the location of historical coal mines and
   worker colonies beyond what general urban form explains. Accessibility is
-  modelled on the full OpenStreetMap pedestrian networks, residents come from the
-  Zensus 2022 100 m grid, and settlement age from GHSL built-up surface (1975,
-  2020). A naive comparison suggests a legacy effect (Cohen's d = 0.589 in
-  Bochum), but a null model of 1,000 random site sets reproduces it (22.5% of
-  random sets reach the real effect in Bochum, 83.1% in Essen), and for
-  residents the real sites are not distinguishable from random built-up
-  locations in either city. Access gaps are instead concentrated among residents
-  of areas first built up after 1975 (two to eight times higher rates of no
-  access). Version 2.0 replaces the v1.1 "path dependency of centrality" claim
-  after an internal review.
+  modelled on OpenStreetMap pedestrian networks extended 2 km beyond each city
+  boundary, residents come from the Zensus 2022 100 m grid, and settlement age
+  from GHSL built-up surface (1975, 2020). A naive comparison suggests a legacy
+  effect (Cohen's d = 0.343 in Bochum), but a null model of 1,000 random site
+  sets reproduces it (57.8% of random sets reach the real effect in Bochum,
+  83.7% in Essen). The real sites do not pass the pre-set 95% threshold in
+  either city, for street nodes or for residents. Rates of no
+  access are two to nine times higher in areas first built up after 1975,
+  although most residents without access live in older areas. Version 2.2
+  corrects the historical site layer after a fact audit. Version 2.1
+  extended the networks beyond the city boundaries. Version 2.0 replaced the
+  v1.1 "path dependency of centrality" claim after an internal review.
 keywords:
   - 15-minute city
   - walking accessibility
@@ -39,5 +41,5 @@ keywords:
   - Ruhr
   - network analysis
 license: MIT
-version: 2.0.0
+version: 2.2.0
 date-released: "2026-10-16"

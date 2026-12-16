@@ -1,14 +1,14 @@
-mine_name,district,latitude,longitude,opening_year,closing_year
-Hannover Coal Mine,Hordel Guennigfeld,51.50444,7.16500,1857,1973
-Constantin der Grosse Coal Mine,Bochum,51.50111,7.21278,1850,1973
-Hannibal Coal Mine,Hofstede,51.50664,7.19248,1848,1973
-Utd. Engelsburg Coal Mine,Eppendorf,51.47252,7.18331,1829,1961
-General Coal Mine,Dahlhausen,51.42810,7.14632,1895,1928
-Hasenwinkel Coal Mine,Dahlhausen,51.43528,7.16194,1854,1926
-Friederica Coal Mine,Bochum,51.46806,7.22667,1869,1907
-Lothringen Coal Mine,Gerthe Hiltrop,51.51861,7.28268,1872,1967
-Dannenbaum Coal Mine,Laer,51.46778,7.26667,1859,1960
-Neu-Iserlohn Coal Mine,Langendreer,51.49147,7.34327,1856,1968
-Heinrich Gustav Coal Mine,Werne,51.49036,7.29750,1855,1929
-Mansfeld Coal Mine,Langendreer,51.47467,7.29851,1875,1963
-Holland Coal Mine,Wattenscheid,51.48361,7.12639,1856,1974
+mine_name,district,latitude,longitude,opening_year,closing_year,source,audit_note
+Zeche Hannover,Hordel,51.50444,7.16500,1857,1973,"de.wikipedia Zeche_Hannover (Huske 2006); LWL-Industriemuseum Zeche Hannover; RVR Themenroute 29","Point = Schacht 1 (23 m from listed shaft 1 coordinate). Last colliery in the pre-1975 city of Bochum, closed 31 Mar 1973."
+Zeche Vereinigte Constantin der Große,Riemke,51.50111,7.21278,1850,1967,"de.wikipedia Zeche_Vereinigte_Constantin_der_Große (Huske 2006); RVR Themenroute 29","Point = Schacht 1. Colliery closed 31 Mar 1967; remaining shafts ran as part of Bergwerk Bochum until 1973 (RVR)."
+Zeche Hannibal,Hofstede,51.50664,7.19248,1848,1973,"de.wikipedia Zeche_Hannibal (Viehweger 2000; Pirke 2006)","Point = Schacht 1 (matches listed coordinate)."
+Zeche Vereinigte Engelsburg,Eppendorf,51.47252,7.18331,1829,1961,"de.wikipedia Zeche_Vereinigte_Engelsburg","Consolidated 1829, name used from 1830. Coordinate matches article infobox."
+Zeche Vereinigte General & Erbstollen,Dahlhausen,51.42810,7.14632,1895,1928,"de.wikipedia Zeche_Vereinigte_General_&_Erbstollen; Handbuch der deutschen Aktiengesellschaften 1910","Coordinate matches article infobox. Mining in the field is much older (Erbstollen 18th c.); 1895 = Gewerkschaft General."
+Zeche Hasenwinkel,Dahlhausen,51.43528,7.16194,1854,1923,"de.wikipedia Zeche_Hasenwinkel (Gantenberg/Würl 2005; Huske 2006); RVR Themenroute 29","Consolidated 1854, closed 1923 (was 1926 in v2.0). Coordinate not independently confirmed; location in Dahlhausen consistent with sources."
+Zeche Friederika,Wiemelhausen,51.46806,7.22667,1868,1907,"de.wikipedia Zeche_Friederika; Geologischer Dienst NRW Geotop GK-4509-019; RVR Themenroute 29","Spelling Friederika (variants Friederica, Frederica). Opening 1868 (was 1869). Coordinate matches article infobox; 413 m from GD NRW geotope on the former site."
+Zeche Lothringen,Gerthe,51.51861,7.28268,1872,1967,"de.wikipedia Zeche_Lothringen (Huske 2006); RVR Themenroute 29","Point = Schacht 1 (matches listed coordinate). Closed 1 Jan 1967."
+Zeche Dannenbaum,Laer,51.46778,7.26667,1859,1960,"RVR Themenroute 29; de.wikipedia Zeche_Dannenbaum (Hermann & Hermann 1994)","Closure disputed: RVR gives end of Feb 1960 (with Prinz Regent), Wikipedia/Hermann give end of production 1958. Coordinate matches article infobox."
+Zeche Neu-Iserlohn,Langendreer,51.49147,7.34327,1856,1955,"de.wikipedia Zeche_Neu-Iserlohn (Huske 2006); RVR Themenroute 29","Production ended 1 Jan 1955, merged into Robert Müser (was 1968 in v2.0, which is the Robert Müser closure). Coordinate matches article infobox."
+Zeche Heinrich Gustav,Werne,51.49036,7.29750,1855,1929,"de.wikipedia Zeche_Heinrich_Gustav (Huske 2006; Hermann & Hermann 1994)","Merged into Robert Müser 1929. Coordinate matches article infobox."
+Zeche Mansfeld,Langendreer,51.47467,7.29851,1875,1963,"de.wikipedia Zeche_Mansfeld and Zeche_Colonia (Huske 2006)","Point = Schacht Colonia (matches listed coordinate). Closed 31 Mar 1963."
+Zeche Holland,Wattenscheid,51.48361,7.12639,1856,1974,"de.wikipedia Zeche_Holland (Huske 2006); KuLaDig Zeche Holland 3/4/6","Wattenscheid shafts 3/4/6 (shaft 3 sunk 1872); first shaft 1856 in Gelsenkirchen-Ückendorf. Closed 15 Jan 1974, when Wattenscheid was still a separate city (merged into Bochum 1 Jan 1975)."

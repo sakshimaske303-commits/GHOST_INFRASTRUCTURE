@@ -28,7 +28,8 @@ st.markdown("<h3>Why Bochum</h3>", unsafe_allow_html=True)
 card(card_body(
     "Bochum was a small agricultural town until iron, coal, and steel industries developed "
     "mid-19th century, becoming a defining Ruhr Valley industrial city through the 1950s. "
-    "The last coal mine in Bochum closed in 1974.",
+    "The last colliery in the old city closed in 1973, and the last in today's Bochum (Holland, in "
+    "Wattenscheid, part of Bochum since 1975) in 1974.",
     large=True,
 ))
 
@@ -66,8 +67,8 @@ with m1:
     card(
         kicker("Step 1") + card_title("Historical Digitization")
         + card_body(
-            "13 coal mines and 4 worker colonies compiled and georeferenced from Mindat.org and "
-            "German heritage archives."
+            "13 coal mines and 4 worker colonies compiled from the heritage record and checked one by one "
+            "against their sources."
         )
     )
 with m2:
@@ -82,8 +83,9 @@ with m3:
     card(
         kicker("Step 3") + card_title("Statistical Testing")
         + card_body(
-            "Welch's t-test, logistic regression confound verification, and an independent Local "
-            "Moran's I spatial-clustering analysis."
+            "A naive comparison (Welch's t-test, Cohen's d, logistic regression), then the decisive "
+            "test: the real sites against 1,000 random site sets, for street nodes and for residents "
+            "(Zensus 2022), plus settlement age from GHSL satellite data."
         )
     )
 

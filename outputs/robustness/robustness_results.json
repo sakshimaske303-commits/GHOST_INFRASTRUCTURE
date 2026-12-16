@@ -1,36 +1,40 @@
 {
   "bochum": {
+    "network": "clipped",
+    "graph_file": "data/osm_network/bochum_walk_network.graphml",
+    "services_file": "data/osm_network/bochum_essential_services.gpkg",
+    "n_nodes_unmatched_by_id": 0,
     "n_nodes": 69393,
     "n_sites": 17,
     "A_null_model": {
       "draws": 1000,
       "site_pool": "street-network nodes",
-      "observed_cohens_d": 0.589,
+      "observed_cohens_d": 0.331,
       "null_d_mean": 0.43,
       "null_d_5_95": [
         0.08,
         0.79
       ],
-      "observed_d_percentile": 77.5,
-      "share_null_d_ge_observed": 0.225,
+      "observed_d_percentile": 32.3,
+      "share_null_d_ge_observed": 0.677,
       "share_null_d_positive": 0.981,
-      "observed_coef_hist_given_center": -0.00047626467376119555,
-      "observed_p_hist_given_center": 0.0,
-      "share_null_coef_le_observed": 0.344
+      "observed_coef_hist_given_center": -0.0003396988338973937,
+      "observed_p_hist_given_center": 6.861856035828127e-156,
+      "share_null_coef_le_observed": 0.509
     },
     "B_urban_form": {
-      "observed_coef_hist_full_model": -0.00015696499191548833,
-      "observed_p_hist_full_model": 3.9841396845989996e-34,
-      "share_null_coef_full_le_observed": 0.254,
-      "observed_difference_m": 534.3,
+      "observed_coef_hist_full_model": 2.389934875692103e-05,
+      "observed_p_hist_full_model": 0.12458213996608793,
+      "share_null_coef_full_le_observed": 0.494,
+      "observed_difference_m": 256.6,
       "grid_bootstrap_cell_m": 2000,
       "n_cells": 52,
       "grid_bootstrap_ci95_m": [
-        197.1,
-        907.0
+        -29.1,
+        575.8
       ],
-      "leave_one_site_out_d_min": 0.369,
-      "leave_one_site_out_d_max": 0.697,
+      "leave_one_site_out_d_min": 0.123,
+      "leave_one_site_out_d_max": 0.585,
       "median_dist_boundary_low_vs_high_m": [
         1064,
         1925
@@ -40,73 +44,73 @@
         568
       ],
       "per_site_local_access": {
-        "Hannover Coal Mine": {
+        "Zeche Hannover": {
           "n_nodes_within_750m": 333,
           "pct_with_access_within_750m": 36.3
         },
-        "Constantin der Grosse Coal Mine": {
+        "Zeche Vereinigte Constantin der Große": {
           "n_nodes_within_750m": 1086,
           "pct_with_access_within_750m": 100.0
         },
-        "Hannibal Coal Mine": {
+        "Zeche Hannibal": {
           "n_nodes_within_750m": 942,
           "pct_with_access_within_750m": 99.8
         },
-        "Utd. Engelsburg Coal Mine": {
+        "Zeche Vereinigte Engelsburg": {
           "n_nodes_within_750m": 544,
           "pct_with_access_within_750m": 33.3
         },
-        "General Coal Mine": {
+        "Zeche Vereinigte General & Erbstollen": {
           "n_nodes_within_750m": 1455,
           "pct_with_access_within_750m": 99.9
         },
-        "Hasenwinkel Coal Mine": {
+        "Zeche Hasenwinkel": {
           "n_nodes_within_750m": 1295,
           "pct_with_access_within_750m": 97.6
         },
-        "Friederica Coal Mine": {
+        "Zeche Friederika": {
           "n_nodes_within_750m": 1354,
           "pct_with_access_within_750m": 99.9
         },
-        "Lothringen Coal Mine": {
+        "Zeche Lothringen": {
           "n_nodes_within_750m": 1035,
           "pct_with_access_within_750m": 88.9
         },
-        "Dannenbaum Coal Mine": {
+        "Zeche Dannenbaum": {
           "n_nodes_within_750m": 1243,
           "pct_with_access_within_750m": 98.0
         },
-        "Neu-Iserlohn Coal Mine": {
+        "Zeche Neu-Iserlohn": {
           "n_nodes_within_750m": 130,
           "pct_with_access_within_750m": 0.0
         },
-        "Heinrich Gustav Coal Mine": {
+        "Zeche Heinrich Gustav": {
           "n_nodes_within_750m": 795,
           "pct_with_access_within_750m": 83.9
         },
-        "Mansfeld Coal Mine": {
+        "Zeche Mansfeld": {
           "n_nodes_within_750m": 1203,
           "pct_with_access_within_750m": 99.8
         },
-        "Holland Coal Mine": {
+        "Zeche Holland": {
           "n_nodes_within_750m": 1070,
           "pct_with_access_within_750m": 100.0
         },
-        "Dahlhauser Heide": {
+        "Siedlung Dahlhauser Heide": {
           "n_nodes_within_750m": 625,
           "pct_with_access_within_750m": 90.9
         },
         "Kolonie Hannover": {
-          "n_nodes_within_750m": 330,
-          "pct_with_access_within_750m": 34.2
+          "n_nodes_within_750m": 508,
+          "pct_with_access_within_750m": 99.4
         },
-        "Am Ruebenkamp": {
+        "Am Rübenkamp": {
           "n_nodes_within_750m": 361,
           "pct_with_access_within_750m": 42.4
         },
-        "Am Schamberge": {
-          "n_nodes_within_750m": 2506,
-          "pct_with_access_within_750m": 100.0
+        "Siedlung Am Schamberge": {
+          "n_nodes_within_750m": 515,
+          "pct_with_access_within_750m": 0.0
         }
       }
     },
@@ -117,25 +121,29 @@
       "points_only": {
         "coverage_pct": 85.79,
         "n_low": 9858,
-        "mean_dist_low_m": 1984.1,
-        "mean_dist_high_m": 1449.8,
-        "welch_t": 42.887,
-        "cohens_d": 0.589
+        "mean_dist_low_m": 1665.0,
+        "mean_dist_high_m": 1408.5,
+        "welch_t": 24.914,
+        "cohens_d": 0.331
       },
       "all_features": {
         "coverage_pct": 96.73,
         "n_low": 2271,
-        "mean_dist_low_m": 2823.8,
-        "mean_dist_high_m": 1481.8,
-        "welch_t": 42.205,
-        "cohens_d": 1.499,
+        "mean_dist_low_m": 2400.9,
+        "mean_dist_high_m": 1412.6,
+        "welch_t": 41.478,
+        "cohens_d": 1.299,
         "null_d_mean": 0.784,
-        "observed_d_percentile": 95.7,
-        "share_null_d_ge_observed": 0.043
+        "observed_d_percentile": 89.4,
+        "share_null_d_ge_observed": 0.106
       }
     }
   },
   "essen": {
+    "network": "clipped",
+    "graph_file": "data/osm_network/essen_walk_network.graphml",
+    "services_file": "data/osm_network/essen_essential_services.gpkg",
+    "n_nodes_unmatched_by_id": 0,
     "n_nodes": 72027,
     "n_sites": 8,
     "A_null_model": {
@@ -150,13 +158,13 @@
       "observed_d_percentile": 16.9,
       "share_null_d_ge_observed": 0.831,
       "share_null_d_positive": 0.967,
-      "observed_coef_hist_given_center": 0.00011406171287250472,
-      "observed_p_hist_given_center": 1.5828101538730648e-60,
+      "observed_coef_hist_given_center": 0.00011406171287245814,
+      "observed_p_hist_given_center": 1.5828101540307355e-60,
       "share_null_coef_le_observed": 0.829
     },
     "B_urban_form": {
-      "observed_coef_hist_full_model": -6.277021337810975e-05,
-      "observed_p_hist_full_model": 7.573654766128623e-13,
+      "observed_coef_hist_full_model": -6.277021337812552e-05,
+      "observed_p_hist_full_model": 7.57365476600077e-13,
       "share_null_coef_full_le_observed": 0.356,
       "observed_difference_m": 563.5,
       "grid_bootstrap_cell_m": 2000,

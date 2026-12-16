@@ -57,8 +57,9 @@ with col1:
     card(
         kicker("Historical Data")
         + card_body(
-            "Coal mines — Mindat.org (compiled record by record)<br>"
-            "Worker colonies — Wikipedia, Route Industriekultur, ruhr-bauten.de<br>"
+            "Coal mines — German Wikipedia articles (after Huske 2006), RVR Route Industriekultur<br>"
+            "Worker colonies — Denkmalliste Stadt Bochum, RVR Route Industriekultur<br>"
+            "Every site audited in v2.2 (data/historical_maps/SITE_AUDIT.md)<br>"
             "City boundary — GADM v4.1"
         )
     )
@@ -69,7 +70,9 @@ with col2:
             "Street network — OpenStreetMap via OSMnx<br>"
             "Essential services — OpenStreetMap points of interest<br>"
             "Bochum: 69,393 nodes, 169,668 edges, 248 point services used (of 786 OSM features)<br>"
-            "Essen: 72,027 nodes, 188,198 edges, 366 point services used (of 1,410 OSM features)"
+            "Essen: 72,027 nodes, 188,198 edges, 366 point services used (of 1,410 OSM features)<br>"
+            "Since v2.1: network and services extended 2 km beyond each city boundary "
+            "(Bochum 112,977 nodes, 1,435 features; Essen 103,877 nodes, 1,913 features)"
         )
     )
     mc1, mc2 = st.columns([0.87, 0.13])
@@ -82,13 +85,11 @@ st.markdown("<h3>Essen (Multi-City Replication) Data Sources</h3>", unsafe_allow
 card(card_body(
     "Coal mines and worker colonies for the Essen replication were digitized from "
     "<strong>KuLaDig</strong> (Kultur.Landschaft.Digital, North Rhine-Westphalia's state "
-    "cultural-heritage GIS database) and German Wikipedia — Mindat.org, the source used for Bochum, "
-    "returned a 403 error on automated fetch for Essen entries, and Wikidata's live API was "
-    "unavailable at the time, so KuLaDig was used instead once it proved reliably "
+    "cultural-heritage GIS database) and German Wikipedia. KuLaDig was used because it proved reliably "
     "fetchable and precise (WGS84 degree-minute-second coordinates for surviving heritage-listed "
     "structures). All 8 Essen coordinates were independently verified to fall inside Essen's official "
     "administrative boundary (GADM v4.1) before use. Full detail on the Robustness page and in "
-    "Research_Paper.md Section 3.7.",
+    "the Research Paper (Section 3.2).",
     large=True,
 ))
 
@@ -117,7 +118,7 @@ with rfa:
         """)
 with rfb:
     st.markdown("<div style='margin-top: 0.5rem;'></div>", unsafe_allow_html=True)
-    proof_popover("02_test_confound_vscode.png", "test_confound.py open in VS Code — the city-center-proximity correlation and logistic regression that confirmed the reversed finding wasn't a confound artifact.")
+    proof_popover("02_test_confound_vscode.png", "test_confound.py open in VS Code — the version 1 check of the city-centre confound. Version 2 replaced it with the random-site null model, which shows the effect is not specific to mining sites.")
 
 vda, vdb = st.columns([0.94, 0.06])
 with vda:
@@ -181,9 +182,9 @@ card(card_body(
     "phase. The 15-minute accessibility model treats all essential-service categories as equally "
     "weighted, and socioeconomic confounders (income, age, tenure) are not controlled for — "
     "the reported relationships are descriptive spatial associations, not fully adjusted causal "
-    "estimates. The Essen replication's 8-site dataset is smaller, relative to Essen's own much "
-    "larger historical mining register, than the Bochum dataset is to Bochum's — and this appears "
-    "to materially affect the confound-independence result specifically (see the Robustness page). "
+    "estimates. The Essen dataset (8 sites) is small relative to Essen's own much larger "
+    "historical mining register, and leaving out a single site changes Essen's effect size "
+    "substantially (see the Robustness page). "
     "Full detail in the Research Paper's Limitations and Future Work sections.",
     large=True,
 ))

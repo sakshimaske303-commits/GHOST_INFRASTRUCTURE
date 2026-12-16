@@ -14,11 +14,16 @@ page_header("🧪", "ROBUSTNESS: BOTH CITIES & SETTLEMENT AGE", "Every Check, Bo
 
 
 def load(name):
-    with open(os.path.join(PROJECT_ROOT, "outputs", "robustness", name), encoding="utf-8") as f:
+    with open(os.path.join(PROJECT_ROOT, "outputs", RESULTS_DIR, name), encoding="utf-8") as f:
         return json.load(f)
 
 
+# v2.2 main results (corrected site layer): walking network and services extended 2 km beyond the city boundary
+RESULTS_DIR = "robustness_buffer2km"
+
+
 rob, pop, age = load("robustness_results.json"), load("population_results.json"), load("settlement_age_results.json")
+brk = load("residents_breakdown_results.json")
 
 
 def pct(x):
@@ -46,20 +51,23 @@ for city in ("bochum", "essen"):
         "Residents, all services": pct(p["all_services"]["share_null_d_ge_observed"]),
     })
 st.table(rows)
-st.caption("Below 5% would mean the real sites beat 95% of random sets. Only one cell (Bochum, street nodes, "
-           "all services) does, and it does not hold for residents. Result: explained by general urban form.")
+st.caption("Below 5% would mean the real sites beat 95% of random sets. No cell does. Result under the "
+           "decision rule: consistent with general urban form in both cities.")
 
 st.markdown("---")
 st.markdown("<h3>Where the gaps actually are: settlement age (GHSL, satellite-derived)</h3>", unsafe_allow_html=True)
-img = os.path.join(PROJECT_ROOT, "outputs", "robustness", "settlement_age.png")
+img = os.path.join(PROJECT_ROOT, "outputs", RESULTS_DIR, "settlement_age.png")
 if os.path.exists(img):
     st.image(img, use_container_width=True)
 card(card_body(
     "Using the GHSL built-up surface for 1975 and 2020 (derived from Landsat and Sentinel-2), each populated "
     "100 m cell is classed as built up before or after 1975. In both cities and under both service "
     f"definitions, residents of post-1975 areas (Bochum {age['bochum']['pct_residents_in_post1975_cells']:.1f}%, "
-    f"Essen {age['essen']['pct_residents_in_post1975_cells']:.1f}% of residents) are two to eight times more "
-    "likely to lack 15-minute access.",
+    f"Essen {age['essen']['pct_residents_in_post1975_cells']:.1f}% of residents) are two to nine times more "
+    "likely to lack 15-minute access. Because most people live in older areas, most residents without access "
+    f"still live there in three of the four cases (with all services: Bochum "
+    f"{brk['bochum']['all_services']['pct_of_them_in_pre1975_cells']:.0f}%, Essen "
+    f"{brk['essen']['all_services']['pct_of_them_in_pre1975_cells']:.0f}%).",
     large=True,
 ))
 
@@ -72,13 +80,14 @@ card(card_body(
     f"{pct(e['share_null_coef_full_le_observed'])} (Essen) of the time.<br>"
     f"<strong>2 km grid bootstrap:</strong> the raw distance difference is [{b['grid_bootstrap_ci95_m'][0]:,.0f}, "
     f"{b['grid_bootstrap_ci95_m'][1]:,.0f}] m in Bochum and [{e['grid_bootstrap_ci95_m'][0]:,.0f}, "
-    f"{e['grid_bootstrap_ci95_m'][1]:,.0f}] m in Essen: real as a description, not specific to mining.<br>"
-    f"<strong>Leave one site out:</strong> Essen's effect ranges from d = {e['leave_one_site_out_d_min']:.3f} to "
-    f"{e['leave_one_site_out_d_max']:.3f}, so one site drives most of it."
+    f"{e['grid_bootstrap_ci95_m'][1]:,.0f}] m in Essen. Both intervals include zero.<br>"
+    f"<strong>Leave one site out:</strong> d ranges from {b['leave_one_site_out_d_min']:.3f} to "
+    f"{b['leave_one_site_out_d_max']:.3f} in Bochum and from {e['leave_one_site_out_d_min']:.3f} to "
+    f"{e['leave_one_site_out_d_max']:.3f} in Essen, where one site drives most of the effect."
 ))
 img = os.path.join(PROJECT_ROOT, "outputs", "plots", "threshold_sensitivity_comparison.png")
 if os.path.exists(img):
-    with st.expander("Version 1 check: 10 / 15 / 20-minute thresholds (naive comparison only)"):
+    with st.expander("Version 1 check: 10 / 15 / 20-minute thresholds (naive comparison, uncorrected v1 site layer)"):
         st.image(img, use_container_width=True)
         st.caption("The naive pattern holds at all three thresholds, but the null model above shows it is not "
                    "specific to mining sites.")
@@ -87,12 +96,13 @@ st.markdown("---")
 card(
     kicker("Bottom line")
     + card_body(
-        "Neither Bochum nor Essen supports the industrial-legacy claim once random locations and residents are "
-        "taken into account. Walking-access gaps are small and concentrated in post-1975 development at the "
-        "city edge.",
+        "Neither Bochum nor Essen supports the industrial-legacy claim under the test fixed in advance. "
+        "Walking-access gaps are small, concentrated near the city edges, "
+        "and proportionally more common in post-1975 development; most affected residents live in older areas.",
         large=True,
     ),
     dark=True,
 )
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE v2.0 — numbers read from outputs/robustness/*.json")
+footer_caption("GHOST INFRASTRUCTURE v2.2 — numbers read from outputs/robustness_buffer2km/*.json "
+               "(walking network and services extended 2 km beyond the city boundary)")

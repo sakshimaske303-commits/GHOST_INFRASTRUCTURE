@@ -24,7 +24,6 @@ col_a, col_b, col_c = st.columns([0.2, 5.9, 0.2])
 with col_b:
     # imgg1.png is no longer displayed: it is an illustration, not a data-derived map, and its
     # map-like panels (with scale bars) could be mistaken for project results.
-    # See DEFENSIBILITY_PLAN.md (item S5) for the keep/delete decision.
     pass
 
 st.markdown("---")
@@ -40,8 +39,8 @@ subsurface voids as extraction advanced. Rock is not perfectly rigid: once suppo
 from beneath it, overlying strata gradually sag and settle to fill part of that void — a process
 German mining geomorphology calls <strong>Bergsenkung</strong> (mining subsidence). Because
 extraction rarely proceeds uniformly, this settling is differential, producing a shallow,
-saucer-shaped depression at the surface rather than a sudden collapse — visible in the diagram
-above as concentric subsidence contours spreading outward from the old shaft.
+saucer-shaped depression at the surface rather than a sudden collapse, spreading outward from
+the worked area around the old shaft.
 """)
 
 st.markdown("---")

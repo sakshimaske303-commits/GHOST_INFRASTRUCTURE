@@ -24,7 +24,7 @@ GITHUB_URL = "https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE"
 
 page_header(
     "🏭", "GHOST INFRASTRUCTURE",
-    "How 19th-Century Coal Geography Still Shapes Who Gets a \"15-Minute Life\" Today",
+    "Does 19th-Century Coal-Mining Geography Still Shape Who Can Walk to Everyday Services? A Null-Model Test in Bochum and Essen",
 )
 
 st.markdown(
@@ -90,7 +90,7 @@ with col2:
 with col3:
     stat_card("Network Nodes", "69,393", "OSMnx street network")
 with col4:
-    stat_card("15-Min Coverage", "85.8%", "of network nodes")
+    stat_card("Residents Without Access", "1.6%", "Bochum, all services (Zensus 2022)")
 
 st.markdown("---")
 
@@ -100,9 +100,9 @@ card(
         "It is often assumed that a city's industrial past decides which neighbourhoods are well served "
         "today. This project tested that idea for walking access in two Ruhr cities, Bochum and Essen, and "
         "tested it properly: against random locations, for residents rather than street nodes, and with "
-        "satellite-derived settlement age. The apparent 'legacy' effect turned out to be general urban form. "
-        "The real access gaps are small and sit in areas built up after 1975, which is where planning "
-        "attention belongs.",
+        "satellite-derived settlement age. The apparent 'legacy' effect is consistent with general urban form. "
+        "The real access gaps are small, concentrated near the city edges and proportionally more common in "
+        "areas built up after 1975.",
         large=True,
     ),
     dark=True,
@@ -115,12 +115,12 @@ col_left, col_right = st.columns([1.1, 1])
 with col_left:
     st.markdown("<h3>What Is Ghost Infrastructure?</h3>", unsafe_allow_html=True)
     lead(
-        "Bochum's modern shape was never designed for people — it was built around "
-        "<strong>coal mines and steel works</strong>, with railways, roads, and worker-housing "
-        "colonies (Zechensiedlungen) laid out to serve 19th-century industry, not human accessibility."
+        "Much of Bochum's urban pattern grew up around <strong>coal mines and steel works</strong>, "
+        "with railways, roads and worker-housing colonies (Zechensiedlungen) laid out to serve "
+        "19th- and early 20th-century industry."
     )
     lead(
-        "Coal mining ended in Bochum in 1974. This project asks: more than half a century later, "
+        "The last colliery in today's Bochum closed in 1974. This project asks: half a century later, "
         "does that historical industrial geography still leave a measurable imprint on which "
         "neighborhoods get a genuine <strong>\"15-minute city\"</strong> — walkable access to "
         "essential services — and which don't?"
@@ -132,7 +132,8 @@ with col_right:
         + card_body(
             "A first comparison suggested that places near old mines have "
             "<span class='gi-highlight'>better</span> access today. But 1,000 random sets of locations "
-            "in the same city do just as well, and the effect disappears when residents are counted. "
+            "in the same city often do as well, and when residents are counted the effect falls below the "
+            "threshold fixed in advance. "
             "Version 1 of this project reported the first result; version 2 tests it and reports what "
             "actually holds.",
             large=True,
@@ -149,15 +150,15 @@ with f1:
     card(
         kicker("Finding 1") + card_title("No Mining-Specific Legacy")
         + card_body(
-            "Real mine and colony sites are not distinguishable from random built-up locations once "
-            "access is counted for residents, in either city."
+            "Counted for residents, real mine and colony sites do not pass the pre-set test against random "
+            "built-up locations in either city, for street nodes or for residents."
         )
     )
 with f2:
     card(
         kicker("Finding 2") + card_title("Gaps Are Small for People")
         + card_body(
-            "Counting all mapped services, about 2% of Bochum's and under 1% of Essen's residents "
+            "Counting all mapped services, 1.6% of Bochum's and 0.62% of Essen's residents "
             "lack 15-minute walking access (Zensus 2022)."
         )
     )
@@ -165,8 +166,8 @@ with f3:
     card(
         kicker("Finding 3") + card_title("Newer Areas Lag Behind")
         + card_body(
-            "Residents of areas first built up after 1975 (GHSL satellite data) are 2–8 times more "
-            "likely to lack access."
+            "Residents of areas first built up after 1975 (GHSL satellite data) are 2–9 times more "
+            "likely to lack access, although most residents without access live in older areas."
         )
     )
 
@@ -181,7 +182,7 @@ nav_items = [
     ("Accessibility Analysis", "The 15-minute network model"),
     ("The Finding", "Naive comparison, null model, residents"),
     ("Explore Trends", "Live distance-threshold explorer"),
-    ("Interactive Maps & Plots", "Live geospatial exploration plus the three headline charts"),
+    ("Interactive Maps", "Live maps of the historical sites and street-node accessibility"),
     ("Methodology & Data", "Sources, debugging journey, limitations"),
     ("Robustness: Both Cities & Settlement Age", "Essen, urban form, GHSL settlement age"),
 ]

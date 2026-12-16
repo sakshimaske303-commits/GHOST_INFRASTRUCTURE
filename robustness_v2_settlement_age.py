@@ -1,5 +1,5 @@
 """
-robustness_v2_settlement_age.py  --  Phase 3, analysis E of DEFENSIBILITY_PLAN.md (fixed specification).
+robustness_v2_settlement_age.py  --  Phase 3, analysis E of the fixed v2 analysis plan (GI_Development_Log.md, Entry 17).
 
 Earth-observation test of the paper's policy claim that access gaps sit in newer neighbourhoods.
 Data: GHSL GHS-BUILT-S R2023A (JRC / Copernicus Emergency Management Service), built-up surface in m2 per
@@ -16,6 +16,8 @@ Landsat (historical epochs) and Sentinel-2 (recent epochs) imagery.
 Run from the repository root:   python robustness_v2_settlement_age.py
 Reads the GHSL zips directly (no unzipping needed). Needs only Pillow for the GeoTIFFs.
 Output: outputs/robustness/settlement_age_results.json
+Edge-effect check (review issue A1):   python robustness_v2_settlement_age.py --buffered
+  (network and services include a 2 km buffer around the city; output goes to outputs/robustness_buffer2km/)
 """
 import io
 import json
@@ -24,15 +26,14 @@ import zipfile
 
 import geopandas as gpd
 import numpy as np
-import osmnx as ox
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
 from PIL import Image
-from scipy.sparse import csr_matrix
 from scipy.spatial import cKDTree
 
-from robustness_v2 import CITIES, OUT_DIR, UTM, accessibility, project_lonlat, xy_of
+from robustness_v2 import (CITIES, NETWORK, OUT_DIR, UTM, accessibility, build_network, load_graph,
+                           network_paths, project_lonlat, service_xy, xy_of)
 from robustness_v2_population import RESIDENT_RADIUS_M, load_cells
 
 GHSL = {
@@ -79,17 +80,9 @@ def run_city(name, cfg, tiles):
     post = (b1975 < POST_RATIO * b2020).astype(int)
     print(f"cells: {len(cxy):,}  classifiable: {ok.sum():,}  post-1975 cells: {post[ok].sum():,}")
 
-    G = ox.load_graphml(cfg["graph"])
-    gids = [str(n) for n in G.nodes]
-    gpos = {n: i for i, n in enumerate(gids)}
-    gxy = project_lonlat([float(G.nodes[n]["x"]) for n in G.nodes], [float(G.nodes[n]["y"]) for n in G.nodes])
-    e = pd.DataFrame([(gpos[str(u)], gpos[str(v)], float(d["length"])) for u, v, d in G.edges(data=True)],
-                     columns=["u", "v", "L"]).groupby(["u", "v"])["L"].min().reset_index()
-    csr = csr_matrix((e["L"].values, (e["u"].values, e["v"].values)), shape=(len(gids), len(gids)))
-    services = gpd.read_file(cfg["services"])
-    is_point = (services.geometry.geom_type == "Point").values
-    pts_xy = xy_of(services[is_point].to_crs(UTM))
-    all_xy = xy_of(gpd.GeoDataFrame(geometry=services.to_crs(UTM).geometry.centroid, crs=UTM))
+    graph_path, services_path = network_paths(cfg)
+    _, _, gxy, csr = build_network(load_graph(graph_path))
+    _, pts_xy, all_xy = service_xy(gpd.read_file(services_path))
     nearest = cKDTree(gxy).query(cxy)[1]
     acc = {"points_only": accessibility(gxy, csr, pts_xy)[nearest],
            "all_services": accessibility(gxy, csr, all_xy)[nearest]}
@@ -102,7 +95,8 @@ def run_city(name, cfg, tiles):
     logres = np.log1p(np.array([pop[i].sum() for i in cKDTree(cxy).query_ball_point(cxy, RESIDENT_RADIUS_M)]))
 
     w = pop[ok]
-    out = {"n_cells": int(len(cxy)), "n_cells_classifiable": int(ok.sum()),
+    out = {"network": NETWORK, "graph_file": graph_path, "services_file": services_path,
+           "n_cells": int(len(cxy)), "n_cells_classifiable": int(ok.sum()),
            "n_cells_excluded_no_builtup_2020": int((~ok).sum()),
            "residents_excluded": int(pop[~ok].sum()),
            "pct_residents_in_post1975_cells": round(float(w[post[ok] == 1].sum() / w.sum() * 100), 2)}

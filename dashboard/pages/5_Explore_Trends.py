@@ -1,5 +1,5 @@
 import streamlit as st
-import geopandas as gpd
+import pandas as pd
 import plotly.graph_objects as go
 import sys
 import os
@@ -17,7 +17,8 @@ lead(
     "The core finding used a fixed comparison between \"low\" and \"high\" accessibility nodes. Use the "
     "slider below to define your own distance threshold for \"close to a historical site\" and see "
     "how accessibility coverage changes on either side of that line, recalculated live from the "
-    "underlying 69,393-node dataset."
+    "69,393 street nodes (point-mapped services, walking network extended 2 km beyond the city boundary, "
+    "corrected site layer)."
 )
 
 st.markdown("---")
@@ -25,7 +26,8 @@ st.markdown("---")
 
 @st.cache_data
 def load_data():
-    return gpd.read_file(os.path.join(PROJECT_ROOT, "data", "accessibility", "bochum_accessibility_with_distance.gpkg"))
+    # written by export_node_access.py, same access computation as the main results
+    return pd.read_csv(os.path.join(PROJECT_ROOT, "outputs", "robustness_buffer2km", "bochum_node_access.csv.gz"))
 
 
 nodes = load_data()
@@ -35,11 +37,11 @@ threshold = st.slider(
     min_value=200, max_value=3000, value=1500, step=100
 )
 
-close_nodes = nodes[nodes["dist_to_historical_m"] <= threshold]
-far_nodes = nodes[nodes["dist_to_historical_m"] > threshold]
+close_nodes = nodes[nodes["dist_to_site_m"] <= threshold]
+far_nodes = nodes[nodes["dist_to_site_m"] > threshold]
 
-close_pct = (close_nodes["within_15min"].sum() / len(close_nodes) * 100) if len(close_nodes) > 0 else 0
-far_pct = (far_nodes["within_15min"].sum() / len(far_nodes) * 100) if len(far_nodes) > 0 else 0
+close_pct = (close_nodes["access"].sum() / len(close_nodes) * 100) if len(close_nodes) > 0 else 0
+far_pct = (far_nodes["access"].sum() / len(far_nodes) * 100) if len(far_nodes) > 0 else 0
 
 fig = go.Figure()
 fig.add_trace(go.Bar(
@@ -69,7 +71,7 @@ st.plotly_chart(fig, use_container_width=True)
 lead(
     f"At a {threshold}m threshold: {len(close_nodes):,} nodes are classified \"close,\" "
     f"{len(far_nodes):,} nodes are classified \"far.\" The gap between the two bars shows the naive "
-    "association only; The Finding page shows that random locations produce a similar gap."
+    "association only. The Finding page shows that random locations produce a similar gap."
 )
 
 st.markdown("---")

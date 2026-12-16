@@ -13,7 +13,8 @@ st.markdown("---")
 
 lead(
     "Bochum's complete pedestrian street network was acquired via OSMnx from OpenStreetMap, "
-    "along with essential-service points of interest. A 15-minute walking threshold was "
+    "along with essential-service points of interest. Since version 2.1 the network and services extend "
+    "2 km beyond the city boundary, so streets near the boundary can reach services in the neighbouring town. A 15-minute walking threshold was "
     "operationalized as 1,125 meters of true network distance (at 75 meters/minute walking speed) — "
     "computed via Dijkstra's shortest-path algorithm, not a simple straight-line radius."
 )
@@ -24,11 +25,11 @@ col1, col2, col3, col4 = st.columns(4)
 with col1:
     stat_card("Network Nodes", "69,393")
 with col2:
-    stat_card("Street Edges", "169,668")
+    stat_card("Network Extends", "2 km", "beyond the city boundary")
 with col3:
-    stat_card("Point Services Used", "248")
+    stat_card("Point Services", "426", "in and around Bochum")
 with col4:
-    stat_card("15-Min Coverage", "85.8%")
+    stat_card("15-Min Coverage", "86.6%", "of street nodes, point services")
 
 st.markdown("---")
 
@@ -42,10 +43,11 @@ with s2:
 with s3:
     card(card_body("<strong>Daily Needs</strong><br>Supermarkets, convenience stores, parks"))
 card(card_body(
-    "<strong>Important:</strong> these 8 categories were requested from OpenStreetMap (786 features), "
-    "but only the 248 features mapped as <em>points</em> are used by the model. In Bochum every "
-    "hospital and every park, and most schools, are mapped as polygons, so they are not in the "
-    "current model. The 248 points are 75 pharmacies, 75 supermarkets, 58 kindergartens, "
+    "<strong>Important:</strong> these 8 categories were requested from OpenStreetMap. Inside Bochum the "
+    "summer 2026 download had 786 features, of which only the 248 mapped as <em>points</em> enter the "
+    "point-services definition; the all-services definition uses every feature (polygons as centroids). In Bochum every "
+    "hospital and every park, and most schools, are mapped as polygons, so they are only in the "
+    "all-services definition. The 248 points are 75 pharmacies, 75 supermarkets, 58 kindergartens, "
     "26 convenience stores, 11 schools and 3 clinics."
 ))
 

@@ -1,0 +1,66 @@
+{
+  "bochum": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/bochum_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/bochum_essential_services_buffer2km.gpkg",
+    "n_cells": 6924,
+    "n_residents": 353661,
+    "median_cell_to_nearest_node_m": 22.3,
+    "points_only": {
+      "pct_residents_without_access": 10.83,
+      "residents_without_access": 38311,
+      "weighted_mean_dist_low_m": 1494.6,
+      "weighted_mean_dist_high_m": 1382.4,
+      "weighted_cohens_d": 0.152,
+      "null_d_mean": 0.244,
+      "share_null_d_ge_observed": 0.621,
+      "coef_hist_given_center_logres": 0.0002482631888745169,
+      "p_hist_given_center_logres": 1.1270486331170269e-229,
+      "share_null_coef_le_observed": 0.734
+    },
+    "all_services": {
+      "pct_residents_without_access": 1.61,
+      "residents_without_access": 5684,
+      "weighted_mean_dist_low_m": 2074.6,
+      "weighted_mean_dist_high_m": 1383.5,
+      "weighted_cohens_d": 0.942,
+      "null_d_mean": 0.375,
+      "share_null_d_ge_observed": 0.086,
+      "coef_hist_given_center_logres": -0.0003423866086723753,
+      "p_hist_given_center_logres": 2.051294762268682e-120,
+      "share_null_coef_le_observed": 0.104
+    }
+  },
+  "essen": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/essen_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/essen_essential_services_buffer2km.gpkg",
+    "n_cells": 9755,
+    "n_residents": 571031,
+    "median_cell_to_nearest_node_m": 29.2,
+    "points_only": {
+      "pct_residents_without_access": 5.3,
+      "residents_without_access": 30290,
+      "weighted_mean_dist_low_m": 3612.4,
+      "weighted_mean_dist_high_m": 3052.7,
+      "weighted_cohens_d": 0.349,
+      "null_d_mean": 0.328,
+      "share_null_d_ge_observed": 0.478,
+      "coef_hist_given_center_logres": 2.487707222562379e-05,
+      "p_hist_given_center_logres": 9.591365219900646e-09,
+      "share_null_coef_le_observed": 0.495
+    },
+    "all_services": {
+      "pct_residents_without_access": 0.62,
+      "residents_without_access": 3535,
+      "weighted_mean_dist_low_m": 4603.6,
+      "weighted_mean_dist_high_m": 3072.9,
+      "weighted_cohens_d": 0.953,
+      "null_d_mean": 0.704,
+      "share_null_d_ge_observed": 0.373,
+      "coef_hist_given_center_logres": -9.651082487637538e-05,
+      "p_hist_given_center_logres": 1.8403385868814793e-16,
+      "share_null_coef_le_observed": 0.211
+    }
+  }
+}

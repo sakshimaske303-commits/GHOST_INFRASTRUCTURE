@@ -1,0 +1,246 @@
+{
+  "bochum": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/bochum_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/bochum_essential_services_buffer2km.gpkg",
+    "n_nodes_unmatched_by_id": 347,
+    "n_nodes": 69393,
+    "n_sites": 17,
+    "A_null_model": {
+      "draws": 1000,
+      "site_pool": "street-network nodes",
+      "observed_cohens_d": 0.343,
+      "null_d_mean": 0.393,
+      "null_d_5_95": [
+        0.038,
+        0.774
+      ],
+      "observed_d_percentile": 42.2,
+      "share_null_d_ge_observed": 0.578,
+      "share_null_d_positive": 0.972,
+      "observed_coef_hist_given_center": -0.0003514644780952436,
+      "observed_p_hist_given_center": 4.946971309351346e-161,
+      "share_null_coef_le_observed": 0.448
+    },
+    "B_urban_form": {
+      "observed_coef_hist_full_model": -1.0281646906343222e-05,
+      "observed_p_hist_full_model": 0.5009662317387638,
+      "share_null_coef_full_le_observed": 0.412,
+      "observed_difference_m": 265.8,
+      "grid_bootstrap_cell_m": 2000,
+      "n_cells": 52,
+      "grid_bootstrap_ci95_m": [
+        -34.7,
+        606.3
+      ],
+      "leave_one_site_out_d_min": 0.136,
+      "leave_one_site_out_d_max": 0.613,
+      "median_dist_boundary_low_vs_high_m": [
+        1140,
+        1909
+      ],
+      "median_nodes_within_500m_low_vs_high": [
+        253,
+        566
+      ],
+      "per_site_local_access": {
+        "Zeche Hannover": {
+          "n_nodes_within_750m": 333,
+          "pct_with_access_within_750m": 46.5
+        },
+        "Zeche Vereinigte Constantin der Große": {
+          "n_nodes_within_750m": 1086,
+          "pct_with_access_within_750m": 100.0
+        },
+        "Zeche Hannibal": {
+          "n_nodes_within_750m": 942,
+          "pct_with_access_within_750m": 99.8
+        },
+        "Zeche Vereinigte Engelsburg": {
+          "n_nodes_within_750m": 544,
+          "pct_with_access_within_750m": 33.6
+        },
+        "Zeche Vereinigte General & Erbstollen": {
+          "n_nodes_within_750m": 1455,
+          "pct_with_access_within_750m": 99.9
+        },
+        "Zeche Hasenwinkel": {
+          "n_nodes_within_750m": 1295,
+          "pct_with_access_within_750m": 97.6
+        },
+        "Zeche Friederika": {
+          "n_nodes_within_750m": 1354,
+          "pct_with_access_within_750m": 99.9
+        },
+        "Zeche Lothringen": {
+          "n_nodes_within_750m": 1035,
+          "pct_with_access_within_750m": 88.9
+        },
+        "Zeche Dannenbaum": {
+          "n_nodes_within_750m": 1243,
+          "pct_with_access_within_750m": 98.0
+        },
+        "Zeche Neu-Iserlohn": {
+          "n_nodes_within_750m": 130,
+          "pct_with_access_within_750m": 42.3
+        },
+        "Zeche Heinrich Gustav": {
+          "n_nodes_within_750m": 795,
+          "pct_with_access_within_750m": 83.9
+        },
+        "Zeche Mansfeld": {
+          "n_nodes_within_750m": 1203,
+          "pct_with_access_within_750m": 99.8
+        },
+        "Zeche Holland": {
+          "n_nodes_within_750m": 1070,
+          "pct_with_access_within_750m": 100.0
+        },
+        "Siedlung Dahlhauser Heide": {
+          "n_nodes_within_750m": 625,
+          "pct_with_access_within_750m": 90.9
+        },
+        "Kolonie Hannover": {
+          "n_nodes_within_750m": 508,
+          "pct_with_access_within_750m": 99.4
+        },
+        "Am Rübenkamp": {
+          "n_nodes_within_750m": 361,
+          "pct_with_access_within_750m": 51.0
+        },
+        "Siedlung Am Schamberge": {
+          "n_nodes_within_750m": 515,
+          "pct_with_access_within_750m": 0.0
+        }
+      }
+    },
+    "C_service_definition": {
+      "n_service_features": 1435,
+      "n_point_features": 426,
+      "points_only_recompute_match_v1_share": 0.9915,
+      "points_only": {
+        "coverage_pct": 86.56,
+        "n_low": 9329,
+        "mean_dist_low_m": 1675.0,
+        "mean_dist_high_m": 1409.2,
+        "welch_t": 24.851,
+        "cohens_d": 0.343
+      },
+      "all_features": {
+        "coverage_pct": 97.13,
+        "n_low": 1989,
+        "mean_dist_low_m": 2455.0,
+        "mean_dist_high_m": 1415.1,
+        "welch_t": 38.867,
+        "cohens_d": 1.366,
+        "null_d_mean": 0.768,
+        "observed_d_percentile": 89.4,
+        "share_null_d_ge_observed": 0.106
+      }
+    }
+  },
+  "essen": {
+    "network": "buffered",
+    "graph_file": "data/osm_network/essen_walk_network_buffer2km.graphml.gz",
+    "services_file": "data/osm_network/essen_essential_services_buffer2km.gpkg",
+    "n_nodes_unmatched_by_id": 300,
+    "n_nodes": 72027,
+    "n_sites": 8,
+    "A_null_model": {
+      "draws": 1000,
+      "site_pool": "street-network nodes",
+      "observed_cohens_d": 0.335,
+      "null_d_mean": 0.618,
+      "null_d_5_95": [
+        0.082,
+        1.045
+      ],
+      "observed_d_percentile": 16.3,
+      "share_null_d_ge_observed": 0.837,
+      "share_null_d_positive": 0.968,
+      "observed_coef_hist_given_center": 0.00013501126250841484,
+      "observed_p_hist_given_center": 5.4068083125907605e-81,
+      "share_null_coef_le_observed": 0.846
+    },
+    "B_urban_form": {
+      "observed_coef_hist_full_model": -3.150956792103437e-05,
+      "observed_p_hist_full_model": 0.00037751150580591855,
+      "share_null_coef_full_le_observed": 0.39,
+      "observed_difference_m": 559.6,
+      "grid_bootstrap_cell_m": 2000,
+      "n_cells": 75,
+      "grid_bootstrap_ci95_m": [
+        -27.6,
+        1154.0
+      ],
+      "leave_one_site_out_d_min": -0.076,
+      "leave_one_site_out_d_max": 0.458,
+      "median_dist_boundary_low_vs_high_m": [
+        1312,
+        2322
+      ],
+      "median_nodes_within_500m_low_vs_high": [
+        143,
+        462
+      ],
+      "per_site_local_access": {
+        "Zeche Zollverein (Schacht XII)": {
+          "n_nodes_within_750m": 768,
+          "pct_with_access_within_750m": 97.0
+        },
+        "Zeche Carl Funke": {
+          "n_nodes_within_750m": 279,
+          "pct_with_access_within_750m": 65.6
+        },
+        "Zeche Vereinigte Helene & Amalie": {
+          "n_nodes_within_750m": 826,
+          "pct_with_access_within_750m": 100.0
+        },
+        "Zeche Pörtingsiepen": {
+          "n_nodes_within_750m": 131,
+          "pct_with_access_within_750m": 9.2
+        },
+        "Siedlung Carl Funke": {
+          "n_nodes_within_750m": 525,
+          "pct_with_access_within_750m": 87.6
+        },
+        "Mathias-Stinnes-Siedlung": {
+          "n_nodes_within_750m": 529,
+          "pct_with_access_within_750m": 92.6
+        },
+        "Kolonie Zollverein III": {
+          "n_nodes_within_750m": 618,
+          "pct_with_access_within_750m": 100.0
+        },
+        "Kolonie Beisen": {
+          "n_nodes_within_750m": 358,
+          "pct_with_access_within_750m": 100.0
+        }
+      }
+    },
+    "C_service_definition": {
+      "n_service_features": 1913,
+      "n_point_features": 497,
+      "points_only_recompute_match_v1_share": 0.9928,
+      "points_only": {
+        "coverage_pct": 89.08,
+        "n_low": 7864,
+        "mean_dist_low_m": 3693.1,
+        "mean_dist_high_m": 3133.5,
+        "welch_t": 23.395,
+        "cohens_d": 0.335
+      },
+      "all_features": {
+        "coverage_pct": 97.92,
+        "n_low": 1498,
+        "mean_dist_low_m": 3919.1,
+        "mean_dist_high_m": 3179.2,
+        "welch_t": 14.052,
+        "cohens_d": 0.442,
+        "null_d_mean": 0.84,
+        "observed_d_percentile": 19.7,
+        "share_null_d_ge_observed": 0.803
+      }
+    }
+  }
+}

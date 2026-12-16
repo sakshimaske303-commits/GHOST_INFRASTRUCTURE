@@ -1,7 +1,19 @@
-"""build_bochum_interactive_map.py — folium rebuild of the Bochum overlay map, replacing the old QGIS2Web export. Matches the Essen map's style (dark tiles, orange/lightblue markers, low-access heatmap)."""
-import geopandas as gpd
+"""build_bochum_interactive_map.py — folium map of Bochum: historical sites (corrected v2.2 layer) and a heatmap of
+street nodes without 15-minute access to a point-mapped service. Access is computed as in the main results
+(robustness_v2.py --buffered): walking network and services extended 2 km beyond the city boundary.
+Run from the repository root:  python src/visualization/build_bochum_interactive_map.py
+"""
+import os
+import sys
+
 import folium
+import geopandas as gpd
+import numpy as np
 from folium.plugins import HeatMap
+from scipy.spatial import cKDTree
+
+sys.path.insert(0, os.getcwd())  # repository root, for the shared accessibility code
+from robustness_v2 import CITIES, accessibility, build_network, load_graph, service_xy, xy_of  # noqa: E402
 
 OUT = "outputs/maps/bochum_interactive_map.html"
 
@@ -14,8 +26,16 @@ def load_layers():
     boundary = gpd.read_file("data/boundaries/gadm41_DEU.gpkg", layer="ADM_ADM_4")
     boundary = boundary[boundary["NAME_4"] == "Bochum"][["NAME_4", "geometry"]]
 
-    acc = gpd.read_file("data/accessibility/bochum_accessibility_with_distance.gpkg").to_crs(4326)
-    low_access = acc[acc["within_15min"] == False]
+    cfg = CITIES["bochum"]
+    nodes = gpd.read_file(cfg["nodes"])
+    xy = xy_of(nodes.to_crs("EPSG:32632"))
+    gids, gpos, gxy, csr = build_network(load_graph(cfg["graph_buffered"]))
+    order = np.array([gpos.get(str(k), -1) for k in nodes["osmid"]])
+    if (order < 0).any():
+        order[order < 0] = cKDTree(gxy).query(xy[order < 0])[1]
+    _, pts_xy, _ = service_xy(gpd.read_file(cfg["services_buffered"]))
+    access = accessibility(gxy, csr, pts_xy)[order]
+    low_access = nodes[access == 0].to_crs(4326)
 
     mines = gpd.read_file("data/historical_georeferenced/bochum_coal_mines.gpkg").to_crs(4326)
     colonies = gpd.read_file("data/historical_georeferenced/bochum_zechensiedlungen.gpkg").to_crs(4326)
@@ -37,7 +57,7 @@ def build():
     ).add_to(m)
 
     heat_data = [[pt.y, pt.x] for pt in low_access.geometry]
-    HeatMap(heat_data, name=f"Low 15-Min Accessibility (heatmap, n={len(heat_data):,})").add_to(m)
+    HeatMap(heat_data, name=f"No 15-min access, point services (heatmap, n={len(heat_data):,} street nodes)").add_to(m)
 
     mine_years = f"{int(mines['opening_year'].min())}-{int(mines['closing_year'].max())}"
     mines_group = folium.FeatureGroup(name=f"Coal Mines ({mine_years})")
@@ -45,7 +65,8 @@ def build():
         popup_html = (
             f"<b>{row['mine_name']}</b><br>"
             f"District: {row['district']}<br>"
-            f"Active: {int(row['opening_year'])}–{int(row['closing_year'])}"
+            f"Active: {int(row['opening_year'])}–{int(row['closing_year'])}<br>"
+            f"<small>Source: {row['source']}</small>"
         )
         folium.Marker(
             [row.geometry.y, row.geometry.x],
@@ -62,7 +83,8 @@ def build():
             f"<b>{row['settlement_name']}</b><br>"
             f"Associated Mine: {row['associated_mine']}<br>"
             f"District: {row['district']}<br>"
-            f"Built: {int(row['construction_start'])}–{int(row['construction_end'])}"
+            f"Built: {int(row['construction_start'])}–{int(row['construction_end'])}<br>"
+            f"<small>Source: {row['source']}</small>"
         )
         folium.Marker(
             [row.geometry.y, row.geometry.x],

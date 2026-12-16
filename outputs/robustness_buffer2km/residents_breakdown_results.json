@@ -1,0 +1,44 @@
+{
+  "bochum": {
+    "network": "buffered",
+    "residents": 353661,
+    "pct_all_residents_within_1125m_of_boundary": 28.33,
+    "points_only": {
+      "residents_without_access": 38311,
+      "pct_of_them_in_pre1975_cells": 77.43,
+      "pct_of_them_in_post1975_cells": 22.57,
+      "pct_of_them_within_1125m_of_boundary": 44.77,
+      "interior_pct_without_access_pre1975": 7.68,
+      "interior_pct_without_access_post1975": 13.69
+    },
+    "all_services": {
+      "residents_without_access": 5684,
+      "pct_of_them_in_pre1975_cells": 69.97,
+      "pct_of_them_in_post1975_cells": 30.03,
+      "pct_of_them_within_1125m_of_boundary": 64.43,
+      "interior_pct_without_access_pre1975": 0.61,
+      "interior_pct_without_access_post1975": 2.3
+    }
+  },
+  "essen": {
+    "network": "buffered",
+    "residents": 571031,
+    "pct_all_residents_within_1125m_of_boundary": 23.38,
+    "points_only": {
+      "residents_without_access": 30290,
+      "pct_of_them_in_pre1975_cells": 67.74,
+      "pct_of_them_in_post1975_cells": 32.26,
+      "pct_of_them_within_1125m_of_boundary": 47.61,
+      "interior_pct_without_access_pre1975": 2.59,
+      "interior_pct_without_access_post1975": 11.09
+    },
+    "all_services": {
+      "residents_without_access": 3535,
+      "pct_of_them_in_pre1975_cells": 43.77,
+      "pct_of_them_in_post1975_cells": 56.23,
+      "pct_of_them_within_1125m_of_boundary": 50.13,
+      "interior_pct_without_access_pre1975": 0.16,
+      "interior_pct_without_access_post1975": 2.1
+    }
+  }
+}

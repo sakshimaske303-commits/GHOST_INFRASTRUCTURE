@@ -1,5 +1,5 @@
 """
-robustness_v2.py  --  Phase 2 analyses A, B, C of DEFENSIBILITY_PLAN.md (fixed specification).
+robustness_v2.py  --  Phase 2 analyses A, B, C of the fixed v2 analysis plan (GI_Development_Log.md, Entry 17).
 
 A. Null model: 1,000 random sets of n sites (17 Bochum / 8 Essen) drawn from street-network nodes
    (the built-up-area proxy). Percentile of the observed Cohen's d and of the logit coefficient for
@@ -13,11 +13,19 @@ C. Service definition: accessibility recomputed with ALL service features (polyg
 
 Run from the repository root:   python robustness_v2.py
 Outputs: outputs/robustness/robustness_results.json, outputs/robustness/null_model.png
+
+Edge-effect check (review issue A1):   python robustness_v2.py --buffered
+  Accessibility is then computed on the network and services downloaded for the city boundary
+  buffered by 2 km (download_network_buffered.py), so walks may cross the city boundary. The analysis
+  units stay the same (street nodes / Zensus cells inside the city). Outputs go to
+  outputs/robustness_buffer2km/ and the clipped results in outputs/robustness/ are left untouched.
 Runtime: about 15-30 minutes (mostly the 1,000-draw logit null models).
-Do not change the settings below after the results are frozen (see DEFENSIBILITY_PLAN.md, section 0).
+Do not change the settings below after the results are frozen (GI_Development_Log.md, Entry 17).
 """
+import gzip
 import json
 import os
+import sys
 
 import geopandas as gpd
 import matplotlib
@@ -40,13 +48,19 @@ GRID_M = 2000
 DENSITY_RADIUS_M = 500
 SITE_RADIUS_M = 750
 MAX_DIST_M = 1125  # 15 min at 75 m/min, as in v1
-OUT_DIR = os.path.join("outputs", "robustness")
+# Network used for accessibility: "clipped" (city boundary, the original v2 setting) or "buffered"
+# (boundary + 2 km, review issue A1). Read from the command line so the population and settlement-age
+# scripts, which import these settings, use the same mode.
+NETWORK = "buffered" if "--buffered" in sys.argv else "clipped"
+OUT_DIR = os.path.join("outputs", "robustness_buffer2km" if NETWORK == "buffered" else "robustness")
 
 CITIES = {
     "bochum": {
         "nodes": "data/accessibility/bochum_accessibility_with_distance.gpkg",
         "graph": "data/osm_network/bochum_walk_network.graphml",
         "services": "data/osm_network/bochum_essential_services.gpkg",
+        "graph_buffered": "data/osm_network/bochum_walk_network_buffer2km.graphml.gz",
+        "services_buffered": "data/osm_network/bochum_essential_services_buffer2km.gpkg",
         "mines": "data/historical_georeferenced/bochum_coal_mines.gpkg",
         "colonies": "data/historical_georeferenced/bochum_zechensiedlungen.gpkg",
         "boundary": "data/boundaries/bochum_city.gpkg",
@@ -56,6 +70,8 @@ CITIES = {
         "nodes": "data/accessibility/essen_accessibility_with_distance.gpkg",
         "graph": "data/osm_network/essen_walk_network.graphml",
         "services": "data/osm_network/essen_essential_services.gpkg",
+        "graph_buffered": "data/osm_network/essen_walk_network_buffer2km.graphml.gz",
+        "services_buffered": "data/osm_network/essen_essential_services_buffer2km.gpkg",
         "mines": "data/historical_georeferenced/essen_coal_mines.gpkg",
         "colonies": "data/historical_georeferenced/essen_zechensiedlungen.gpkg",
         "boundary": "data/boundaries/essen_city.gpkg",
@@ -93,6 +109,40 @@ def percentile_of(obs, null, more_extreme="greater"):
     return float((null > obs).mean() * 100), float((null <= obs).mean())
 
 
+def network_paths(cfg):
+    """Graph and services files for the selected NETWORK mode."""
+    if NETWORK == "buffered":
+        return cfg["graph_buffered"], cfg["services_buffered"]
+    return cfg["graph"], cfg["services"]
+
+
+def load_graph(path):
+    """Loads a GraphML file; gzip-compressed files (.gz) are decompressed in memory."""
+    if path.endswith(".gz"):
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return ox.load_graphml(graphml_str=f.read())
+    return ox.load_graphml(path)
+
+
+def build_network(G):
+    """Node ids (as str), node coordinates in UTM, and a sparse edge-length matrix (shortest parallel edge)."""
+    gids = [str(n) for n in G.nodes]
+    gpos = {n: i for i, n in enumerate(gids)}
+    gxy = project_lonlat([float(G.nodes[n]["x"]) for n in G.nodes], [float(G.nodes[n]["y"]) for n in G.nodes])
+    e = pd.DataFrame([(gpos[str(u)], gpos[str(v)], float(d["length"])) for u, v, d in G.edges(data=True)],
+                     columns=["u", "v", "L"]).groupby(["u", "v"])["L"].min().reset_index()
+    csr = csr_matrix((e["L"].values, (e["u"].values, e["v"].values)), shape=(len(gids), len(gids)))
+    return gids, gpos, gxy, csr
+
+
+def service_xy(services):
+    """Point-only service coordinates and all-service coordinates (polygons as centroids), in UTM."""
+    is_point = (services.geometry.geom_type == "Point").values
+    pts_xy = xy_of(services[is_point].to_crs(UTM))
+    all_xy = xy_of(gpd.GeoDataFrame(geometry=services.to_crs(UTM).geometry.centroid, crs=UTM))
+    return is_point, pts_xy, all_xy
+
+
 def accessibility(graph_nodes_xy, csr, service_xy):
     src = np.unique(cKDTree(graph_nodes_xy).query(service_xy)[1])
     dist = dijkstra(csr, directed=True, indices=src, min_only=True, limit=MAX_DIST_M + 1e-6)
@@ -107,7 +157,25 @@ def run_city(name, cfg):
     nodes = gpd.read_file(cfg["nodes"]).to_crs(UTM)
     nodes["osmid_key"] = nodes["osmid"].astype(str)
     xy = xy_of(nodes)
-    access_v1 = nodes["within_15min"].astype(int).values
+    stored_v1 = nodes["within_15min"].astype(int).values
+
+    # ---- accessibility on the selected network (C is reported below; computed here so that, in
+    #      buffered mode, the null model uses the buffered points-only outcome). No random numbers used.
+    graph_path, services_path = network_paths(cfg)
+    gids, gpos, gxy, csr = build_network(load_graph(graph_path))
+    order = np.array([gpos.get(k, -1) for k in nodes["osmid_key"]])
+    n_unmatched = int((order < 0).sum())
+    if n_unmatched:  # in-city node not in this graph (possible in buffered mode): use the nearest graph node
+        order[order < 0] = cKDTree(gxy).query(xy[order < 0])[1]
+    services = gpd.read_file(services_path)
+    is_point, pts_xy, all_xy = service_xy(services)
+    acc_points = accessibility(gxy, csr, pts_xy)[order]
+    acc_all = accessibility(gxy, csr, all_xy)[order]
+    match_v1 = float((acc_points == stored_v1).mean())
+    print(f"network: {NETWORK}; in-city nodes matched by id: {len(order) - n_unmatched:,}, by nearest node: {n_unmatched:,}")
+    print(f"points-only recompute matches stored v1 flag for {100 * match_v1:.2f}% of nodes")
+    # clipped mode: the stored v1 flag (identical to acc_points, see the check above), as in the frozen v2 run
+    access_v1 = acc_points if NETWORK == "buffered" else stored_v1
 
     mines = gpd.read_file(cfg["mines"]).to_crs(UTM)
     colonies = gpd.read_file(cfg["colonies"]).to_crs(UTM)
@@ -170,27 +238,7 @@ def run_city(name, cfg):
         per_site[nm] = {"n_nodes_within_750m": len(ii),
                         "pct_with_access_within_750m": round(float(access_v1[ii].mean() * 100), 1) if ii else None}
 
-    # ---- C: service definition (points only vs all features)
-    G = ox.load_graphml(cfg["graph"])
-    gids = [str(n) for n in G.nodes]
-    gpos = {n: i for i, n in enumerate(gids)}
-    gxy = project_lonlat([float(G.nodes[n]["x"]) for n in G.nodes], [float(G.nodes[n]["y"]) for n in G.nodes])
-    e = pd.DataFrame([(gpos[str(u)], gpos[str(v)], float(d["length"])) for u, v, d in G.edges(data=True)],
-                     columns=["u", "v", "L"]).groupby(["u", "v"])["L"].min().reset_index()
-    csr = csr_matrix((e["L"].values, (e["u"].values, e["v"].values)), shape=(len(gids), len(gids)))
-    order = np.array([gpos[k] for k in nodes["osmid_key"]])
-
-    services = gpd.read_file(cfg["services"])
-    is_point = (services.geometry.geom_type == "Point").values
-    pts_xy = xy_of(services[is_point].to_crs(UTM))
-    services_utm = services.to_crs(UTM)
-    all_xy = xy_of(gpd.GeoDataFrame(geometry=services_utm.geometry.centroid, crs=UTM))  # polygon -> centroid
-
-    acc_points = accessibility(gxy, csr, pts_xy)[order]
-    acc_all = accessibility(gxy, csr, all_xy)[order]
-    match_v1 = float((acc_points == access_v1).mean())
-    print(f"points-only recompute matches stored v1 flag for {100 * match_v1:.2f}% of nodes")
-
+    # ---- C: service definition (points only vs all features); accessibility computed above
     def summary(acc):
         low, high = dist_hist[acc == 0], dist_hist[acc == 1]
         t, p = stats.ttest_ind(low, high, equal_var=False)
@@ -206,6 +254,8 @@ def run_city(name, cfg):
     pct_d_all, p_d_all = percentile_of(sum_all["cohens_d"], null_d_all, "greater")
 
     res = {
+        "network": NETWORK, "graph_file": graph_path, "services_file": services_path,
+        "n_nodes_unmatched_by_id": n_unmatched,
         "n_nodes": int(len(xy)), "n_sites": int(n_sites),
         "A_null_model": {
             "draws": N_NULL, "site_pool": "street-network nodes",

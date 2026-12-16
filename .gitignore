@@ -15,3 +15,23 @@ data/population/Zensus2022_Bevoelkerungszahl/
 # Recreate locally with: python extract_city_boundaries.py
 data/boundaries/bochum_city.gpkg
 data/boundaries/essen_city.gpkg
+
+# Internal working plan (not part of the public repository)
+DEFENSIBILITY_PLAN.md
+
+# Local environments, editor and OS files
+.venv/
+venv/
+env/
+.env
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.swp
+
+# Local working folders
+_to_delete/

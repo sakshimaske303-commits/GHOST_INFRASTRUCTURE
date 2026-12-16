@@ -1,8 +1,11 @@
 """Figure: share of residents without 15-minute access, in areas built up before vs after 1975.
 Reads the frozen results in outputs/robustness/settlement_age_results.json (no analysis here).
-Run from the repository root:  python plot_settlement_age.py
+Run from the repository root:  python plot_settlement_age.py --buffered   (main results, v2.1)
+                               python plot_settlement_age.py              (boundary-clipped network)
 """
 import json
+import os
+import sys
 from decimal import ROUND_HALF_UP, Decimal
 
 import matplotlib
@@ -10,7 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-with open("outputs/robustness/settlement_age_results.json", encoding="utf-8") as f:
+OUT_DIR = os.path.join("outputs", "robustness_buffer2km" if "--buffered" in sys.argv else "robustness")
+with open(os.path.join(OUT_DIR, "settlement_age_results.json"), encoding="utf-8") as f:
     r = json.load(f)
 
 groups = [("bochum", "points_only", "Bochum\n(point services)"),
@@ -55,7 +59,9 @@ ax.legend(frameon=False, fontsize=10, loc="upper right", labelcolor=INK)
 ax.set_title("Residents of post-1975 development are more often without 15-minute access",
              loc="left", fontsize=12, color=INK, pad=14)
 fig.text(0.01, 0.01, "Zensus 2022 100 m grid (residents); GHSL GHS-BUILT-S R2023A 1975 and 2020 (settlement age); "
-         "post-1975 = 1975 built-up surface < 50% of 2020 value.", fontsize=8, color=MUTED)
-fig.tight_layout(rect=[0, 0.04, 1, 1])
-fig.savefig("outputs/robustness/settlement_age.png", dpi=200, facecolor=SURFACE)
-print("Saved: outputs/robustness/settlement_age.png")
+         "post-1975 = 1975 built-up surface < 50% of 2020 value."
+         + ("\nWalking network and services include a 2 km buffer beyond the city boundary." if "--buffered" in sys.argv else ""),
+         fontsize=8, color=MUTED)
+fig.tight_layout(rect=[0, 0.07 if "--buffered" in sys.argv else 0.04, 1, 1])
+fig.savefig(os.path.join(OUT_DIR, "settlement_age.png"), dpi=200, facecolor=SURFACE)
+print(f"Saved: {os.path.join(OUT_DIR, 'settlement_age.png')}")
