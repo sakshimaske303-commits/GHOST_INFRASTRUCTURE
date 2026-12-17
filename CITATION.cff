@@ -14,21 +14,19 @@ identifiers:
     description: "Zenodo archive of GHOST INFRASTRUCTURE v1.1.0"
 doi: "10.5281/zenodo.21761320"
 abstract: >-
-  Tests whether present-day 15-minute walking access in Bochum and Essen
-  (Ruhr, Germany) is associated with the location of historical coal mines and
-  worker colonies beyond what general urban form explains. Accessibility is
-  modelled on OpenStreetMap pedestrian networks extended 2 km beyond each city
-  boundary, residents come from the Zensus 2022 100 m grid, and settlement age
-  from GHSL built-up surface (1975, 2020). A naive comparison suggests a legacy
-  effect (Cohen's d = 0.343 in Bochum), but a null model of 1,000 random site
-  sets reproduces it (57.8% of random sets reach the real effect in Bochum,
-  83.7% in Essen). The real sites do not pass the pre-set 95% threshold in
-  either city, for street nodes or for residents. Rates of no
-  access are two to nine times higher in areas first built up after 1975,
-  although most residents without access live in older areas. Version 2.2
-  corrects the historical site layer after a fact audit. Version 2.1
-  extended the networks beyond the city boundaries. Version 2.0 replaced the
-  v1.1 "path dependency of centrality" claim after an internal review.
+  Asks whether residents who live near the historical coal mines and worker
+  colonies of Bochum and Essen (Ruhr, Germany) are more or less likely than
+  other residents to lack full 15-minute walking access, that is a food shop,
+  doctor, pharmacy, school, kindergarten and park all within 1,125 m on the
+  OpenStreetMap walking network. Residents come from the Zensus 2022 100 m
+  grid, sites are chosen by a written rule from Wikidata, Wikipedia and the
+  Bochum monument list, and settlement age comes from GHSL (1975, 2020).
+  35.0% of Bochum's and 32.3% of Essen's residents lack full access. In Bochum
+  living within 750 m of a site makes no difference (34.9% against 35.1%). In
+  Essen it does (38.9% against 27.6%), passing a pre-specified test against two
+  null models, mostly through doctors' practices. The test detects differences
+  of 10 percentage points but not 5. Version 2.3 replaces the any-one-service
+  outcome and the hand-picked site list of version 2.2.
 keywords:
   - 15-minute city
   - walking accessibility
@@ -41,5 +39,5 @@ keywords:
   - Ruhr
   - network analysis
 license: MIT
-version: 2.2.0
-date-released: "2026-10-16"
+version: 2.3.0
+date-released: "2026-12-17"

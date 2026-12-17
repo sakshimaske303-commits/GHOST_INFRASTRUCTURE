@@ -1,0 +1,40 @@
+{
+  "osmnx_version": "2.1.1",
+  "extra_tags": {
+    "amenity": [
+      "doctors"
+    ],
+    "healthcare": [
+      "doctor"
+    ],
+    "shop": [
+      "bakery"
+    ]
+  },
+  "buffer_m": 2000,
+  "cities": {
+    "bochum": {
+      "extra_services_features": 651,
+      "doctors_inside_city": 293,
+      "bakeries_inside_city": 136,
+      "extra_services_downloaded_utc": "2026-12-17T04:05:10+00:00",
+      "extra_services_overpass_url": "https://overpass-api.de/api",
+      "wikidata_entries": 293,
+      "wikidata_inside_city": 125,
+      "wikidata_downloaded_utc": "2026-12-17T04:05:17+00:00",
+      "denkmal_siedlung_features": 29,
+      "denkmal_siedlung_url": "https://bochum.opendata.ruhr/dataset/da00d19e-2349-4051-a0f1-dbd156ac1a5a/resource/53e38f9b-89b2-4ff8-8841-73b975951d3b/download/bochum_denkmal_siedlung.geojson",
+      "denkmal_siedlung_downloaded_utc": "2026-12-17T04:10:49+00:00"
+    },
+    "essen": {
+      "extra_services_features": 559,
+      "doctors_inside_city": 234,
+      "bakeries_inside_city": 194,
+      "extra_services_downloaded_utc": "2026-12-17T04:10:42+00:00",
+      "extra_services_overpass_url": "https://overpass-api.de/api",
+      "wikidata_entries": 285,
+      "wikidata_inside_city": 226,
+      "wikidata_downloaded_utc": "2026-12-17T04:10:47+00:00"
+    }
+  }
+}

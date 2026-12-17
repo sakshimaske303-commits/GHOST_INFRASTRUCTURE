@@ -2,55 +2,57 @@
 
 *Does 19th-Century Coal-Mining Geography Still Shape Who Can Walk to Everyday Services? A Null-Model Test in Bochum and Essen*
 
-**Executive Summary** · Sakshi D. Maske · ORCID [0009-0002-5683-5966](https://orcid.org/0009-0002-5683-5966) · Version 2.2
+**Executive Summary** · Sakshi D. Maske · ORCID [0009-0002-5683-5966](https://orcid.org/0009-0002-5683-5966) · Version 2.3
 
 ---
 
 ## Problem
 
-Bochum and Essen, in Germany's Ruhr region, grew around coal mines and the housing colonies built for miners. People often say this past still decides which neighbourhoods are well served today. If that were true, it would matter for where a city puts money to make shops, schools and doctors reachable on foot. But the old sites lie inside the built-up city, and almost every place inside the city has better access than its thinly built edge. So places near old mines will look well served even if the mines played no part.
+Bochum and Essen, in Germany's Ruhr region, grew around coal mines and the housing colonies built for miners. People often say this past still decides which neighbourhoods are well served today. If that were true, it would matter for where a city puts money to make shops, schools and doctors reachable on foot. But the old sites lie inside the built-up city, where people and services are. So any test has to compare the real sites with comparable sets of places, not with the city as a whole.
 
 ## Research Question
 
-Is 15-minute walking access in Bochum and Essen today linked to where the old coal mines and colonies were, beyond what the shape of the city already explains?
+Are residents who live near the old coal mines and colonies of Bochum and Essen more or less likely than other residents to miss everyday needs within a 15-minute walk?
 
-- **RQ1:** Do the real mine and colony sites have better access than random places in the same city, for street points and for residents?
-- **RQ2:** If not, what does mark the places where access is missing?
+- **RQ1:** Does the share of residents without full access near the real sites differ from what random sets of sites show?
+- **RQ2:** Which places and which needs make up the gaps?
 
 ## Data and Method
 
-- **Historical sites:** 13 coal mines and 4 worker colonies in Bochum, 4 and 4 in Essen, as points. I checked every site against the heritage record and corrected two misplaced colony points.
-- **Walking access:** the OpenStreetMap walking network (69,393 street points inside Bochum, 72,027 inside Essen), extended 2 km past each city boundary so that walks can reach services in the next town. A place has access if an essential service is within 1,125 m along the network, which is 15 minutes at 75 m a minute. I use two definitions, point-mapped services only and all mapped services.
-- **Residents:** the Zensus 2022 100 m population grid, so that access is counted for people, not only for street points.
+- **Full access:** a resident has it if a food shop, a doctor, a pharmacy, a school, a kindergarten and a park are all within 1,125 m on the OpenStreetMap walking network, which is 15 minutes at 75 m a minute. The network goes 2 km past each city boundary so that walks can reach the next town.
+- **Residents:** the Zensus 2022 100 m population grid, 353,661 people in Bochum and 571,031 in Essen.
+- **Historical sites:** chosen by a written rule. Every colliery in today's city with a Wikidata entry and a German Wikipedia article that was working at some time in 1900 to 1914 and had a shaft, and every colony built by a colliery or mining company. That is 35 collieries and 9 colonies in Bochum, 54 and 6 in Essen.
 - **Settlement age:** the GHSL built-up surface for 1975 and 2020, made from Landsat and Sentinel-2.
-- **Main test:** the real sites against 1,000 random sets of the same number of places from the same city. I wrote the decision rule before the population and settlement-age steps. The legacy idea holds only if the real sites beat 95% of random sets with both service definitions and for residents.
+- **Main test:** the share without full access within 750 m of a site minus the share elsewhere, against 1,000 random sets of sites drawn one by one and 1,000 where the real clusters of sites are moved as a whole. I fixed the outcome, the site rule, the tests and the decision rule before downloading the new data. The legacy idea holds for a city only if the real value is outside the middle 95% of both.
 
 ## Findings
 
 | Analysis | Result |
 |---|---|
-| Plain comparison | Street points without access lie farther from the old sites (Cohen's d = 0.343 in Bochum, 0.335 in Essen) |
-| Random places, street points | 57.8% of random sets do at least as well as the real sites in Bochum, 83.7% in Essen. With all services, 10.6% and 80.3% |
-| Random places, residents | 62.1% (point services) and 8.6% (all services) in Bochum, 47.8% and 37.3% in Essen. None of the eight tests passes the 95% line |
-| Shape of the city | With distance to the boundary and street density added, the Bochum site coefficient is close to zero (p = 0.50) |
-| Residents without access | 10.8% in Bochum and 5.3% in Essen with point services, 1.6% and 0.62% with all services |
-| Settlement age | With all services, 1.3% of Bochum's residents in older areas lack access against 4.1% in areas built up after 1975 (Essen 0.30% against 2.6%). Across the four cases the rate is 2.2 to 8.8 times higher in newer areas |
-| Who the gaps affect | Most residents without access still live in older areas in three of four cases (with all services, 70% in Bochum, 44% in Essen) |
-| Site check | Two colony points were 1.3 and 2.1 km off. With them corrected, an earlier borderline Bochum result (94.8%) fell to 91.4% |
+| Residents without full access | 35.0% in Bochum and 32.3% in Essen. With the old "any one service" measure it was 1.61% and 0.62% |
+| Bochum, near the sites against elsewhere | 34.9% against 35.1%. An ordinary value in both random tests. No link |
+| Essen, near the sites against elsewhere | 38.9% against 27.6%, a difference of 11.3 points. Only 0.7% of random sets reach it in both tests. The fixed rule is met |
+| Collieries and colonies apart | In Essen the difference comes from the 54 collieries. The 6 colonies show nothing. In Bochum neither stands out |
+| Other statistics | The distance-based statistics do not show the Essen difference. It is a near-or-not contrast, not a steady change with distance |
+| Extra check (not in the plan) | The Essen difference stays when distance to the centre and local density are taken into account (odds ratio 1.67 without, 1.86 with) |
+| Which need | In Essen mostly doctors. 28.7% of residents near the sites have no doctor within 15 minutes, against 19.8% elsewhere |
+| What the test can see | A true difference of 10 points every time, one of 5 points not at all |
+| Settlement age | In areas where most built-up surface was added after 1975, 56.0% lack full access in Bochum and 53.7% in Essen, against 32.2% and 29.1% in older areas |
+| Who the gaps affect | 81.1% of residents without full access in Bochum and 78.6% in Essen live in older areas |
 
 ## What It Means
 
-The old mining sites do not stand out. Almost any set of places inside the built-up city shows the same pattern, because access is good inside the city and weaker at its edge. For people, the gaps are small. They sit mostly near the city edge, and they are more common in areas built up after 1975, although most of the people affected live in older areas.
+About a third of residents in both cities miss at least one everyday need within a 15-minute walk. In Bochum the old mining sites do not stand out. In Essen the areas around the old collieries have fewer doctors within walking distance, and this is not explained by distance to the centre or by density. But the Essen result is narrow and just above what the test can see, and it rests mostly on how doctors are mapped in OpenStreetMap. It is a description, not a cause.
 
-For anyone who wants to test a legacy like this, the study suggests three things. Check every historical point against a source before using it, because two wrong points made a borderline result here. Compare the real sites with random places in the same city. And count residents, not only street points.
+For anyone who wants to test a legacy like this, the study suggests four things. Measure access the way the concept means it, with all daily needs, not any one service. Choose the historical sites by a written rule. Compare them with random sites that keep their clusters. And check what size of effect the test can actually see.
 
 ## Limitations
 
-There are only 17 sites in Bochum and 8 in Essen, as points, so the test can only show a large effect. Two Essen points are not yet checked against their cited records. Access is a yes-or-no measure, every service type counts the same, and the distance to the sites is a straight line. The study covers two cities at one point in time and has no data on income or car ownership. The settlement-age result is an association, not a cause, and the 1975 GHSL layer is less accurate than the recent ones.
+The site rule depends on Wikidata and Wikipedia, and the two cities use different sources for colonies. Doctors and schools were not checked against official registers. The test cannot see differences smaller than about 10 points. Distances to the sites are straight lines, and the 750 m zone is one choice. The study covers two cities at one point in time and has no data on income or car ownership. The 1975 GHSL layer is less accurate than the recent ones.
 
 ## Earlier Versions
 
-Version 1.1 read the plain comparison as a "path dependency of centrality". It was never tested against random places, it used only 248 of 786 service features, and its Local Moran's I support appears by construction. Version 2.0 added the random-place test, residents and settlement age. Version 2.1 extended the network 2 km past the city boundary. Version 2.2 corrected the site layer, and the borderline Bochum result of version 2.1 is withdrawn. The Development Log lists each change.
+Version 1.1 read a plain comparison as a "path dependency of centrality" without testing it against random places. Version 2.0 added the random-place test, residents and settlement age. Version 2.1 extended the network past the city boundary. Version 2.2 corrected two misplaced colony points and withdrew a borderline Bochum result. Version 2.3 changed the access measure to all six needs, chose the sites by a rule and added a second random test and a power test. The Development Log lists each change.
 
 ---
 

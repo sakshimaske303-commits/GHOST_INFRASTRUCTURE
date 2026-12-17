@@ -1,0 +1,461 @@
+{
+  "settings": {
+    "near_m": 750,
+    "max_walk_m": 1125,
+    "seed": 42,
+    "n_null": 1000,
+    "n_null_power": 500,
+    "n_plant": 200,
+    "plant_sizes_pp": [
+      2,
+      5,
+      10,
+      15
+    ],
+    "site_file": "data/sites_v23/site_layer_v23.csv"
+  },
+  "bochum": {
+    "n_cells": 6924,
+    "n_residents": 353661,
+    "service_counts_in_buffer": {
+      "food": 497,
+      "doctor": 439,
+      "pharmacy": 136,
+      "school": 245,
+      "kindergarten": 341,
+      "park": 386
+    },
+    "pct_residents_reaching": {
+      "food": 92.44,
+      "doctor": 82.37,
+      "pharmacy": 77.58,
+      "school": 84.44,
+      "kindergarten": 92.33,
+      "park": 89.07
+    },
+    "pct_residents_full_access": 65.0,
+    "pct_residents_without_full_access": 35.0,
+    "mean_needs_reached_popweighted": 5.182,
+    "pct_residents_by_needs_reached": {
+      "0": 1.27,
+      "1": 2.37,
+      "2": 3.29,
+      "3": 6.34,
+      "4": 8.41,
+      "5": 13.33,
+      "6": 65.0
+    },
+    "pct_residents_without_anyone_access": 1.61,
+    "test_combined": {
+      "n_sites": 44,
+      "residents_within_750m": 150078,
+      "pct_residents_within_750m": 42.44,
+      "pct_without_full_near": 34.9,
+      "pct_without_full_elsewhere": 35.08,
+      "risk_difference_pp": -0.182,
+      "weighted_d": 0.092,
+      "n_clusters_1km": 28,
+      "cluster_null_placements_tried": 28761,
+      "rd_iid": {
+        "share_null_le_observed": 0.891,
+        "share_null_ge_observed": 0.109,
+        "null_2_5": -22.962,
+        "null_97_5": 5.071,
+        "null_mean": -9.096,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.183,
+        "share_null_ge_observed": 0.817,
+        "null_2_5": -0.084,
+        "null_97_5": 0.614,
+        "null_mean": 0.258,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.817,
+        "share_null_ge_observed": 0.183,
+        "null_2_5": -23.905,
+        "null_97_5": 8.123,
+        "null_mean": -7.914,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.242,
+        "share_null_ge_observed": 0.758,
+        "null_2_5": -0.141,
+        "null_97_5": 0.613,
+        "null_mean": 0.234,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": false
+    },
+    "test_collieries": {
+      "n_sites": 35,
+      "residents_within_750m": 136720,
+      "pct_residents_within_750m": 38.66,
+      "pct_without_full_near": 32.64,
+      "pct_without_full_elsewhere": 36.49,
+      "risk_difference_pp": -3.847,
+      "weighted_d": 0.184,
+      "n_clusters_1km": 28,
+      "cluster_null_placements_tried": 28449,
+      "rd_iid": {
+        "share_null_le_observed": 0.722,
+        "share_null_ge_observed": 0.278,
+        "null_2_5": -22.707,
+        "null_97_5": 7.68,
+        "null_mean": -8.352,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.368,
+        "share_null_ge_observed": 0.632,
+        "null_2_5": -0.145,
+        "null_97_5": 0.623,
+        "null_mean": 0.245,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.714,
+        "share_null_ge_observed": 0.286,
+        "null_2_5": -22.928,
+        "null_97_5": 6.891,
+        "null_mean": -8.099,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.415,
+        "share_null_ge_observed": 0.585,
+        "null_2_5": -0.134,
+        "null_97_5": 0.605,
+        "null_mean": 0.236,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": false
+    },
+    "test_colonies": {
+      "n_sites": 9,
+      "residents_within_750m": 35416,
+      "pct_residents_within_750m": 10.01,
+      "pct_without_full_near": 37.67,
+      "pct_without_full_elsewhere": 34.71,
+      "risk_difference_pp": 2.962,
+      "weighted_d": 0.051,
+      "n_clusters_1km": 5,
+      "cluster_null_placements_tried": 5264,
+      "rd_iid": {
+        "share_null_le_observed": 0.791,
+        "share_null_ge_observed": 0.209,
+        "null_2_5": -25.051,
+        "null_97_5": 18.21,
+        "null_mean": -5.639,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.275,
+        "share_null_ge_observed": 0.725,
+        "null_2_5": -0.284,
+        "null_97_5": 0.518,
+        "null_mean": 0.147,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.712,
+        "share_null_ge_observed": 0.288,
+        "null_2_5": -28.174,
+        "null_97_5": 26.621,
+        "null_mean": -3.898,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.32,
+        "share_null_ge_observed": 0.68,
+        "null_2_5": -0.243,
+        "null_97_5": 0.441,
+        "null_mean": 0.127,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": false
+    },
+    "power_combined": {
+      "real_rate_near_pct": 34.9,
+      "real_rate_far_pct": 35.08,
+      "2pp": {
+        "power": 0.0,
+        "flip_probability": 0.0335,
+        "mean_planted_difference_pp": 1.976
+      },
+      "5pp": {
+        "power": 0.0,
+        "flip_probability": 0.0796,
+        "mean_planted_difference_pp": 4.953
+      },
+      "10pp": {
+        "power": 1.0,
+        "flip_probability": 0.1564,
+        "mean_planted_difference_pp": 9.98
+      },
+      "15pp": {
+        "power": 1.0,
+        "flip_probability": 0.2332,
+        "mean_planted_difference_pp": 15.078
+      },
+      "minimum_detectable_pp_at_80pct": "10pp"
+    },
+    "settlement_age": {
+      "pct_without_full_pre1975": 32.17,
+      "residents_pre1975": 311625,
+      "pct_without_full_post1975": 56.01,
+      "residents_post1975": 41618,
+      "rate_ratio_post_vs_pre": 1.74,
+      "pct_of_residents_without_full_in_pre1975_cells": 81.14,
+      "odds_ratio_post1975_adjusted": 0.609
+    },
+    "urban_form_model": {
+      "coef_hist": -7.513308340058517e-06,
+      "share_null_le_observed": 0.645,
+      "share_null_ge_observed": 0.355,
+      "null_2_5": -0.001,
+      "null_97_5": 0.001,
+      "null_mean": -0.0,
+      "unusual": false,
+      "n_draws": 1000
+    },
+    "runtime_s": 100.6
+  },
+  "essen": {
+    "n_cells": 9755,
+    "n_residents": 571031,
+    "service_counts_in_buffer": {
+      "food": 590,
+      "doctor": 309,
+      "pharmacy": 164,
+      "school": 426,
+      "kindergarten": 436,
+      "park": 506
+    },
+    "pct_residents_reaching": {
+      "food": 94.75,
+      "doctor": 76.45,
+      "pharmacy": 88.19,
+      "school": 92.3,
+      "kindergarten": 97.52,
+      "park": 95.39
+    },
+    "pct_residents_full_access": 67.69,
+    "pct_residents_without_full_access": 32.31,
+    "mean_needs_reached_popweighted": 5.446,
+    "pct_residents_by_needs_reached": {
+      "0": 0.63,
+      "1": 1.16,
+      "2": 1.28,
+      "3": 3.01,
+      "4": 5.46,
+      "5": 20.77,
+      "6": 67.69
+    },
+    "pct_residents_without_anyone_access": 0.62,
+    "test_combined": {
+      "n_sites": 60,
+      "residents_within_750m": 239334,
+      "pct_residents_within_750m": 41.91,
+      "pct_without_full_near": 38.91,
+      "pct_without_full_elsewhere": 27.56,
+      "risk_difference_pp": 11.349,
+      "weighted_d": 0.061,
+      "n_clusters_1km": 37,
+      "cluster_null_placements_tried": 38097,
+      "rd_iid": {
+        "share_null_le_observed": 0.993,
+        "share_null_ge_observed": 0.007,
+        "null_2_5": -21.145,
+        "null_97_5": 8.023,
+        "null_mean": -7.317,
+        "unusual": true,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.199,
+        "share_null_ge_observed": 0.801,
+        "null_2_5": -0.196,
+        "null_97_5": 0.612,
+        "null_mean": 0.223,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.993,
+        "share_null_ge_observed": 0.007,
+        "null_2_5": -23.376,
+        "null_97_5": 8.224,
+        "null_mean": -7.541,
+        "unusual": true,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.205,
+        "share_null_ge_observed": 0.795,
+        "null_2_5": -0.18,
+        "null_97_5": 0.694,
+        "null_mean": 0.242,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": true
+    },
+    "test_collieries": {
+      "n_sites": 54,
+      "residents_within_750m": 226932,
+      "pct_residents_within_750m": 39.74,
+      "pct_without_full_near": 39.24,
+      "pct_without_full_elsewhere": 27.74,
+      "risk_difference_pp": 11.5,
+      "weighted_d": 0.072,
+      "n_clusters_1km": 38,
+      "cluster_null_placements_tried": 38766,
+      "rd_iid": {
+        "share_null_le_observed": 0.995,
+        "share_null_ge_observed": 0.005,
+        "null_2_5": -21.15,
+        "null_97_5": 6.697,
+        "null_mean": -7.349,
+        "unusual": true,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.224,
+        "share_null_ge_observed": 0.776,
+        "null_2_5": -0.178,
+        "null_97_5": 0.627,
+        "null_mean": 0.231,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.992,
+        "share_null_ge_observed": 0.008,
+        "null_2_5": -22.071,
+        "null_97_5": 7.504,
+        "null_mean": -7.7,
+        "unusual": true,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.194,
+        "share_null_ge_observed": 0.806,
+        "null_2_5": -0.204,
+        "null_97_5": 0.656,
+        "null_mean": 0.241,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": true
+    },
+    "test_colonies": {
+      "n_sites": 6,
+      "residents_within_750m": 32816,
+      "pct_residents_within_750m": 5.75,
+      "pct_without_full_near": 28.2,
+      "pct_without_full_elsewhere": 32.57,
+      "risk_difference_pp": -4.362,
+      "weighted_d": -0.172,
+      "n_clusters_1km": 4,
+      "cluster_null_placements_tried": 4092,
+      "rd_iid": {
+        "share_null_le_observed": 0.532,
+        "share_null_ge_observed": 0.468,
+        "null_2_5": -27.376,
+        "null_97_5": 35.106,
+        "null_mean": -3.328,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_iid": {
+        "share_null_le_observed": 0.078,
+        "share_null_ge_observed": 0.922,
+        "null_2_5": -0.352,
+        "null_97_5": 0.653,
+        "null_mean": 0.239,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "rd_cluster": {
+        "share_null_le_observed": 0.509,
+        "share_null_ge_observed": 0.491,
+        "null_2_5": -30.036,
+        "null_97_5": 38.876,
+        "null_mean": -2.563,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "d_cluster": {
+        "share_null_le_observed": 0.071,
+        "share_null_ge_observed": 0.929,
+        "null_2_5": -0.291,
+        "null_97_5": 0.688,
+        "null_mean": 0.262,
+        "unusual": false,
+        "n_draws": 1000
+      },
+      "H1_supported": false
+    },
+    "power_combined": {
+      "real_rate_near_pct": 38.91,
+      "real_rate_far_pct": 27.56,
+      "2pp": {
+        "power": 0.0,
+        "flip_probability": 0.2403,
+        "mean_planted_difference_pp": 1.954
+      },
+      "5pp": {
+        "power": 0.0,
+        "flip_probability": 0.1632,
+        "mean_planted_difference_pp": 5.04
+      },
+      "10pp": {
+        "power": 1.0,
+        "flip_probability": 0.0347,
+        "mean_planted_difference_pp": 9.979
+      },
+      "15pp": {
+        "power": 1.0,
+        "flip_probability": 0.0598,
+        "mean_planted_difference_pp": 15.012
+      },
+      "minimum_detectable_pp_at_80pct": "10pp"
+    },
+    "settlement_age": {
+      "pct_without_full_pre1975": 29.12,
+      "residents_pre1975": 497286,
+      "pct_without_full_post1975": 53.73,
+      "residents_post1975": 73361,
+      "rate_ratio_post_vs_pre": 1.85,
+      "pct_of_residents_without_full_in_pre1975_cells": 78.6,
+      "odds_ratio_post1975_adjusted": 0.824
+    },
+    "urban_form_model": {
+      "coef_hist": 8.099737762996598e-05,
+      "share_null_le_observed": 0.628,
+      "share_null_ge_observed": 0.372,
+      "null_2_5": -0.001,
+      "null_97_5": 0.001,
+      "null_mean": -0.0,
+      "unusual": false,
+      "n_draws": 1000
+    },
+    "runtime_s": 128.9
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "bochum": {
+    "combined": {
+      "km_to_centre_near": 4.65,
+      "km_to_centre_elsewhere": 4.07,
+      "residents_within_500m_near": 3308,
+      "residents_within_500m_elsewhere": 3555,
+      "odds_ratio_near_unadjusted": 0.992,
+      "odds_ratio_near_adjusted": 0.891,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          6.58,
+          8.28
+        ],
+        "doctor": [
+          17.99,
+          17.37
+        ],
+        "pharmacy": [
+          23.68,
+          21.5
+        ],
+        "school": [
+          16.08,
+          15.18
+        ],
+        "kindergarten": [
+          6.86,
+          8.28
+        ],
+        "park": [
+          9.59,
+          11.93
+        ]
+      }
+    },
+    "collieries": {
+      "km_to_centre_near": 4.59,
+      "km_to_centre_elsewhere": 4.15,
+      "residents_within_500m_near": 3356,
+      "residents_within_500m_elsewhere": 3510,
+      "odds_ratio_near_unadjusted": 0.843,
+      "odds_ratio_near_adjusted": 0.767,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          6.48,
+          8.24
+        ],
+        "doctor": [
+          15.87,
+          18.74
+        ],
+        "pharmacy": [
+          23.59,
+          21.69
+        ],
+        "school": [
+          15.42,
+          15.65
+        ],
+        "kindergarten": [
+          6.2,
+          8.6
+        ],
+        "park": [
+          9.95,
+          11.55
+        ]
+      }
+    },
+    "colonies": {
+      "km_to_centre_near": 5.16,
+      "km_to_centre_elsewhere": 4.22,
+      "residents_within_500m_near": 3098,
+      "residents_within_500m_elsewhere": 3490,
+      "odds_ratio_near_unadjusted": 1.137,
+      "odds_ratio_near_adjusted": 0.96,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          9.31,
+          7.36
+        ],
+        "doctor": [
+          24.66,
+          16.85
+        ],
+        "pharmacy": [
+          20.01,
+          22.69
+        ],
+        "school": [
+          18.24,
+          15.26
+        ],
+        "kindergarten": [
+          7.26,
+          7.72
+        ],
+        "park": [
+          5.36,
+          11.55
+        ]
+      }
+    }
+  },
+  "essen": {
+    "combined": {
+      "km_to_centre_near": 4.75,
+      "km_to_centre_elsewhere": 4.51,
+      "residents_within_500m_near": 4294,
+      "residents_within_500m_elsewhere": 4828,
+      "odds_ratio_near_unadjusted": 1.674,
+      "odds_ratio_near_adjusted": 1.862,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          4.33,
+          5.91
+        ],
+        "doctor": [
+          28.74,
+          19.81
+        ],
+        "pharmacy": [
+          13.9,
+          10.31
+        ],
+        "school": [
+          5.6,
+          9.21
+        ],
+        "kindergarten": [
+          1.53,
+          3.17
+        ],
+        "park": [
+          4.83,
+          4.45
+        ]
+      }
+    },
+    "collieries": {
+      "km_to_centre_near": 4.67,
+      "km_to_centre_elsewhere": 4.57,
+      "residents_within_500m_near": 4313,
+      "residents_within_500m_elsewhere": 4797,
+      "odds_ratio_near_unadjusted": 1.682,
+      "odds_ratio_near_adjusted": 1.902,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          4.49,
+          5.75
+        ],
+        "doctor": [
+          28.55,
+          20.25
+        ],
+        "pharmacy": [
+          14.54,
+          10.02
+        ],
+        "school": [
+          5.78,
+          8.96
+        ],
+        "kindergarten": [
+          1.62,
+          3.06
+        ],
+        "park": [
+          5.09,
+          4.29
+        ]
+      }
+    },
+    "colonies": {
+      "km_to_centre_near": 6.15,
+      "km_to_centre_elsewhere": 4.51,
+      "residents_within_500m_near": 3944,
+      "residents_within_500m_elsewhere": 4645,
+      "odds_ratio_near_unadjusted": 0.813,
+      "odds_ratio_near_adjusted": 0.691,
+      "pct_lacking_each_need_near_vs_elsewhere": {
+        "food": [
+          0.72,
+          5.53
+        ],
+        "doctor": [
+          27.04,
+          23.34
+        ],
+        "pharmacy": [
+          1.96,
+          12.42
+        ],
+        "school": [
+          1.44,
+          8.08
+        ],
+        "kindergarten": [
+          0.42,
+          2.61
+        ],
+        "park": [
+          0.34,
+          4.87
+        ]
+      }
+    }
+  }
+}

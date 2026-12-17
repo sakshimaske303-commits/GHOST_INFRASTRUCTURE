@@ -1,0 +1,294 @@
+qid,label,lat,lon,inception,dissolved,opened,closed,dewiki,type,inside_boundary
+Q116877243,Arbeiterkolonie Haidchen,51.408812,7.196855,,,,,https://de.wikipedia.org/wiki/Arbeiterkolonie_Haidchen,Siedlung,False
+Q1779611,Kolonie Friedlicher Nachbar,51.4359,7.17563,,,,,https://de.wikipedia.org/wiki/Kolonie_Friedlicher_Nachbar,Wohnsiedlung,True
+Q137271059,Kolonie Hannover,51.49666,7.1466,,,,,https://de.wikipedia.org/wiki/Kolonie_Hannover,Arbeitersiedlung,True
+Q1779618,Kolonie Landwehr,51.519,7.33108,,,,,https://de.wikipedia.org/wiki/Kolonie_Landwehr,Wohnsiedlung,False
+Q116877242,Kolonie Müsendrei,51.412912119,7.213674532,,,,,https://de.wikipedia.org/wiki/Kolonie_M%C3%BCsendrei,Siedlung,False
+Q1534705,Künstlersiedlung Halfmannshof,51.4906,7.09934,,,,,https://de.wikipedia.org/wiki/K%C3%BCnstlersiedlung_Halfmannshof,Siedlung,False
+Q2229602,Schacht Hector,51.4592,7.16861,,,,,https://de.wikipedia.org/wiki/Schacht_Hector,Schacht,True
+Q2282619,Siedlung Flöz Dickebank,51.4964,7.11667,,,,,https://de.wikipedia.org/wiki/Siedlung_Fl%C3%B6z_Dickebank,Wohnsiedlung,False
+Q169616,Zeche Agricola II,51.4623,7.27996,,,,,https://de.wikipedia.org/wiki/Zeche_Agricola_II,Bergwerk,True
+Q169617,Zeche Alb,51.4153,7.29111,,,,,https://de.wikipedia.org/wiki/Zeche_Alb,Bergwerk,False
+Q169618,Zeche Albert III,51.4208,7.24564,,,,,https://de.wikipedia.org/wiki/Zeche_Albert_III,Bergwerk,True
+Q169619,Zeche Albert Ludwig,51.4132,7.30133,,,,,https://de.wikipedia.org/wiki/Zeche_Albert_Ludwig,Bergwerk,False
+Q169622,Zeche Allgäu,51.4138,7.31431,,,,,https://de.wikipedia.org/wiki/Zeche_Allg%C3%A4u,Bergwerk,False
+Q169623,Zeche Alma,51.5067,7.11667,,,,,https://de.wikipedia.org/wiki/Zeche_Alma,Bergwerk,False
+Q169626,Zeche Alte Aproche,51.4135,7.1138,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Aproche,Bergwerk,False
+Q169627,Zeche Alte Bommerbank,51.421,7.33236,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Bommerbank,Bergwerk,False
+Q169630,Zeche Alte Mann,51.4457,7.21533,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Mann,Bergwerk,True
+Q169633,Zeche Alte Mißgunst,51.449,7.25157,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Mi%C3%9Fgunst_(Bochum),Bergwerk,True
+Q169635,Zeche Alte Sackberg,51.4212,7.12671,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Sackberg,Bergwerk,False
+Q169636,Zeche Alte Steinkuhle,51.4575,7.24083,,,,,https://de.wikipedia.org/wiki/Zeche_Alte_Steinkuhle,Bergwerk,True
+Q169639,Zeche Altemann,51.423,7.21376,,,,,https://de.wikipedia.org/wiki/Zeche_Altemann,Bergwerk,True
+Q169641,Zeche Altena,51.4205,7.32375,,,,,https://de.wikipedia.org/wiki/Zeche_Altena,Bergwerk,False
+Q169642,Zeche Altendorf Tiefbau,51.4173,7.13206,,,,,https://de.wikipedia.org/wiki/Zeche_Altendorf_Tiefbau,Bergwerk,False
+Q169643,Zeche Altendorfer Bank,51.4191,7.13601,,,,,https://de.wikipedia.org/wiki/Zeche_Altendorfer_Bank,Bergwerk,False
+Q169644,Zeche Altendorfer Mulde,51.4245,7.12922,,,,,https://de.wikipedia.org/wiki/Zeche_Altendorfer_Mulde,Bergwerk,False
+Q15855462,Zeche Alwine,51.452601,7.271228,,,,,https://de.wikipedia.org/wiki/Zeche_Alwine_(Querenburg),Bergwerk,True
+Q169647,Zeche Alwine,51.4161,7.2342,,,,,https://de.wikipedia.org/wiki/Zeche_Alwine_(Stiepel),Bergwerk,True
+Q169650,Zeche Amalia,51.5006,7.30565,,,,,https://de.wikipedia.org/wiki/Zeche_Amalia,Bergwerk,True
+Q17327094,Zeche Anclam,51.41810608,7.30891895,,,,,https://de.wikipedia.org/wiki/Zeche_Anclam,Bergwerk,False
+Q18029957,Zeche Ankunft,51.41342163,7.30612993,,,,,https://de.wikipedia.org/wiki/Zeche_Ankunft,Bergwerk,False
+Q15136110,Zeche Anna Catharina (Linden),51.427493,7.185765,,,,,https://de.wikipedia.org/wiki/Zeche_Anna_Catharina_(Linden),Bergwerk,True
+Q15136111,Zeche Anna Catharina (Stiepel),51.422667,7.25105,,,,,https://de.wikipedia.org/wiki/Zeche_Anna_Catharina_(Stiepel),Bergwerk,True
+Q169660,Zeche Argus,51.4202,7.33787,,,,,https://de.wikipedia.org/wiki/Zeche_Argus_(Witten),Bergwerk,False
+Q169662,Zeche Aufgottgewagt,51.4205,7.30343,,,,,https://de.wikipedia.org/wiki/Zeche_Aufgottgewagt,Bergwerk,False
+Q169668,Zeche Baaker Mulde,51.4275,7.17778,,,,,https://de.wikipedia.org/wiki/Zeche_Baaker_Mulde,Bergwerk,True
+Q169669,Zeche Backwinkler Erbstolln,51.4525,7.21882,,,,,https://de.wikipedia.org/wiki/Zeche_Backwinkler_Erbstolln,Bergwerk,True
+Q2603141,Zeche Bergmann,51.4226,7.35505,,,,,https://de.wikipedia.org/wiki/Zeche_Bergmann,Bergwerk|Erbstollen,False
+Q169675,Zeche Berneck,51.4484,7.22845,,,,,https://de.wikipedia.org/wiki/Zeche_Berneck,Bergwerk,True
+Q169676,Zeche Besserglück,51.4175,7.15179,,,,,https://de.wikipedia.org/wiki/Zeche_Bessergl%C3%BCck,Bergwerk,True
+Q169679,Zeche Billigkeit,51.4443,7.30261,,,,,https://de.wikipedia.org/wiki/Zeche_Billigkeit,Bergwerk,False
+Q169684,Zeche Bochum,51.451,7.21825,1981-01-01,,,,https://de.wikipedia.org/wiki/Zeche_Bochum,Diskothek|Spielstätte für Musik,True
+Q169685,Zeche Bommerbänker Erbstolln,51.4239,7.34107,,,,,https://de.wikipedia.org/wiki/Zeche_Bommerb%C3%A4nker_Erbstolln,Bergwerk,False
+Q169686,Zeche Bongerbank,51.451,7.09682,,,,,https://de.wikipedia.org/wiki/Zeche_Bongerbank,Bergwerk,False
+Q169692,Zeche Braunschweig,51.4273,7.32628,,,,,https://de.wikipedia.org/wiki/Zeche_Braunschweig,Bergwerk,False
+Q169697,Zeche Brockhauser Tiefbau,51.4313,7.20472,,,,,https://de.wikipedia.org/wiki/Zeche_Brockhauser_Tiefbau,Bergwerk,True
+Q169699,Zeche Bruchstraße,51.4824,7.31669,,,,,https://de.wikipedia.org/wiki/Zeche_Bruchstra%C3%9Fe,Bergwerk,True
+Q169707,Zeche Carl Friedrich Erbstollen,51.439,7.21214,,,,,https://de.wikipedia.org/wiki/Zeche_Carl_Friedrich_Erbstollen,Bergwerk,True
+Q169712,Zeche Carl Wilhelm,51.4161,7.23979,,,,,https://de.wikipedia.org/wiki/Zeche_Carl_Wilhelm,Bergwerk,True
+Q169714,Zeche Caroline,51.4846,7.27022,,,,,https://de.wikipedia.org/wiki/Zeche_Caroline_(Bochum),Bergwerk,True
+Q169718,Zeche Carolinenglück,51.4929,7.1809,,,,,https://de.wikipedia.org/wiki/Zeche_Carolinengl%C3%BCck,Bergwerk,True
+Q169720,Zeche Carthäuserloch,51.4197,7.30278,,,,,https://de.wikipedia.org/wiki/Zeche_Carth%C3%A4userloch,Bergwerk,False
+Q169721,Zeche Catharina,51.4137,7.10764,,,,,https://de.wikipedia.org/wiki/Zeche_Catharina,Bergwerk,False
+Q169723,Zeche Centrum,51.4808,7.16111,,,,,https://de.wikipedia.org/wiki/Zeche_Centrum_(Bochum),Bergwerk,True
+Q2603145,Zeche Centrum 4/6,51.4667,7.1075,,,,,https://de.wikipedia.org/wiki/Zeche_Centrum_4/6,Bergwerk,False
+Q169724,Zeche Charlotte,51.4042,7.28192,,,,,https://de.wikipedia.org/wiki/Zeche_Charlotte,Bergwerk,False
+Q169725,Zeche Christa,51.4159,7.30946,,,,,https://de.wikipedia.org/wiki/Zeche_Christa,Bergwerk,False
+Q169728,Zeche Christiana,51.4406,7.35868,,,,,https://de.wikipedia.org/wiki/Zeche_Christiana,Bergwerk,False
+Q169729,Zeche Christians Erbstollen,51.4564,7.24417,,,,,https://de.wikipedia.org/wiki/Zeche_Christians_Erbstollen,Erbstollen,True
+Q169738,Zeche Colonia,51.4747,7.29851,,,,,https://de.wikipedia.org/wiki/Zeche_Colonia,Bergwerk,True
+Q169740,Zeche Consolidation,51.53059,7.11159,,,,,https://de.wikipedia.org/wiki/Zeche_Consolidation,Bergwerk,False
+Q169741,Zeche Constanze,51.4736,7.30856,,,,,https://de.wikipedia.org/wiki/Zeche_Constanze,Bergwerk,True
+Q169744,Zeche Cronenbank,51.4115,7.33537,,,,,https://de.wikipedia.org/wiki/Zeche_Cronenbank,Bergwerk,False
+Q169748,Zeche Dannenbaum,51.4678,7.26667,,,,,https://de.wikipedia.org/wiki/Zeche_Dannenbaum,Bergwerk,True
+Q169750,Zeche Der neue Weg & Wilhelm’s Erbstollen,51.417,7.153,,,,,https://de.wikipedia.org/wiki/Zeche_Der_neue_Weg_%26_Wilhelm%E2%80%99s_Erbstollen,Bergwerk|Erbstollen,True
+Q15855468,Zeche Dickebaeckerbank,51.424921,7.182285,,,,,https://de.wikipedia.org/wiki/Zeche_Dickebaeckerbank,Bergwerk,True
+Q169752,Zeche Diebitsch,51.4251,7.20094,,,,,https://de.wikipedia.org/wiki/Zeche_Diebitsch,Bergwerk,True
+Q2603154,Zeche Eberhardine,51.4514,7.24601,,,,,https://de.wikipedia.org/wiki/Zeche_Eberhardine,Bergwerk,True
+Q169763,Zeche Egbert,51.4031,7.2802,1962-01-01,1976-01-01,,,https://de.wikipedia.org/wiki/Zeche_Egbert,Bauwerk|Bergwerk,False
+Q169767,Zeche Eiberg,51.4425,7.11611,1882-01-01,,,,https://de.wikipedia.org/wiki/Zeche_Eiberg,Bergwerk,False
+Q113402,Zeche Einigkeit,51.446,7.09283,,,,,https://de.wikipedia.org/wiki/Zeche_Einigkeit,Bergwerk,False
+Q169769,Zeche Eintracht Tiefbau,51.4503,7.1076,,,,,https://de.wikipedia.org/wiki/Zeche_Eintracht_Tiefbau,Bergwerk,False
+Q169772,Zeche Eleonore,51.4274,7.31948,,,,,https://de.wikipedia.org/wiki/Zeche_Eleonore_(Witten),Bergwerk,False
+Q169776,Zeche Elias Erbstolln,51.4082,7.25739,,,,,https://de.wikipedia.org/wiki/Zeche_Elias_Erbstolln,Bergwerk,False
+Q169787,Zeche Eulenbaum,51.4596,7.26642,,,,,https://de.wikipedia.org/wiki/Zeche_Eulenbaum,Bergwerk,True
+Q169804,Zeche Flora,51.4466,7.2002,,,,,https://de.wikipedia.org/wiki/Zeche_Flora,Bergwerk,True
+Q169807,Zeche Flößgraben,51.4236,7.28704,,,,,https://de.wikipedia.org/wiki/Zeche_Fl%C3%B6%C3%9Fgraben,Bergwerk,False
+Q169813,Zeche Fortuna,51.463,7.20337,,,,,https://de.wikipedia.org/wiki/Zeche_Fortuna_(Bochum),Bergwerk,True
+Q169816,Zeche Fortuna,51.4138,7.3162,1742-01-01,1925-01-01,,,https://de.wikipedia.org/wiki/Zeche_Fortuna_(Witten),Bergwerk,False
+Q169833,Zeche Fridolin,51.4389,7.11053,,,,,https://de.wikipedia.org/wiki/Zeche_Fridolin,Bergwerk,False
+Q16321207,Zeche Friederica Erbstolln,51.46805556,7.22666667,,,,,https://de.wikipedia.org/wiki/Zeche_Friederica_Erbstolln,Bergwerk,True
+Q169835,Zeche Friederika,51.4681,7.22667,,,,,https://de.wikipedia.org/wiki/Zeche_Friederika,Bergwerk,True
+Q169838,Zeche Friedlicher Nachbar,51.4275,7.17778,,,,,https://de.wikipedia.org/wiki/Zeche_Friedlicher_Nachbar,Bergwerk,True
+Q169840,Zeche Friedrich,51.4272,7.19495,,,,,https://de.wikipedia.org/wiki/Zeche_Friedrich_(Bochum),Bergwerk,True
+Q169853,Zeche Frielinghaus,51.4187,7.30264,,,,,https://de.wikipedia.org/wiki/Zeche_Frielinghaus,Bergwerk,False
+Q169854,Zeche Frischauf,51.4305,7.3381,,,,,https://de.wikipedia.org/wiki/Zeche_Frischauf,Bergwerk,False
+Q169860,Zeche Fröhliche Morgensonne,51.4679,7.13442,,,,,https://de.wikipedia.org/wiki/Zeche_Fr%C3%B6hliche_Morgensonne,Bergwerk,True
+Q169870,Zeche Geitling,51.4141,7.1224,,,,,https://de.wikipedia.org/wiki/Zeche_Geitling_(Burgaltendorf),Bergwerk,False
+Q169871,Zeche Geitling,51.4297,7.1075,,,,,https://de.wikipedia.org/wiki/Zeche_Geitling_(Steele-Horst),Bergwerk,False
+Q169876,Zeche Gekrönte Antonia,51.4344,7.26168,,,,,https://de.wikipedia.org/wiki/Zeche_Gekr%C3%B6nte_Antonia,Bergwerk,True
+Q169878,Zeche General & Himmelscroner Erbstolln,51.4344,7.1559,,,,,https://de.wikipedia.org/wiki/Zeche_General_%26_Himmelscroner_Erbstolln,Bergwerk,True
+Q169883,Zeche Gesegnete Schiffahrt,51.412,7.22021,,,,,https://de.wikipedia.org/wiki/Zeche_Gesegnete_Schiffahrt,Bergwerk,False
+Q169884,Zeche Getreue Freundschaft,51.4224,7.10245,,,,,https://de.wikipedia.org/wiki/Zeche_Getreue_Freundschaft,Bergwerk,False
+Q183585,Zeche Glocke,51.4309,7.14171,,,,,https://de.wikipedia.org/wiki/Zeche_Glocke,Bergwerk,True
+Q183587,Zeche Glück & Segen,51.4496,7.27375,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCck_%26_Segen,Bergwerk,True
+Q183598,Zeche Glücklicher Hermann,51.4098,7.22739,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCcklicher_Hermann,Bergwerk,False
+Q183601,Zeche Glücksburg,51.445,7.23321,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCcksburg_(Bochum),Bergwerk,True
+Q183602,Zeche Glücksburg,51.4479,7.24256,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCcksburg_(Brenschede),Bergwerk,True
+Q183608,Zeche Glückssonne,51.4195,7.15307,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCckssonne,Bergwerk,True
+Q183609,Zeche Glücksstern,51.418,7.3261,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCcksstern,Bergwerk,False
+Q183610,Zeche Glückswinkelburg,51.4389,7.22546,,,,,https://de.wikipedia.org/wiki/Zeche_Gl%C3%BCckswinkelburg,Bergwerk,True
+Q183612,Zeche Gottes Segen,51.4495,7.24091,,,,,https://de.wikipedia.org/wiki/Zeche_Gottes_Segen,Bergwerk,True
+Q183613,Zeche Gottesglück,51.4523,7.23199,,,,,https://de.wikipedia.org/wiki/Zeche_Gottesgl%C3%BCck,Bergwerk,True
+Q183622,Zeche Gottlob,51.4244,7.30459,,,,,https://de.wikipedia.org/wiki/Zeche_Gottlob,Bergwerk,False
+Q183633,Zeche Große Varstbank,51.4227,7.13264,,,,,https://de.wikipedia.org/wiki/Zeche_Gro%C3%9Fe_Varstbank,Bergwerk,False
+Q183634,Zeche Großebank,51.4387,7.14457,,,,,https://de.wikipedia.org/wiki/Zeche_Gro%C3%9Febank,Bergwerk,True
+Q17048548,Zeche Gut Glück,51.4182,7.3026,,,,,https://de.wikipedia.org/wiki/Zeche_Gut_Gl%C3%BCck,Bergwerk,False
+Q183637,Zeche Gut Glück & Wrangel,51.4182,7.3026,,,,,https://de.wikipedia.org/wiki/Zeche_Gut_Gl%C3%BCck_%26_Wrangel,Bergwerk,False
+Q183647,Zeche Gutekauf,51.4225,7.33395,,,,,https://de.wikipedia.org/wiki/Zeche_Gutekauf,Bergwerk,False
+Q183649,Zeche Gutglück,51.4051,7.14316,,,,,https://de.wikipedia.org/wiki/Zeche_Gutgl%C3%BCck_(Hattingen),Bergwerk,False
+Q183652,Zeche Haarmannsbänker Stollen,51.4331,7.20368,,,,,https://de.wikipedia.org/wiki/Zeche_Haarmannsb%C3%A4nker_Stollen,Bergwerk,True
+Q183656,Zeche Hagensieperbank,51.4392,7.26831,,,,,https://de.wikipedia.org/wiki/Zeche_Hagensieperbank,Bergwerk,True
+Q183657,Zeche Halter,51.4492,7.3035,,,,,https://de.wikipedia.org/wiki/Zeche_Halter,Bergwerk,False
+Q183659,Zeche Hammerbank,51.4314,7.29681,,,,,https://de.wikipedia.org/wiki/Zeche_Hammerbank,Bergwerk,False
+Q183661,Zeche Hannibal,51.5066,7.19247,,,,,https://de.wikipedia.org/wiki/Zeche_Hannibal,Bergwerk,True
+Q183662,Zeche Hannover,51.50456,7.16482,,,,,https://de.wikipedia.org/wiki/Zeche_Hannover,Bergwerk,True
+Q183666,Zeche Hasenwinkel,51.4353,7.16194,,,,,https://de.wikipedia.org/wiki/Zeche_Hasenwinkel,Bergwerk,True
+Q183667,Zeche Hasenwinkel-Himmelscroner Erbstolln,51.4375,7.17157,,,,,https://de.wikipedia.org/wiki/Zeche_Hasenwinkel-Himmelscroner_Erbstolln,Bergwerk,True
+Q183668,Zeche Hasenwinkeler Stolln,51.4333,7.1621,,,,,https://de.wikipedia.org/wiki/Zeche_Hasenwinkeler_Stolln,Bergwerk,True
+Q183671,Zeche Haus Weitmar,51.4339,7.19578,,,,,https://de.wikipedia.org/wiki/Zeche_Haus_Weitmar,Bergwerk,True
+Q183672,Zeche Hazard,51.4205,7.30763,,,,,https://de.wikipedia.org/wiki/Zeche_Hazard,Bergwerk,False
+Q183673,Zeche Heimannsfeld,51.4091,7.09864,,,,,https://de.wikipedia.org/wiki/Zeche_Heimannsfeld,Bergwerk,False
+Q183680,Zeche Heinrich,51.4423,7.31039,,,,,https://de.wikipedia.org/wiki/Zeche_Heinrich_(Witten),Bergwerk,False
+Q183681,Zeche Heinrich Gustav,51.4904,7.2975,,,,,https://de.wikipedia.org/wiki/Zeche_Heinrich_Gustav,Bergwerk,True
+Q183685,Zeche Helena,51.4284,7.29269,,,,,https://de.wikipedia.org/wiki/Zeche_Helena,Bergwerk,False
+Q183689,Zeche Helene,51.4436,7.30917,,,,,https://de.wikipedia.org/wiki/Zeche_Helene_(Witten),Bergwerk,False
+Q183690,Zeche Helene Gertrud,51.4182,7.33641,,,,,https://de.wikipedia.org/wiki/Zeche_Helene_Gertrud,Bergwerk,False
+Q183691,Zeche Helene Tiefbau,51.4345,7.30152,,,,,https://de.wikipedia.org/wiki/Zeche_Helene_Tiefbau,Bergwerk,False
+Q183696,Zeche Herbede,51.417,7.27016,,,,,https://de.wikipedia.org/wiki/Zeche_Herbede,Bergwerk,False
+Q183697,Zeche Herberholz,51.4217,7.318,1854-01-01,,,,https://de.wikipedia.org/wiki/Zeche_Herberholz,Bergwerk|Vereinshaus,False
+Q183702,Zeche Hermann,51.4096,7.22766,,,,,https://de.wikipedia.org/wiki/Zeche_Hermann_(Hattingen),Bergwerk,False
+Q183705,Zeche Hermann,51.4223,7.3182,1831-01-01,1891-01-01,,,https://de.wikipedia.org/wiki/Zeche_Hermann_(Witten),Bauwerk|Bergwerk,False
+Q183706,Zeche Hermanns Gesegnete Schiffahrt,51.4114,7.22177,,,,,https://de.wikipedia.org/wiki/Zeche_Hermanns_Gesegnete_Schiffahrt,Bergwerk,False
+Q15855471,Zeche Herminenglück-Liborius,51.489878,7.241153,,,,,https://de.wikipedia.org/wiki/Zeche_Herminengl%C3%BCck-Liborius,Bergwerk,True
+Q183715,Zeche Hibernia,51.5046,7.09828,,,,,https://de.wikipedia.org/wiki/Zeche_Hibernia,Bergwerk,False
+Q183726,Zeche Holland,51.4836,7.12639,,,,,https://de.wikipedia.org/wiki/Zeche_Holland,Bergwerk,True
+Q183736,Zeche Höhne,51.4399,7.1878,,,,,https://de.wikipedia.org/wiki/Zeche_H%C3%B6hne,Bergwerk,True
+Q183737,Zeche Hülfe Gottes,51.4373,7.17291,,,,,https://de.wikipedia.org/wiki/Zeche_H%C3%BClfe_Gottes,Bergwerk,True
+Q183741,Zeche Hünninghauserbank,51.4444,7.0923,,,,,https://de.wikipedia.org/wiki/Zeche_H%C3%BCnninghauserbank,Bergwerk,False
+Q183744,Zeche Iduna,51.464,7.19513,,,,,https://de.wikipedia.org/wiki/Zeche_Iduna,Bergwerk,True
+Q183745,Zeche Ignatius,51.4328,7.2136,,,,,https://de.wikipedia.org/wiki/Zeche_Ignatius,Bergwerk,True
+Q183747,Zeche Im Rauendahl,51.4211,7.18986,,,,,https://de.wikipedia.org/wiki/Zeche_Im_Rauendahl,Bergwerk,True
+Q183748,Zeche Isabella,51.4631,7.26952,,,,,https://de.wikipedia.org/wiki/Zeche_Isabella,Bergwerk,True
+Q183760,Zeche Johann,51.4286,7.35176,,,,,https://de.wikipedia.org/wiki/Zeche_Johann_(Annen),Bergwerk,False
+Q183763,Zeche Johann Friederich,51.4233,7.18412,,,,,https://de.wikipedia.org/wiki/Zeche_Johann_Friederich,Bergwerk,True
+Q183768,Zeche Johannisberg,51.447415,7.103597,,,,,https://de.wikipedia.org/wiki/Zeche_Johannisberg,Bergwerk,False
+Q183773,Zeche Joseph II,51.410396,7.093976,1952-01-01,1957-01-01,,,https://de.wikipedia.org/wiki/Zeche_Joseph_II,Kleinzeche,False
+Q183778,Zeche Juliana,51.4279,7.34907,,,,,https://de.wikipedia.org/wiki/Zeche_Juliana,Bergwerk,False
+Q183780,Zeche Julius Philipp Erbstollen,51.4404,7.25,,,,,https://de.wikipedia.org/wiki/Zeche_Julius_Philipp_Erbstollen,Erbstollen,True
+Q183779,Zeche Julius-Philipp,51.4489,7.23541,,,,,https://de.wikipedia.org/wiki/Zeche_Julius_Philipp,Bergwerk,True
+Q183781,Zeche Junger Hermann,51.4667,7.27426,,,,,https://de.wikipedia.org/wiki/Zeche_Junger_Hermann,Bergwerk,True
+Q183786,Zeche Jupiter,51.4268,7.32864,,,,,https://de.wikipedia.org/wiki/Zeche_Jupiter,Bergwerk,False
+Q183787,Zeche Justus,51.4873,7.36179,,,,,https://de.wikipedia.org/wiki/Zeche_Justus,Bergwerk,False
+Q183793,Zeche Kandanghauer,51.4161,7.13194,,,,,https://de.wikipedia.org/wiki/Zeche_Kandanghauer,Bergwerk,False
+Q183800,Zeche Kirschbaum,51.4373,7.17283,,,,,https://de.wikipedia.org/wiki/Zeche_Kirschbaum_(Bochum),Bergwerk,True
+Q183804,Zeche Kleine Hamburg & Friedrich,51.43291855,7.34653711,,,,,https://de.wikipedia.org/wiki/Zeche_Kleine_Hamburg_%26_Friedrich,Bergwerk,False
+Q183808,Zeche Klosterbusch,51.4381,7.27111,,,,,https://de.wikipedia.org/wiki/Zeche_Klosterbusch,Bergwerk|Steinbruch,True
+Q183810,Zeche Knappsack,51.428055555,7.352777777,,,,,https://de.wikipedia.org/wiki/Zeche_Knappsack,Bergwerk,False
+Q183811,Zeche Krockhausbank,51.4266,7.20856,,,,,https://de.wikipedia.org/wiki/Zeche_Krockhausbank,Bergwerk,True
+Q183819,Zeche Kurze Eggersbank,51.418,7.30334,,,,,https://de.wikipedia.org/wiki/Zeche_Kurze_Eggersbank,Bergwerk,False
+Q183830,Zeche Königsgrube,51.5095,7.15716,,,,,https://de.wikipedia.org/wiki/Zeche_K%C3%B6nigsgrube,Bergwerk,False
+Q183831,Zeche Königskrone,51.4347,7.30809,,,,,https://de.wikipedia.org/wiki/Zeche_K%C3%B6nigskrone,Bergwerk,False
+Q183832,Zeche Küper-Kaeseberg,51.4208,7.24564,,,,,https://de.wikipedia.org/wiki/Zeche_K%C3%BCper-Kaeseberg,Bergwerk,True
+Q183838,Zeche Lauseplatte,51.436277,7.141362,1720-01-01,1800-01-01,,,https://de.wikipedia.org/wiki/Zeche_Lauseplatte,Bergwerk,True
+Q183839,Zeche Laustroer,51.425058,7.31568,,,,,https://de.wikipedia.org/wiki/Zeche_Laustroer,Bergwerk,False
+Q183840,Zeche Laute,51.4511,7.27333,,,,,https://de.wikipedia.org/wiki/Zeche_Laute,Bergwerk,True
+Q183845,Zeche Leipzig,51.429488,7.324436,,,,,https://de.wikipedia.org/wiki/Zeche_Leipzig,Bergwerk,False
+Q183853,Zeche Lina 1,51.41341,7.313699,,,,,https://de.wikipedia.org/wiki/Zeche_Lina_1,Bergwerk,False
+Q183856,Zeche Lothringen,51.5186,7.28268,,,,,https://de.wikipedia.org/wiki/Zeche_Lothringen,Bergwerk,True
+Q183857,Zeche Louischen,51.4208,7.32693,,,,,https://de.wikipedia.org/wiki/Zeche_Louischen,Bergwerk,False
+Q183863,Zeche Louisenglück,51.4242,7.32912,,,,,https://de.wikipedia.org/wiki/Zeche_Louisengl%C3%BCck_(Witten),Bergwerk,False
+Q183864,Zeche Louisenglück ins Osten,51.42562,7.32932,,,,,https://de.wikipedia.org/wiki/Zeche_Louisengl%C3%BCck_ins_Osten,Bergwerk,False
+Q183866,Zeche Lucia,51.4357,7.18115,,,,,https://de.wikipedia.org/wiki/Zeche_Lucia,Bergwerk,True
+Q183873,Zeche Mansfeld,51.4747,7.29851,,,,,https://de.wikipedia.org/wiki/Zeche_Mansfeld,Bergwerk,True
+Q183877,Zeche Martha,51.4249,7.3086,1832-01-01,1861-01-01,,,https://de.wikipedia.org/wiki/Zeche_Martha,Bergwerk,False
+Q1251974,Zeche Maximus,51.4183,7.31582,,,,,https://de.wikipedia.org/wiki/Zeche_Maximus,Bergwerk,False
+Q2603195,Zeche Mecklingsbank,51.4341,7.09867,,,,,https://de.wikipedia.org/wiki/Zeche_Mecklingsbank,Bergwerk,False
+Q1255092,Zeche Mecklingsbänker Erbstollen,51.438,7.10844,,,,,https://de.wikipedia.org/wiki/Zeche_Mecklingsb%C3%A4nker_Erbstollen,Erbstollen,False
+Q2603193,Zeche Merklingsbank,51.4268,7.32526,,,,,https://de.wikipedia.org/wiki/Zeche_Merklingsbank,Bergwerk,False
+Q2603205,Zeche Mit Gott gewagt (Bochum),51.4233,7.22845,,,,,https://de.wikipedia.org/wiki/Zeche_Mit_Gott_gewagt_(Bochum),Bergwerk,True
+Q2603208,Zeche Mitgottgewagt,51.4225,7.22722,,,,,https://de.wikipedia.org/wiki/Zeche_Mitgottgewagt,Bergwerk,True
+Q183884,Zeche Mont Cenis,51.5406,7.25664,1872-07-27,1978-01-01,,,https://de.wikipedia.org/wiki/Zeche_Mont_Cenis,Bergwerk,False
+Q15136115,Zeche Morgenstern,51.464462,7.127252,,,,,https://de.wikipedia.org/wiki/Zeche_Morgenstern_(Bochum),Bergwerk,True
+Q15136117,Zeche Morgenstern,51.42066,7.307389,,,,,https://de.wikipedia.org/wiki/Zeche_Morgenstern_(Witten),Bergwerk,False
+Q15855476,Zeche Morgenstern ins Osten,51.420195,7.3103,,,,,https://de.wikipedia.org/wiki/Zeche_Morgenstern_ins_Osten,Bergwerk,False
+Q15855477,Zeche Morgenstern ins Westen,51.420647,7.301359,,,,,https://de.wikipedia.org/wiki/Zeche_Morgenstern_ins_Westen,Bergwerk,False
+Q183886,Zeche Mönkhoffsbank,51.4247,7.09111,,,,,https://de.wikipedia.org/wiki/Zeche_M%C3%B6nkhoffsbank,Bergwerk,False
+Q2603243,Zeche Mülheimerglück,51.4239,7.1264,,,,,https://de.wikipedia.org/wiki/Zeche_M%C3%BClheimergl%C3%BCck,Bergwerk,False
+Q183891,Zeche Nachtigall,51.4289,7.3133,1714-01-01,1892-01-01,,,https://de.wikipedia.org/wiki/Zeche_Nachtigall_(Witten),Bergwerk,False
+Q183895,Zeche Neu Mecklingsbank,51.456,7.13024,,,,,https://de.wikipedia.org/wiki/Zeche_Neu_Mecklingsbank,Bergwerk,True
+Q5438765,Zeche Neu-Hattingen,51.40506363,7.18712711,,,,,https://de.wikipedia.org/wiki/Zeche_Neu-Hattingen,Bergwerk,False
+Q183893,Zeche Neu-Iserlohn,51.4915,7.34327,,,,,https://de.wikipedia.org/wiki/Zeche_Neu-Iserlohn,Bergwerk,True
+Q183896,Zeche Neubommerbank,51.4206,7.31998,,,,,https://de.wikipedia.org/wiki/Zeche_Neubommerbank,Bergwerk,False
+Q2603244,Zeche Neue Aproche,51.4179,7.12931,,,,,https://de.wikipedia.org/wiki/Zeche_Neue_Aproche,Bergwerk,False
+Q2603230,Zeche Neue Marck,51.4443,7.19513,,,,,https://de.wikipedia.org/wiki/Zeche_Neue_Marck,Bergwerk|Erbstollen|Stollen,True
+Q2603251,Zeche Neue Mißgunst,51.4471,7.24493,,,,,https://de.wikipedia.org/wiki/Zeche_Neue_Mi%C3%9Fgunst,Bergwerk,True
+Q2809441,Zeche Neue Mißgunst & Unvermuthetglück,51.4464,7.24544,,,,,https://de.wikipedia.org/wiki/Zeche_Neue_Mi%C3%9Fgunst_%26_Unvermuthetgl%C3%BCck,Bergwerk,True
+Q2603252,Zeche Neue Sackberg,51.4153,7.12659,,,,,https://de.wikipedia.org/wiki/Zeche_Neue_Sackberg,Bergwerk,False
+Q16321208,Zeche Neuglück & Stettin,51.412982,7.305577,,,,,https://de.wikipedia.org/wiki/Zeche_Neugl%C3%BCck_%26_Stettin,Bergwerk,False
+Q15136118,Zeche Neuglück (Hattingen),51.413969,7.140405,,,,,https://de.wikipedia.org/wiki/Zeche_Neugl%C3%BCck_(Hattingen),Bergwerk,False
+Q183899,Zeche Neuruhrort,51.4333,7.13831,,,,,https://de.wikipedia.org/wiki/Zeche_Neuruhrort,Bergwerk,True
+Q15855485,Zeche Nordpol,51.417385,7.172832,,,,,https://de.wikipedia.org/wiki/Zeche_Nordpol,Bergwerk,True
+Q183906,Zeche Nöckerbank,51.4276,7.18699,,,,,https://de.wikipedia.org/wiki/Zeche_N%C3%B6ckerbank,Bergwerk,True
+Q15855492,Zeche Orion,51.41812,7.30243,,,,,https://de.wikipedia.org/wiki/Zeche_Orion,Bergwerk,False
+Q183914,Zeche Papenbank,51.4301,7.18746,,,,,https://de.wikipedia.org/wiki/Zeche_Papenbank,Bergwerk,True
+Q18029966,Zeche Peter Caspar,51.433484,7.359085,,,,,https://de.wikipedia.org/wiki/Zeche_Peter_Caspar,Bergwerk,False
+Q183917,Zeche Pfingstblume,51.418,7.22694,,,,,https://de.wikipedia.org/wiki/Zeche_Pfingstblume,Bergwerk,True
+Q183919,Zeche Pluto,51.5325,7.14261,,,,,https://de.wikipedia.org/wiki/Zeche_Pluto,Bergwerk,False
+Q15136121,Zeche Portbank,51.429913,7.340141,,,,,https://de.wikipedia.org/wiki/Zeche_Portbank,Bergwerk,False
+Q183921,Zeche Preußischer Zepter,51.4325,7.20375,,,,,https://de.wikipedia.org/wiki/Zeche_Preu%C3%9Fischer_Zepter,Bergwerk,True
+Q15855498,Zeche Prinz Kater,51.450958,7.23851,,,,,https://de.wikipedia.org/wiki/Zeche_Prinz_Kater,Bergwerk,True
+Q183923,Zeche Prinz Regent,51.4506,7.21719,,,,,https://de.wikipedia.org/wiki/Zeche_Prinz_Regent,Bergwerk,True
+Q2603255,Zeche Prinz von Preußen,51.4851,7.25893,,,,,https://de.wikipedia.org/wiki/Zeche_Prinz_von_Preu%C3%9Fen,Bergwerk,True
+Q15855499,Zeche Prinzessin,51.462799,7.212949,,,,,https://de.wikipedia.org/wiki/Zeche_Prinzessin,Bergwerk,True
+Q183929,Zeche Renate,51.4131,7.31557,,,,,https://de.wikipedia.org/wiki/Zeche_Renate,Bergwerk,False
+Q183931,Zeche Rheinelbe,51.4961,7.10694,,,,,https://de.wikipedia.org/wiki/Zeche_Rheinelbe,Bergwerk,False
+Q183936,Zeche Robert,51.4323,7.11561,1875-01-01,,,1926-01-01,https://de.wikipedia.org/wiki/Zeche_Robert,Bergwerk,False
+Q183937,Zeche Robert Müser,51.4867,7.29972,,,,,https://de.wikipedia.org/wiki/Zeche_Robert_M%C3%BCser,Bergwerk,True
+Q15855514,Zeche Saturn,51.418,7.31331,,,,,https://de.wikipedia.org/wiki/Zeche_Saturn,Bergwerk,False
+Q183947,Zeche Saufberg,51.4027,7.27498,,,,,https://de.wikipedia.org/wiki/Zeche_Saufberg,Bergwerk,False
+Q15855516,Zeche Schepmannsbank,51.423658,7.188342,,,,,https://de.wikipedia.org/wiki/Zeche_Schepmannsbank,Bergwerk,True
+Q15855519,Zeche Schiffsruder,51.412805,7.241921,,,,,https://de.wikipedia.org/wiki/Zeche_Schiffsruder,Bergwerk,True
+Q2809445,Zeche Schrutenberend,51.4123,7.11185,,,,,https://de.wikipedia.org/wiki/Zeche_Schrutenberend,Bergwerk,False
+Q15855525,Zeche Schwarze Junge,51.435176,7.12678,,,,,https://de.wikipedia.org/wiki/Zeche_Schwarze_Junge,Bergwerk,True
+Q15855526,Zeche Schöne Aussicht,51.418493,7.354703,,,,,https://de.wikipedia.org/wiki/Zeche_Sch%C3%B6ne_Aussicht,Bergwerk,False
+Q183961,Zeche Shamrock,51.535,7.213,,,,,https://de.wikipedia.org/wiki/Zeche_Shamrock,Bergwerk,False
+Q183962,Zeche Siebenplaneten,51.48221,7.33938,,,,,https://de.wikipedia.org/wiki/Zeche_Siebenplaneten,Bergwerk,True
+Q15855531,Zeche Siebenplaneten Erbstolln,51.485234,7.344888,,,,,https://de.wikipedia.org/wiki/Zeche_Siebenplaneten_Erbstolln,Bergwerk,False
+Q183968,Zeche Sonnenschein,51.436,7.159,,,,,https://de.wikipedia.org/wiki/Zeche_Sonnenschein_(Bochum),Bergwerk,True
+Q183970,Zeche Sonnenscheiner Stolln,51.4356,7.16057,,,,,https://de.wikipedia.org/wiki/Zeche_Sonnenscheiner_Stolln,Bergwerk,True
+Q15855536,Zeche Sophia,51.42998,7.348198,,,,,https://de.wikipedia.org/wiki/Zeche_Sophia_(Witten),Bergwerk,False
+Q15855541,Zeche St. Josephus,51.410121,7.295476,,,,,https://de.wikipedia.org/wiki/Zeche_St._Josephus,Bergwerk,False
+Q15855544,Zeche Steinbank,51.458887,7.151424,,,,,https://de.wikipedia.org/wiki/Zeche_Steinbank,Bergwerk,True
+Q15855545,Zeche Steinbergerbank,51.460585,7.353544,,,,,https://de.wikipedia.org/wiki/Zeche_Steinbergerbank,Bergwerk,False
+Q183975,Zeche Steingatt,51.4114,7.10037,,,,,https://de.wikipedia.org/wiki/Zeche_Steingatt,Bergwerk,False
+Q13816906,Zeche Steinhardtsbank,51.426624,7.326656,,,,,https://de.wikipedia.org/wiki/Zeche_Steinhardtsbank,Bergwerk,False
+Q183978,Zeche Sternberg,51.4374,7.20669,,,,,https://de.wikipedia.org/wiki/Zeche_Sternberg,Bergwerk,True
+Q15136123,Zeche Storksbank (Bochum),51.45991,7.16756,,,,,https://de.wikipedia.org/wiki/Zeche_Storksbank_(Bochum),Bergwerk,True
+Q15855548,Zeche Stralsund,51.415334,7.304664,,,,,https://de.wikipedia.org/wiki/Zeche_Stralsund,Bergwerk,False
+Q183979,Zeche Stuchtey,51.4328,7.36108,,,,,https://de.wikipedia.org/wiki/Zeche_Stuchtey,Bergwerk,False
+Q183986,Zeche Sybilla,51.4102,7.2946,,,,,https://de.wikipedia.org/wiki/Zeche_Sybilla_(Witten),Bergwerk,False
+Q183990,Zeche Theodor,51.4231,7.09833,,,,,https://de.wikipedia.org/wiki/Zeche_Theodor,Bergwerk,False
+Q13218009,Zeche Theresia,51.4283,7.3262,1790-01-01,1854-01-01,,,https://de.wikipedia.org/wiki/Zeche_Theresia,Bauwerk|Bergwerk,False
+Q15855558,Zeche Thuegut,51.409929,7.295009,,,,,https://de.wikipedia.org/wiki/Zeche_Thuegut,Bergwerk,False
+Q15855559,Zeche Timmerbeil,51.42531,7.35211,,,,,https://de.wikipedia.org/wiki/Zeche_Timmerbeil,Bergwerk,False
+Q15855560,Zeche Timmerbeil Tiefbau,51.42566681,7.35330391,,,,,https://de.wikipedia.org/wiki/Zeche_Timmerbeil_Tiefbau,Bergwerk,False
+Q15855564,Zeche Trompete,51.408266,7.091307,,,,,https://de.wikipedia.org/wiki/Zeche_Trompete,Wikimedia-Begriffsklärungsseite,False
+Q15855567,Zeche Tulipan,51.403128,7.296574,,,,,https://de.wikipedia.org/wiki/Zeche_Tulipan,Bergwerk,False
+Q183995,Zeche Turteltaube,51.4244,7.31658,,,,,https://de.wikipedia.org/wiki/Zeche_Turteltaube,Bergwerk,False
+Q183996,Zeche Unser Fritz,51.54,7.135,,,,,https://de.wikipedia.org/wiki/Zeche_Unser_Fritz,Bergwerk,False
+Q2603269,Zeche Urbanus,51.46,7.30205,,,,,https://de.wikipedia.org/wiki/Zeche_Urbanus,Bergwerk,True
+Q184001,Zeche Vereinigte Alte Sackberg & Geitling,51.4142,7.1253,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Alte_Sackberg_%26_Geitling,Bergwerk,False
+Q18029969,Zeche Vereinigte Ankunft & Anclam,51.413542,7.305808,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Ankunft_%26_Anclam,Bergwerk,False
+Q184008,Zeche Vereinigte Bommerbänker Tiefbau,51.4115,7.33537,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Bommerb%C3%A4nker_Tiefbau,Bergwerk,False
+Q184010,Zeche Vereinigte Brüderschaft,51.4177,7.13811,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Br%C3%BCderschaft,Bergwerk,False
+Q184016,Zeche Vereinigte Catharina,51.4168,7.10887,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Catharina,Bergwerk,False
+Q184017,Zeche Vereinigte Charlotte,51.4231,7.09833,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Charlotte,Bergwerk,False
+Q184020,Zeche Vereinigte Constantin der Große,51.5011,7.21278,1857-01-01,1967-01-01,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Constantin_der_Gro%C3%9Fe,Bergwerk,True
+Q184021,Zeche Vereinigte Dahlhauser Tiefbau,51.4188,7.15183,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Dahlhauser_Tiefbau,Bergwerk,True
+Q184024,Zeche Vereinigte Dickebaeckerbank & Anna Catharina,51.425,7.18222,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Dickebaeckerbank_%26_Anna_Catharina,Bergwerk,True
+Q184026,Zeche Vereinigte Emanuel,51.4151,7.3555,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Emanuel,Bergwerk,False
+Q184027,Zeche Vereinigte Engelsburg,51.4725,7.18331,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Engelsburg,Bergwerk,True
+Q184034,Zeche Vereinigte Friedrichsfeld,51.4353,7.34629,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Friedrichsfeld,Bergwerk,False
+Q184036,Zeche Vereinigte General & Erbstollen,51.4281,7.14632,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_General_%26_Erbstollen,Bergwerk|Erbstollen,True
+Q184041,Zeche Vereinigte Gibraltar Erbstollen,51.4229,7.25816,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Gibraltar_Erbstollen,Erbstollen,True
+Q184050,Zeche Vereinigte Hardenstein,51.4182,7.3026,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Hardenstein,Bergwerk,False
+Q184057,Zeche Vereinigte Hermann,51.421,7.3177,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Hermann_(Witten),Bergwerk,False
+Q184065,Zeche Vereinigte Kassian,51.4068,7.29988,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Kassian,Bergwerk,False
+Q184066,Zeche Vereinigte Kirschbaum & Neumark,51.4377,7.17145,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Kirschbaum_%26_Neumark,Bergwerk,True
+Q184076,Zeche Vereinigte Louisenglück,51.4217,7.31829,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Louisengl%C3%BCck,Bergwerk,False
+Q184078,Zeche Vereinigte Maria Anna Steinbank,51.4579,7.16094,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Maria_Anna_Steinbank,Bergwerk,True
+Q2603282,Zeche Vereinigte Mülheimerglück,51.4219,7.11483,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_M%C3%BClheimergl%C3%BCck,Bergwerk,False
+Q14916738,Zeche Vereinigte Nachtigall,51.429,7.314,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Nachtigall,Bergwerk,False
+Q15855580,Zeche Vereinigte Neue Mißgunst,51.446104,7.245247,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Neue_Mi%C3%9Fgunst,Bergwerk,True
+Q15855582,Zeche Vereinigte Preußische Adler,51.41318,7.124805,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Preu%C3%9Fische_Adler,Bergwerk,False
+Q119627,Zeche Vereinigte Präsident,51.4865,7.20036,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Pr%C3%A4sident,Bergwerk,True
+Q14548521,Zeche Vereinigte Reiger,51.4189,7.3026,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Reiger,Bergwerk,False
+Q184080,Zeche Vereinigte Rheinelbe & Alma,51.5067,7.11665,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Rheinelbe_%26_Alma,Bergwerk,False
+Q184083,Zeche Vereinigte Ruhrmannsbank,51.4288,7.34744,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Ruhrmannsbank,Bergwerk,False
+Q184089,Zeche Vereinigte Tulipan,51.4024,7.2967,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Tulipan,Bergwerk,False
+Q184091,Zeche Vereinigte Urbanus,51.4598,7.30408,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Urbanus,Bergwerk,True
+Q26237701,Zeche Vereinigte Wallfisch,51.4603,7.3508,,,,,https://de.wikipedia.org/wiki/Zeche_Vereinigte_Wallfisch,Bergwerk,False
+Q184099,Zeche Verlorene Posten in der Borbecke,51.43194444,7.33966667,,,,,https://de.wikipedia.org/wiki/Zeche_Verlorene_Posten_in_der_Borbecke,Bergwerk,False
+Q184100,Zeche Verlorener Sohn,51.4106,7.15417,,,,,https://de.wikipedia.org/wiki/Zeche_Verlorener_Sohn,Bergwerk,False
+Q184107,Zeche Vincenz,51.4386,7.29847,,,,,https://de.wikipedia.org/wiki/Zeche_Vincenz,Bergwerk,False
+Q184110,Zeche Vollmond,51.4778,7.28944,,,,,https://de.wikipedia.org/wiki/Zeche_Vollmond,Bergwerk,True
+Q15855593,Zeche Wasserjungfer,51.4385,7.102,,,,,https://de.wikipedia.org/wiki/Zeche_Wasserjungfer,Bergwerk,False
+Q15855596,Zeche Weselbank,51.419268,7.304377,,,,,https://de.wikipedia.org/wiki/Zeche_Weselbank,Bergwerk,False
+Q184126,Zeche Widerlage,51.4259,7.30505,,,,,https://de.wikipedia.org/wiki/Zeche_Widerlage,Bergwerk,False
+Q15855602,Zeche Witten,51.4159,7.344,1935-01-01,1967-01-01,,,https://de.wikipedia.org/wiki/Zeche_Witten,Bergwerk,False
+Q184132,Zeche Wohlverwahrt,51.42972183,7.10750008,,,,,https://de.wikipedia.org/wiki/Zeche_Wohlverwahrt,Bergwerk,False
+Q2603300,Zeche Zollern,51.5178,7.33465,,,,,https://de.wikipedia.org/wiki/Zeche_Zollern,Bergwerk,False
+Q184139,Zeche Zollstraße,51.4488,7.14878,,,,,https://de.wikipedia.org/wiki/Zeche_Zollstra%C3%9Fe,Bergwerk,True
+Q16858185,Zeche Österbank,51.420978,7.317342,,,,,https://de.wikipedia.org/wiki/Zeche_%C3%96sterbank,Bergwerk,False

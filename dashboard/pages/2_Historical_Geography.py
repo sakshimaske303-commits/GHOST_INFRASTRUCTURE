@@ -1,6 +1,8 @@
-import streamlit as st
-import sys
 import os
+import sys
+
+import pandas as pd
+import streamlit as st
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(PROJECT_ROOT)
@@ -8,53 +10,56 @@ from styles import apply_custom_style, page_header, footer_caption, card, stat_c
 
 apply_custom_style()
 
-page_header("⛏️", "HISTORICAL GEOGRAPHY", "13 Coal Mines and 4 Worker Colonies, Each Checked Against Its Sources")
+page_header("⛏️", "HISTORICAL GEOGRAPHY", "Collieries and Colonies, Chosen by a Written Rule")
 st.markdown("---")
+
+sites = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "sites_v23", "site_layer_v23.csv"))
+n = sites.groupby(["city", "layer"]).size()
 
 col1, col2, col3 = st.columns(3)
 with col1:
-    stat_card("Earliest Mine", "1829", "Vereinigte Engelsburg")
+    stat_card("Bochum", f"{n['bochum', 'colliery']} + {n['bochum', 'colony']}", "collieries + colonies")
 with col2:
-    stat_card("Last Mine Closed", "1974", "Holland, Wattenscheid (part of Bochum since 1975)")
+    stat_card("Essen", f"{n['essen', 'colliery']} + {n['essen', 'colony']}", "collieries + colonies")
 with col3:
-    stat_card("Sources", "Heritage record", "Every site checked, see SITE_AUDIT.md")
+    stat_card("Last Mine Closed", "1974", "Holland, Wattenscheid (part of Bochum since 1975)")
 
 st.markdown("---")
 
-st.markdown("<h3>Where the Mines and Colonies Were</h3>", unsafe_allow_html=True)
-
-image_path = os.path.join(PROJECT_ROOT, "outputs", "plots", "historical_geography.png")
-if os.path.exists(image_path):
-    st.image(image_path, use_container_width=True)
-else:
-    st.warning("Historical geography map not found.")
-
+st.markdown("<h3>The Rule</h3>", unsafe_allow_html=True)
 card(card_body(
-    "Mines are orange triangles and worker colonies (Zechensiedlungen) are teal squares. I kept them as "
-    "two separate layers, because a mine is a place of work and a colony is housing. I left out the "
-    "Stahlhausen colony, because it was built for steel workers, not miners. I checked every site against "
-    "the RVR Route Industriekultur, the monument list of the City of Bochum and the German Wikipedia "
-    "article on each colliery (after Huske 2006). Two colony points were in the wrong place, and I "
-    "corrected them. Zeche Hannover and the Am Rübenkamp houses are only 49 m apart in Hordel, so the "
-    "inset shows them up close."
+    "In earlier versions I picked 17 well-known sites in Bochum and 8 in Essen by hand. A reviewer pointed out "
+    "that no written rule gives that list, and that famous collieries like Prinz Regent and Präsident were "
+    "missing. So in version 2.3 I wrote the rule down first and let it choose.<br><br>"
+    "<strong>Collieries.</strong> Every colliery with a Wikidata entry inside today's city and a German Wikipedia "
+    "article, that was working at some time in 1900 to 1914 and had a shaft. The window keeps out the small "
+    "post-war mines and the early adit mines.<br>"
+    "<strong>Colonies.</strong> In Bochum, every settlement in the city's monument list whose page names a "
+    "colliery or mining company as the builder. In Essen, every Wikidata settlement whose Wikipedia article says "
+    "a colliery or mining company built it. Krupp's steelworks settlements and the housing cooperatives are out.<br><br>"
+    "Every decision, with its reason and source, is in <code>data/sites_v23/</code>, and "
+    "<code>build_site_layer_v23.py</code> rebuilds the whole layer.",
+    large=True,
 ))
 
 st.markdown("---")
 
-st.markdown("<h3>The Sites and Walking Access Today</h3>", unsafe_allow_html=True)
-
-image_path2 = os.path.join(PROJECT_ROOT, "outputs", "plots", "ghost_infrastructure_overlay.png")
-if os.path.exists(image_path2):
-    st.image(image_path2, use_container_width=True)
-else:
-    st.warning("Overlay map not found.")
-
+st.markdown("<h3>Where the Sites Are</h3>", unsafe_allow_html=True)
+img = os.path.join(PROJECT_ROOT, "outputs", "v23", "fig2_site_layer_v23.png")
+if os.path.exists(img):
+    st.image(img, use_container_width=True)
 card(card_body(
-    "The same 17 sites on top of 69,393 street points inside Bochum. Green points can reach a "
-    "point-mapped service within a 15-minute walk, red points cannot. The walking network runs 2 km past "
-    "the city boundary. Many red points are at the thinly built edge of the city, and some of the old "
-    "sites sit next to red areas too. The Finding page tests whether the sites differ from random places."
+    "Collieries are dark triangles and colonies are orange squares. Each site is one point, so a large colony "
+    "counts the same as a single house. Sites less than 100 m apart count as one."
 ))
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE · Sources: de.wikipedia (after Huske 2006), RVR, Denkmalliste Stadt Bochum")
+
+st.markdown("<h3>The Site List</h3>", unsafe_allow_html=True)
+city = st.radio("City", ["Bochum", "Essen"], horizontal=True)
+show = sites[sites.city == city.lower()][["layer", "name", "years", "reason"]].fillna("")
+show.columns = ["Type", "Name", "Working years (infobox)", "Why it is in"]
+st.dataframe(show, use_container_width=True, hide_index=True)
+
+st.markdown("---")
+footer_caption("GHOST INFRASTRUCTURE v2.3 · Sources: Wikidata, German Wikipedia, Stadt Bochum (Denkmäler - Siedlung)")

@@ -35,9 +35,9 @@ st.markdown("---")
 st.markdown("<h3>The Research Question</h3>", unsafe_allow_html=True)
 
 card(card_body(
-    "Is present-day 15-minute walking access in Bochum and Essen associated with the location of "
-    "historical coal-mining sites, beyond what general urban form explains, and, if not, what does "
-    "distinguish the places where access is missing?",
+    "Are residents who live near the historical coal-mining sites of Bochum and Essen more or less likely "
+    "than other residents to lack full 15-minute walking access, beyond what comparable sets of places would "
+    "show, and which places lack access?",
     large=True,
 ))
 
@@ -45,15 +45,10 @@ st.markdown("---")
 
 st.markdown("<h3>Study Area</h3>", unsafe_allow_html=True)
 
-interactive_map_path = os.path.join(PROJECT_ROOT, "outputs", "plots", "study_area_bochum.html")
-if os.path.exists(interactive_map_path):
-    with open(interactive_map_path, "r", encoding="utf-8") as f:
-        components.html(f.read(), height=520)
-    footer_caption("Hover the boundary for the city name.")
-else:
-    study_area_path = os.path.join(PROJECT_ROOT, "outputs", "plots", "study_area_bochum.png")
-    if os.path.exists(study_area_path):
-        st.image(study_area_path, use_container_width=True)
+study_area_path = os.path.join(PROJECT_ROOT, "outputs", "plots", "study_area_bochum.png")
+if os.path.exists(study_area_path):
+    st.image(study_area_path, use_container_width=True)
+    footer_caption("Bochum with its neighbouring cities and the 2 km buffer of the walking network (Figure 1 of the paper).")
 
 st.markdown("---")
 
@@ -64,26 +59,27 @@ with m1:
     card(
         kicker("Step 1") + card_title("Historical Sites")
         + card_body(
-            "I compiled 13 coal mines and 4 worker colonies from the heritage record and checked each one "
-            "against its sources."
+            "I chose the sites by a written rule. Every colliery in today's city that was working at some time "
+            "in 1900 to 1914 and had a shaft, and every colony built by a colliery or mining company. That gives "
+            "44 sites in Bochum and 60 in Essen."
         )
     )
 with m2:
     card(
-        kicker("Step 2") + card_title("Walking Access")
+        kicker("Step 2") + card_title("Full Access")
         + card_body(
-            "I took the OpenStreetMap walking network with OSMnx (69,393 street points inside Bochum) and "
-            "extended it 2 km past the city boundary. A street point has access if an essential service is "
-            "within 1,125 m along the network. I use two definitions, point-mapped services only and all services."
+            "I took the OpenStreetMap walking network with OSMnx and extended it 2 km past each city boundary. "
+            "A resident has full access if a food shop, a doctor, a pharmacy, a school, a kindergarten and a park "
+            "are all within 1,125 m along the network. Residents come from the Zensus 2022 100 m grid."
         )
     )
 with m3:
     card(
         kicker("Step 3") + card_title("Testing")
         + card_body(
-            "First a plain comparison (Welch's t-test, Cohen's d, logistic regression). Then the real sites "
-            "against 1,000 random site sets, for street points and for residents (Zensus 2022). Last, "
-            "settlement age from GHSL satellite data."
+            "I compared the share without full access within 750 m of the sites with the share elsewhere. Then I "
+            "did the same for 1,000 random site sets, twice, once with single random places and once with the real "
+            "clusters of sites moved as a whole. I fixed all of this before downloading the new data."
         )
     )
 

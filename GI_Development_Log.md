@@ -25,6 +25,10 @@ The project started with one question. Do the places where Bochum's coal mines a
 17. [Entry 17](#entry-17)
 18. [Entry 18](#entry-18)
 19. [Entry 19](#entry-19)
+20. [Entry 20](#entry-20)
+21. [Entry 21](#entry-21)
+22. [Entry 22](#entry-22)
+23. [Entry 23](#entry-23)
 
 ## Entry 1
 
@@ -205,3 +209,64 @@ The Essen tables match their sources. Two Essen collieries had several shaft sit
 The corrected points change the inputs, so I ran every analysis again with the same specification, seed and decision rule, both the buffered main run and the clipped check. Only Bochum changed. Street-node d went from 0.622 to 0.343, and the share of random sets with d at least as large from 14.8% to 57.8%. With all services it went from 2.8% to 10.6%. For residents it went from 24.8% to 62.1% (point services) and from 5.2% to 8.6% (all services). In the full urban-form model the site coefficient falls to -1.03e-5 (p = 0.50), and the bootstrap interval now includes zero. The adjusted odds ratios for post-1975 cells move from 0.848 and 0.801 to 0.804 and 0.782. Essen, the residents breakdown and the settlement-age rates did not change, because they do not depend on the Bochum sites.
 
 So the borderline Bochum result of v2.1 came from the two misplaced points, and I withdrew it. I thought this through before changing the headline. H1 is not supported in either city, and none of the eight null-model tests passes the threshold. I updated the paper, summary, README, figures and dashboard to v2.2.
+
+## Entry 21
+
+In December 2026 I had v2.2 reviewed again by someone who had not worked on it. The review found three problems in how I measured things. They are not new ideas, so under the stop rule of Entry 17 they reopen the analysis, like the boundary problem in Entry 19.
+
+The first is my outcome. A resident counted as having access if any one of eight service types was within 15 minutes. One park was enough. That is not what the 15-minute city means. Moreno and others mean that the daily needs are all close. With my own data, about a third of Bochum's residents and a fifth of Essen's do not reach a food shop, a pharmacy, a school, a kindergarten and a park all within 15 minutes. My data also had no doctors' practices at all.
+
+The second is my site layer. I called it 13 large collieries and 4 colonies from the heritage record, but no written rule gives that list. Well-known collieries like Prinz Regent, Robert Müser, Präsident and Carolinenglück are missing, while Friederika, a small mine that closed in 1907, is in. In Essen the one site that carries the whole effect is one of the two points I had not verified.
+
+The third is my null model. It drew random places one at a time, but the real sites sit in clusters. A null that moves the real pattern as a whole can give a different answer near the line.
+
+So I wrote the v2.3 plan before downloading any new data and before building the new site layer. I will run it once. After that only a bug or a factual error may reopen it.
+
+Outcome. The main outcome is full access. A resident has it if all six everyday needs are within 1,125 m on the walk network. These are a food shop (supermarket, convenience store or bakery), a doctor's practice (amenity=doctors or healthcare=doctor), a pharmacy, a school, a kindergarten and a park. Polygons count at their centroid, as before. I also report how many of the six each resident reaches. Hospitals and clinics leave the outcome, because they are not daily needs. The old any-one outcome stays as a check, so the effect of the change is visible.
+
+Collieries. A colliery is in the layer if it has a Wikidata entry whose German name starts with "Zeche" and whose coordinate lies inside today's city boundary, if its German Wikipedia article says it mined through shafts, and if it was working at some time between 1900 and 1914. I picked this window before looking at any candidate. It keeps out the small post-war mines and the early adit mines. The point is the Wikidata coordinate, which comes from the article. Entries less than 100 m apart count as one site. I check every point against its article and, where there is one, its KuLaDig record, with the 500 m rule of Entry 20.
+
+Colonies. In Bochum a colony is in the layer if it is a settlement in the city's own monument list (open data "Bochum - Denkmäler - Siedlung") and its listing text names a colliery or mining company as the builder. The point is a point inside the listed area. For Essen I could not find an open monument layer. There a colony is in the layer if it has a Wikidata entry inside the city whose German name contains "Siedlung" or "Kolonie", and its Wikipedia or KuLaDig text says a colliery or mining company built it. The two cities use different sources for colonies, and I will say so in the paper.
+
+Tests. The unit is residents (Zensus 2022 100 m cells), as before. The main statistic is a direct one. It is the share of residents without full access within 750 m of a site minus the share among all other residents. I keep the population-weighted d as a second statistic, so v2.3 can be compared with v2.2. There are two nulls. The first is the old one, 1,000 random sets of populated cells, seed 42. The second keeps the real pattern. It turns and shifts the whole set of real sites at random, 1,000 times, and keeps a draw only if every point stays inside the boundary. I report where the real value falls in each null, in both directions.
+
+Decision rule. H1 counts as supported for a city only if the real value lies outside the middle 95% of both nulls (below 2.5% or above 97.5%), with full access as the outcome. I also report the rule for collieries alone and colonies alone, but the combined layer is the headline.
+
+Power. Before I look at the real result, I plant an effect around the real sites. Residents within 750 m lose full access with an extra chance, so that the true difference is 2, 5, 10 or 15 percentage points. For each size I make 200 planted outcomes and apply the same rule (with 500 draws per null to keep the run time down). The share of planted outcomes that the rule detects is the power. The smallest size with at least 80% power is the minimum effect the test can see.
+
+Settlement age. I run the settlement-age analysis (H2) again with full access as the outcome. I stop calling the cells "first built up after 1975". They are areas where most of today's built-up surface was added after 1975, because the 50% rule says no more than that. The urban-form model of v2.2 is run again with the new outcome as a secondary check.
+
+Everything else stays the same. The buffered network, the 1,125 m threshold, seed 42, Zensus 2022, GHSL and the boundaries do not change. The new inputs come from `download_v23_inputs.py`.
+
+## Entry 22
+
+Three things in the v2.3 plan could not be done as I wrote them. I changed them before I saw any v2.3 result.
+
+The Bochum listing texts. The plan said I would take the builder of each Bochum settlement from its listing text, a PDF on geoinfo.bochum.de. That server blocks automatic downloads, and it also blocked me in a normal browser from India. The city has a page for every listed settlement on www.bochum.de/denkmal, which says who built it. I used those pages. A settlement is in the layer only if its page names a colliery, a mining company or the owner of a named colliery as the builder. This gives nine colonies. Am Rübenkamp was in v2.2 but is out now, because three private builders put it up and Zeche Hannover only bought it later. Siedlung Friedlicher Nachbar and Engelsburg Nord are out because their pages name no builder. Dahlhauser Heide is not in the city's settlement layer at all. The reason for every settlement is in `data/sites_v23/colony_decisions.csv`.
+
+The colliery points. The plan said I would check each point against its article and its KuLaDig record. With 91 colliery entries I checked them against the article's own coordinate only. 89 of the 90 entries whose article has a coordinate lie within 70 m of it. Prinz von Preußen has none, so its Wikidata point stays. For Gottfried Wilhelm in Essen the Wikidata point was 1.4 km away, at the coal preparation plant in Rellinghausen, so I used the article's coordinate, which is at the shafts. Where the infobox gave no year, or the text said clearly that a colliery was not working in 1900 to 1914 or had no shaft of its own, I decided by reading the article. Each of these decisions has its reason in `data/sites_v23/colliery_decisions.csv`. `build_site_layer_v23.py` rebuilds the whole layer.
+
+The site layer has 35 collieries and 9 colonies in Bochum and 54 collieries and 6 colonies in Essen.
+
+The second null. The plan turned and shifted the whole set of real sites at once and kept a draw only if every point stayed inside the city. In Bochum the sites are spread over the whole city, so almost any move pushes some of them out. Only 73 of 1,000 draws fit in 20 million tries, and those were close to the real position. So I replaced it with a null that keeps the clusters. Sites within 1 km of each other, chained, form one cluster. In each draw every cluster is turned at random and its centre is moved to a random populated cell, and the cluster is drawn again if any of its sites falls outside the city. The largest cluster has 6 sites in Bochum and 4 in Essen. I chose 1 km because it was the distance I had already proposed, and I looked only at where the sites are, not at any result. The decision rule is unchanged, except that this null replaces the whole-pattern one.
+
+## Entry 23
+
+I ran the v2.3 plan with `robustness_v23.py`. The first run had a bug in the power test. The plan said the planted difference should be the true difference between residents near the sites and the rest. The code added the planted size on top of the real difference instead. In Essen, where the real difference is already large, this made even a 2-point effect look detectable. I fixed it so that the planted difference is the true one, gave the power test its own seed (43), and ran everything again. The main tests and the settlement-age results were identical in both runs. I kept the first output as `outputs/v23/results_v23_firstrun_powerbug.json`.
+
+I then ran the script again on my own laptop. Every number matched the first machine. Only the run time differed.
+
+Results, with full access as the outcome.
+
+- In Bochum, 35.0% of residents do not reach all six needs within 15 minutes. In Essen it is 32.3%. With the old any-one outcome these were 1.61% and 0.62%.
+- In Bochum, 34.9% of residents within 750 m of a site lack full access, against 35.1% of all other residents. The difference is -0.2 points. It is ordinary in both nulls, for the combined layer, the collieries and the colonies. H1 is not supported in Bochum.
+- In Essen, 38.9% of residents within 750 m of a site lack full access, against 27.6% of all other residents. The difference is 11.3 points. Only 0.7% of random sets reach it, in both nulls. This also holds for the collieries alone, but not for the six colonies alone. By the rule I fixed in Entry 21, H1 is supported in Essen.
+- The weighted d does not show the Essen difference in either null. The planned urban-form model, which uses distance to the nearest site, finds nothing in either city.
+- Power. In both cities the test detects a true difference of 10 points every time and does not detect 2 or 5 points. So the Bochum result rules out a difference of 10 points or more, but not a smaller one.
+- Settlement age. Residents in areas where most built-up surface was added after 1975 lack full access more often, 56.0% against 32.2% in Bochum and 53.7% against 29.1% in Essen. Most residents without full access still live in the older areas, 81.1% in Bochum and 78.6% in Essen.
+
+When I first wrote the headline I said the Essen gap came from the collieries lying at the edge of the city. I had not checked this. When I did, residents near the sites live only a little farther from the centre than other residents (4.75 km against 4.51 km in Essen). So I added one check that was not in the plan and is reported as exploratory, `exploratory_v23_adjusted_near.py`. It puts "within 750 m of a site", distance to the centre and local density in one model. In Essen the odds ratio for living near a site is 1.67 without the two controls and 1.86 with them. In Bochum it is 0.99 and 0.89. So the Essen gap does not come from the centre or from density.
+
+The same script splits the gap by need. In Essen it comes mostly from doctors' practices. 28.7% of residents near the sites have no doctor within 15 minutes, against 19.8% elsewhere. Pharmacies add a little (13.9% against 10.3%). For food shops, schools and kindergartens, residents near the sites are better off. Doctors are also the need whose OpenStreetMap mapping I trust least, and I have not checked it against an official list. So the Essen result could partly reflect where doctors are mapped rather than where they are.
+
+The headline of v2.3 is therefore this. In Bochum, residents near the old mining sites are no more likely to lack full 15-minute access than other residents. In Essen they are, and this passes the fixed test and stays when the centre and density are taken into account. It is a difference between the area within 750 m of the old collieries and the rest of the city, not a steady change with distance, and it comes mostly from doctors' practices. It is a description, not a cause.

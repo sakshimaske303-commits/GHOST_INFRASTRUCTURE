@@ -1,0 +1,16 @@
+
+==================== BOCHUM (v2.3) ====================
+  combined: tested (44 sites)
+  collieries: tested (35 sites)
+  colonies: tested (9 sites)
+  power: done
+
+==================== ESSEN (v2.3) ====================
+  combined: tested (60 sites)
+  collieries: tested (54 sites)
+  colonies: tested (6 sites)
+  power: done
+
+Saved: outputs/v23/results_v23.json and null_draws_v23.npz
+
+---STDERR---

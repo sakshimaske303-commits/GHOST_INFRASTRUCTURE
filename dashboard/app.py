@@ -82,15 +82,22 @@ st.markdown(
 
 st.markdown("---")
 
+import json
+with open(os.path.join(ROOT_DIR, "outputs", "v23", "results_v23.json"), encoding="utf-8") as _f:
+    RES = json.load(_f)
+B, E = RES["bochum"], RES["essen"]
+
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    stat_card("Study City", "Bochum", "Ruhr Valley, Germany")
+    stat_card("Study Cities", "Bochum + Essen", "Ruhr, Germany")
 with col2:
-    stat_card("Historical Sites", "17", "13 mines + 4 colonies")
+    stat_card("Historical Sites", f"{B['test_combined']['n_sites']} + {E['test_combined']['n_sites']}",
+              "chosen by a written rule")
 with col3:
-    stat_card("Network Nodes", "69,393", "OSMnx street network")
+    stat_card("Residents", f"{(B['n_residents'] + E['n_residents']) / 1e6:.2f} M", "Zensus 2022, 100 m grid")
 with col4:
-    stat_card("Residents Without Access", "1.6%", "Bochum, all services (Zensus 2022)")
+    stat_card("Without Full Access", f"{B['pct_residents_without_full_access']:.1f}% / {E['pct_residents_without_full_access']:.1f}%",
+              "Bochum / Essen, all six needs")
 
 st.markdown("---")
 
@@ -98,10 +105,11 @@ card(
     kicker("Why This Matters")
     + card_body(
         "People often say that a city's industrial past still decides which neighbourhoods are well served. "
-        "I tested that for walking access in two Ruhr cities, Bochum and Essen. I compared the old mine and "
-        "colony sites with random places in the same city, counted residents and not only street points, and "
-        "dated each area with satellite data. The mining sites do not stand out. The gaps that exist are small, "
-        "they sit mostly near the city edge, and they are more common in areas built up after 1975.",
+        "I tested that for walking access in two Ruhr cities, Bochum and Essen. A resident has full access if a "
+        "food shop, a doctor, a pharmacy, a school, a kindergarten and a park are all within a 15-minute walk. "
+        "About a third of residents in both cities miss at least one of them. In Bochum the old mining sites "
+        "make no difference. In Essen they do, mostly because there are fewer doctors within walking distance "
+        "of the old collieries.",
         large=True,
     ),
     dark=True,
@@ -114,8 +122,8 @@ col_left, col_right = st.columns([1.1, 1])
 with col_left:
     st.markdown("<h3>What Is Ghost Infrastructure?</h3>", unsafe_allow_html=True)
     lead(
-        "Bochum grew around <strong>coal mines and steel works</strong>. Railways, roads and housing "
-        "colonies for miners (Zechensiedlungen) were laid out to serve them in the 19th and early 20th century."
+        "Bochum and Essen grew around <strong>coal mines</strong>. Railways, roads and housing colonies for "
+        "miners (Zechensiedlungen) were laid out to serve them in the 19th and early 20th century."
     )
     lead(
         "The last colliery in today's Bochum closed in 1974. I wanted to know if, half a century later, this "
@@ -127,10 +135,10 @@ with col_right:
     card(
         kicker("What Changed My Mind")
         + card_body(
-            "My first comparison said that places near the old mines have "
-            "<span class='gi-highlight'>better</span> access today. Then I drew 1,000 random sets of places "
-            "in the same city, and they did just as well. Version 1 of this project reported the first result. "
-            "Version 2 tests it, and this page shows what is left.",
+            "Version 1 said that places near the old mines have better access. Version 2 tested that against "
+            "random places and it did not hold. Then a second review showed that my access measure was too easy, "
+            "since one park was enough, and that my site list had no rule. In version 2.3 I fixed both before "
+            "looking at any new result. The answer changed for Essen.",
             large=True,
         ),
         dark=True,
@@ -143,26 +151,29 @@ st.markdown("<h3>Three Findings</h3>", unsafe_allow_html=True)
 f1, f2, f3 = st.columns(3)
 with f1:
     card(
-        kicker("Finding 1") + card_title("No Mining-Specific Legacy")
+        kicker("Finding 1") + card_title("A Third Miss Something")
         + card_body(
-            "The old mine and colony sites do not beat random places in either city, for street points or "
-            "for residents."
+            f"{B['pct_residents_without_full_access']:.1f}% of Bochum's and {E['pct_residents_without_full_access']:.1f}% "
+            "of Essen's residents cannot reach all six everyday needs within 15 minutes. Most of them miss one or two."
         )
     )
 with f2:
     card(
-        kicker("Finding 2") + card_title("Gaps Are Small for People")
+        kicker("Finding 2") + card_title("Bochum No, Essen Yes")
         + card_body(
-            "Counting all mapped services, 1.6% of Bochum's and 0.62% of Essen's residents "
-            "lack 15-minute walking access (Zensus 2022)."
+            f"Near the old sites in Bochum, {B['test_combined']['pct_without_full_near']:.1f}% lack full access, against "
+            f"{B['test_combined']['pct_without_full_elsewhere']:.1f}% elsewhere. In Essen it is "
+            f"{E['test_combined']['pct_without_full_near']:.1f}% against {E['test_combined']['pct_without_full_elsewhere']:.1f}%, "
+            "which passes the test I fixed in advance. The Essen gap is mostly doctors."
         )
     )
 with f3:
     card(
         kicker("Finding 3") + card_title("Newer Areas Lag Behind")
         + card_body(
-            "Residents of areas built up after 1975 (GHSL satellite data) are two to nine times more likely "
-            "to lack access. But most residents without access still live in older areas."
+            f"In areas built up mostly after 1975 (GHSL satellite data), {B['settlement_age']['pct_without_full_post1975']:.1f}% "
+            f"of Bochum's residents lack full access, against {B['settlement_age']['pct_without_full_pre1975']:.1f}% in older areas. "
+            "But most residents without full access still live in older areas."
         )
     )
 
@@ -173,13 +184,13 @@ st.markdown("<h3>Explore the Research</h3>", unsafe_allow_html=True)
 nav_items = [
     ("Study Design", "Why Bochum, the question and the three steps"),
     ("Theoretical Foundations", "Background on how mining changed the Ruhr landscape"),
-    ("Historical Geography", "13 mines, 4 worker colonies"),
-    ("Accessibility Analysis", "The 15-minute network model"),
-    ("The Finding", "Plain comparison, random places, residents"),
+    ("Historical Geography", "The site rule, collieries and colonies"),
+    ("Accessibility Analysis", "Six everyday needs, 15 minutes"),
+    ("The Finding", "Residents near the sites against random sites"),
     ("Explore Trends", "Pick your own distance"),
     ("Interactive Maps", "Maps of the historical sites and walking access"),
     ("Methodology & Data", "Sources, checks and limits"),
-    ("Robustness: Both Cities & Settlement Age", "Essen, urban form, GHSL settlement age"),
+    ("Robustness: Both Cities & Settlement Age", "Collieries and colonies, power, settlement age"),
 ]
 
 cols = st.columns(3)

@@ -35,3 +35,6 @@ desktop.ini
 
 # Local working folders
 _to_delete/
+
+# v2.3 source texts (Wikipedia articles, Stadt Bochum listing PDFs), downloaded by download_v23_articles.py
+data/sites_v23/raw/

@@ -57,9 +57,9 @@ with col1:
     card(
         kicker("Historical Data")
         + card_body(
-            "Coal mines: German Wikipedia articles (after Huske 2006), RVR Route Industriekultur<br>"
-            "Worker colonies: monument list of the City of Bochum, RVR Route Industriekultur<br>"
-            "Every site checked in v2.2 (data/historical_maps/SITE_AUDIT.md)<br>"
+            "Collieries: Wikidata entries and German Wikipedia articles, chosen by a written rule<br>"
+            "Colonies: the City of Bochum's monument list (open data) and Wikidata for Essen<br>"
+            "Every decision with its reason and source in data/sites_v23/<br>"
             "City boundary: GADM v4.1"
         )
     )
@@ -68,10 +68,9 @@ with col2:
         kicker("Modern Data")
         + card_body(
             "Street network: OpenStreetMap via OSMnx<br>"
-            "Essential services: OpenStreetMap, 8 categories<br>"
-            "City networks: Bochum 69,393 street points and 169,668 edges, Essen 72,027 and 188,198<br>"
-            "Since v2.1 the network and services run 2 km past each city boundary "
-            "(Bochum 112,977 points and 1,435 service features, Essen 103,877 and 1,913)<br>"
+            "Everyday needs: food shop, doctor, pharmacy, school, kindergarten and park, from OpenStreetMap<br>"
+            "The network and services run 2 km past each city boundary "
+            "(112,977 street points around Bochum, 103,877 around Essen)<br>"
             "Residents: Zensus 2022 100 m grid. Settlement age: GHSL, 1975 and 2020"
         )
     )
@@ -83,11 +82,10 @@ st.markdown("---")
 
 st.markdown("<h3>Essen, the Second City</h3>", unsafe_allow_html=True)
 card(card_body(
-    "For Essen I took 4 coal mines and 4 worker colonies from <strong>KuLaDig</strong> "
-    "(Kultur.Landschaft.Digital, the cultural-heritage database of North Rhine-Westphalia) and German "
-    "Wikipedia. KuLaDig gives exact coordinates for heritage-listed buildings. I checked that all 8 points "
-    "lie inside Essen's boundary. Two of the mines had several shaft sites, and I have not yet checked those "
-    "two points against their cited records. More on the Robustness page and in the paper (Section 3.2).",
+    "Essen gets exactly the same rule and the same tests as Bochum. The one difference is the colonies. Essen has "
+    "no open monument layer that I could find, so there I used Wikidata settlements whose Wikipedia article says a "
+    "colliery or mining company built them. In earlier versions two of the Essen points could not be checked. With "
+    "the rule, every colliery point now comes from its own Wikipedia article.",
     large=True,
 ))
 
@@ -95,11 +93,21 @@ st.markdown("---")
 
 st.markdown("<h3>What I Checked Along the Way</h3>", unsafe_allow_html=True)
 
+with st.expander("**Version 2.3: a plan written down before the data**"):
+    st.markdown("""
+    A second review showed three problems. My access measure counted one park as access, my site list had no
+    rule, and my random sites ignored how the real sites cluster. Before I downloaded any new data I wrote the
+    whole v2.3 plan into the development log (Entry 21). Three parts could not be done as written, and I changed
+    them before seeing any result (Entry 22). After the first run I found a bug in the power test, fixed it, and
+    the main results stayed the same (Entry 23). I also ran the main script on my own laptop, and every number
+    matched.
+    """)
+
 with st.expander("**Mines and colonies are two separate layers**"):
     st.markdown("""
     A Zeche (mine) and a Siedlung (colony) are different things. One is a place of work, the other
-    is housing for the workers. So I kept them as two separate datasets. I left out the Stahlhausen
-    colony, because it was built for the steel works of the Bochumer Verein, not for a coal mine.
+    is housing for the workers. So I keep them as two layers and test each one alone as well. I left out
+    Stahlhausen, because the Bochumer Verein built it for its steel workers, not for a coal mine.
     """)
 
 rfa, rfb = st.columns([0.94, 0.06])
@@ -163,15 +171,14 @@ st.markdown("---")
 st.markdown("<h3>Limits</h3>", unsafe_allow_html=True)
 
 card(card_body(
-    "Each historical site is a single point. I did not map the full area of the mines and colonies. "
-    "The 13 mines and 4 colonies in Bochum are the large, well-documented ones, not the full list of "
-    "about 287 collieries in the city's history, most of them small. The old railways and roads were in my "
-    "first plan, but I have not mapped them yet. In the access measure every type of service counts the "
-    "same, and I have no data on income, age or car ownership. So these are descriptive associations, not "
-    "causal effects. Essen has only 8 sites, and leaving out one of them changes its result a lot (see the "
-    "Robustness page). The paper lists the full limits and future work.",
+    "Each historical site is a single point, so a large colony counts the same as one house. The site rule depends "
+    "on Wikidata and Wikipedia, and the two cities use different sources for colonies. Doctors and schools were not "
+    "checked against official registers, and doctors drive the Essen result. The test can see a difference of 10 "
+    "points but not one of 5. Distances to the sites are straight lines, and the 750 m line is one choice. I have no "
+    "data on income, age or car ownership. So these are descriptive associations, not causal effects. The paper "
+    "lists the full limits and future work.",
     large=True,
 ))
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE · historical GIS and spatial statistics")
+footer_caption("GHOST INFRASTRUCTURE v2.3 · historical GIS and spatial statistics")
