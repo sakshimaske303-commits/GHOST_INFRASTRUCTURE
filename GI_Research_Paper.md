@@ -283,7 +283,7 @@ A second review of v2.2 found that the access measure did not match the 15-minut
 I checked every historical site against heritage records and the sources cited in Section 3.2. In v2.2:
 
 - **Site coordinates.** Two Bochum estates were misplaced in v2.1. Kolonie Hannover lay 1.29 km away in Hordel instead of Günnigfeld, and Siedlung Am Schamberge lay 2.06 km away. I corrected both. All other sites lie within 500 m of their documented location.
-- **Results.** I reran all analyses. In Bochum, the real sites now do worse than the average random set at street-node level (random sets with d ≥ observed: 57.8%, previously 14.8%). With all services, the share rises from 2.8% to 10.6% for street nodes and from 5.2% to 8.6% for residents. The borderline result of v2.1 is therefore withdrawn. Essen is unchanged. The settlement-age rates do not depend on the sites and are unchanged. The adjusted odds ratios for Bochum change slightly (0.804 and 0.782).
+- **Results.** I reran all analyses. In Bochum, the real sites now do worse than the average random set at street-node level (57.8% of random sets reach the real d, previously 14.8%). With all services, the share rises from 2.8% to 10.6% for street nodes and from 5.2% to 8.6% for residents. The borderline result of v2.1 is therefore withdrawn. Essen is unchanged. The settlement-age rates do not depend on the sites and are unchanged. The adjusted odds ratios for Bochum change slightly (0.804 and 0.782).
 - **Dates, names and sources.** Four dates and several names were corrected, and the mine coordinates are now attributed to the German Wikipedia articles and Huske (2006) rather than Mindat.org. Earlier versions stated that mining in Bochum ended in 1974. This is true only for today's city area (Section 3.2).
 - **Hordel.** v2.1 described three sites within 330 m in Hordel. With Kolonie Hannover corrected, two sites lie 49 m apart there.
 
@@ -291,21 +291,21 @@ I checked every historical site against heritage records and the sources cited i
 
 A further review found that the walking networks and services of v2.0 stopped at the city boundary, although both cities lie in a continuous urban region. In v2.1:
 
-- **Network.** Accessibility is computed on a network and services extended 2 km beyond each city boundary (Section 3.3). The units of analysis are unchanged. The v2.0 results are kept as a sensitivity check (Section 4.8); the conclusions are the same.
+- **Network.** Accessibility is computed on a network and services extended 2 km beyond each city boundary (Section 3.3). The units of analysis are unchanged. The v2.0 results are kept as a sensitivity check (Section 4.8). The conclusions are the same.
 - **Bochum, all services.** With the buffered network, this case came close to the decision threshold for residents (94.8%) and was reported as borderline. This result was withdrawn in v2.2 (see above).
-- **Settlement age.** The interpretation was corrected: rates of no access are higher in post-1975 areas, but most residents without access live in older areas in three of the four cases (Section 4.7).
-- **Site coverage.** v2.0 stated that three of the four Bochum worker colonies were poorly served; the v2.0 data showed two. With the buffered network, one is. Section 4.4 now also notes that three of the 17 sites form one cluster.
+- **Settlement age.** I corrected the interpretation. Rates of no access are higher in post-1975 areas, but most residents without access live in older areas in three of the four cases (Section 4.7).
+- **Site coverage.** v2.0 stated that three of the four Bochum worker colonies were poorly served. The v2.0 data showed two. With the buffered network, one is. Section 4.4 now also notes that three of the 17 sites form one cluster.
 - **Wording.** The timing of the decision rule (Section 3.8) and the limited power of the test (Section 4.6) are now stated explicitly.
 
 ### Version 2.0 (October 2026), changes from version 1.1
 
 Version 1.1 reported the naive comparison (Section 4.2) as evidence of a "path dependency of centrality". When I reviewed the whole project again in October 2026, I found that this claim had never been tested against random locations, and I redesigned the analysis. In summary:
 
-- **Services.** v1.1 stated that 786 point services were used; in fact only the 248 point-mapped services were used. Both definitions are now reported.
+- **Services.** v1.1 stated that 786 point services were used. In fact only the 248 point-mapped services were used. Both definitions are now reported.
 - **Local Moran's I.** v1.1 presented Local Moran's I on the binary access variable as independent corroboration ("97.1% of low-access nodes in cold-spot clusters"). For a binary outcome built from contiguous service catchments, this result follows mechanically from how the variable is constructed, so it is no longer used as evidence.
-- **Bootstrap description.** The network-block bootstrap of v1.1 was described as limited by network fragmentation. The network is in fact a single connected component; the bootstrap is replaced here by a grid-cluster bootstrap and, more importantly, by the null model.
+- **Bootstrap description.** The network-block bootstrap of v1.1 was described as limited by network fragmentation. The network is in fact a single connected component. I replaced the bootstrap with a grid-cluster bootstrap and, more importantly, with the null model.
 - **Essen.** v1.1 described the Essen result as a partial replication that "strengthens the core idea". With the null model, Essen does not replicate.
-- **New data.** Zensus 2022 population and GHSL settlement age were added; the policy claim of v1.1 is now tested rather than asserted.
+- **New data.** Zensus 2022 population and GHSL settlement age were added. The policy claim of v1.1 is now tested, not assumed.
 
 ## Data availability and attribution
 
