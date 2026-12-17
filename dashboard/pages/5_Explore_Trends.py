@@ -10,15 +10,14 @@ from styles import apply_custom_style, page_header, lead, footer_caption, PALETT
 
 apply_custom_style()
 
-page_header("📈", "EXPLORE TRENDS", "Live Distance-Threshold Explorer")
+page_header("📈", "EXPLORE TRENDS", "Pick Your Own Distance")
 st.markdown("---")
 
 lead(
-    "The core finding used a fixed comparison between \"low\" and \"high\" accessibility nodes. Use the "
-    "slider below to define your own distance threshold for \"close to a historical site\" and see "
-    "how accessibility coverage changes on either side of that line, recalculated live from the "
-    "69,393 street nodes (point-mapped services, walking network extended 2 km beyond the city boundary, "
-    "corrected site layer)."
+    "Here you can decide what counts as \"close to a historical site\". Move the slider and the page "
+    "recalculates, for all 69,393 street points, how many have 15-minute access on each side of that line. "
+    "It uses point-mapped services, the walking network that runs 2 km past the city boundary and the "
+    "corrected site layer."
 )
 
 st.markdown("---")
@@ -33,7 +32,7 @@ def load_data():
 nodes = load_data()
 
 threshold = st.slider(
-    "Distance threshold defining 'close to a historical site' (meters)",
+    "Distance that counts as 'close to a historical site' (metres)",
     min_value=200, max_value=3000, value=1500, step=100
 )
 
@@ -45,7 +44,7 @@ far_pct = (far_nodes["access"].sum() / len(far_nodes) * 100) if len(far_nodes) >
 
 fig = go.Figure()
 fig.add_trace(go.Bar(
-    x=[f"Within {threshold}m of Historical Site", f"Beyond {threshold}m"],
+    x=[f"Within {threshold} m of a historical site", f"Beyond {threshold} m"],
     y=[close_pct, far_pct],
     marker_color=[PALETTE["accent_rust"], PALETTE["accent_steel"]],
     text=[f"{close_pct:.1f}%", f"{far_pct:.1f}%"],
@@ -55,7 +54,7 @@ fig.add_trace(go.Bar(
 
 fig.update_layout(
     template="plotly_white",
-    yaxis_title="% of Nodes Within 15-Minute Accessibility",
+    yaxis_title="% of street points with 15-minute access",
     yaxis=dict(range=[0, 105], tickfont=dict(color="#FFFFFF", size=13),
                title_font=dict(color="#FFFFFF", size=14)),
     xaxis=dict(tickfont=dict(color="#FFFFFF", size=14)),
@@ -69,10 +68,10 @@ fig.update_layout(
 st.plotly_chart(fig, use_container_width=True)
 
 lead(
-    f"At a {threshold}m threshold: {len(close_nodes):,} nodes are classified \"close,\" "
-    f"{len(far_nodes):,} nodes are classified \"far.\" The gap between the two bars shows the naive "
-    "association only. The Finding page shows that random locations produce a similar gap."
+    f"At {threshold} m, {len(close_nodes):,} street points are \"close\" and "
+    f"{len(far_nodes):,} are \"far.\" The gap between the two bars is only the plain comparison. "
+    "The Finding page shows that random places give a similar gap."
 )
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE — Recalculated live from 69,393 network nodes")
+footer_caption("GHOST INFRASTRUCTURE · recalculated live from 69,393 street points")

@@ -10,7 +10,7 @@
 
 ## In one paragraph
 
-The Ruhr cities of Bochum and Essen grew around coal mines and workers' housing colonies, and it is often assumed that this industrial past still shapes which neighbourhoods are well served. A naive comparison seems to confirm a "legacy": street nodes without 15-minute walking access to essential services lie farther from the old mining sites (Cohen's d = 0.343 in Bochum). This project tests that claim properly, and it is not supported. A null model of 1,000 random site sets shows that random locations in the built-up city produce a similar pattern (57.8% of random sets reach the real effect in Bochum, 83.7% in Essen). The real sites do not pass the pre-set 95% threshold in either city, for street nodes or for residents (Zensus 2022 100 m grid). Every historical site was checked against heritage records, and two misplaced points were corrected ([`SITE_AUDIT.md`](./data/historical_maps/SITE_AUDIT.md)). Settlement age distinguishes the gaps in part. Residents of areas first built up after 1975 (GHSL, satellite-derived) are two to nine times more likely to lack access, although most residents without access still live in older areas. With all mapped services counted, only 1.6% of Bochum's and 0.62% of Essen's residents lack 15-minute access. Walking networks and services extend 2 km beyond each city boundary, so walks can reach services in neighbouring towns.
+Bochum and Essen, in the Ruhr, grew around coal mines and the housing colonies built for miners, and people often say this past still decides which neighbourhoods are well served. A plain comparison seems to agree. Street points without 15-minute walking access to essential services lie farther from the old mining sites (Cohen's d = 0.343 in Bochum). I tested that against random places in the same city, and it does not hold. 57.8% of 1,000 random site sets do at least as well in Bochum, and 83.7% in Essen. The real sites do not pass the 95% line I set in advance in either city, for street points or for residents (Zensus 2022 100 m grid). I checked every historical site against heritage records and corrected two misplaced points ([`SITE_AUDIT.md`](./data/historical_maps/SITE_AUDIT.md)). What does mark the gaps, in part, is settlement age. Residents of areas built up after 1975 (GHSL, from satellite data) are two to nine times more likely to lack access, although most residents without access still live in older areas. With all mapped services counted, only 1.6% of Bochum's and 0.62% of Essen's residents lack 15-minute access. The walking network and services run 2 km past each city boundary, so walks can reach services in the next town.
 
 ## Research question
 
@@ -79,6 +79,8 @@ GHOST_INFRASTRUCTURE/
 ├── GI_Research_Paper.md             # The paper (v2.2)
 ├── GI_Executive_Summary.md          # Two-page summary
 ├── GI_Development_Log.md            # Full development history, including the v2 review
+├── GI_Declarations.md               # Declarations (.md and .pdf)
+├── build_docs_pdf.py                # Makes the PDFs of the documents
 ├── download_network_buffered.py     # Network + services, city boundary + 2 km
 ├── robustness_v2*.py                # v2 analyses (A-E) and the residents breakdown
 ├── plot_settlement_age.py           # Figure 6
@@ -95,7 +97,7 @@ GHOST_INFRASTRUCTURE/
 
 ## What changed in v2.2
 
-A fact audit checked every historical site against heritage records. Two Bochum colony points were 1.3 and 2.1 km from their documented locations, and five dates and several names were wrong. All were corrected and all analyses were re-run. With the corrected sites, the borderline Bochum all-services result of v2.1 is withdrawn. The real sites do not stand out from random locations in either city. Details: [`SITE_AUDIT.md`](./data/historical_maps/SITE_AUDIT.md), paper Section 9 and `GI_Development_Log.md`, Entry 20.
+A fact audit checked every historical site against heritage records. Two Bochum colony points were 1.3 and 2.1 km from their documented locations, and four dates and several names were wrong. All were corrected and all analyses were re-run. With the corrected sites, the borderline Bochum all-services result of v2.1 is withdrawn. The real sites do not stand out from random locations in either city. Details: [`SITE_AUDIT.md`](./data/historical_maps/SITE_AUDIT.md), paper Section 9 and `GI_Development_Log.md`, Entry 20.
 
 ## What changed in v2.1
 

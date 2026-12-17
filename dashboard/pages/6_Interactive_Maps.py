@@ -9,24 +9,22 @@ from styles import apply_custom_style, page_header, lead, footer_caption, card, 
 
 apply_custom_style()
 
-page_header("🗺️", "INTERACTIVE MAPS", "Explore the Historical and Accessibility Data Live")
+page_header("🗺️", "INTERACTIVE MAPS", "The Historical Sites and Walking Access, on a Map")
 st.markdown("---")
 
 lead(
-    "Interactive Python (folium) maps of Bochum's and Essen's historical industrial sites "
-    "and present-day accessibility networks. The statistical results are on The Finding and "
-    "Robustness pages."
+    "I made these maps in Python with folium. They show the historical sites of Bochum and Essen and "
+    "the street points without walking access today. The tests are on The Finding and Robustness pages."
 )
 
 st.markdown("---")
 
-st.markdown("<h3>Bochum — Interactive Map (Python / folium)</h3>", unsafe_allow_html=True)
+st.markdown("<h3>Bochum</h3>", unsafe_allow_html=True)
 
 lead(
-    "Built directly in Python (folium) rather than QGIS. Historical sites are clickable markers "
-    "with name, dates and source. The 9,329 street nodes without 15-minute access to a point-mapped "
-    "service (walking network extended 2 km beyond the city boundary) are shown as a heatmap rather "
-    "than individual points, since that many live markers would overwhelm a browser."
+    "Click a marker to see the site's name, dates and source. The heatmap shows the 9,329 street points "
+    "without 15-minute access to a point-mapped service, on the walking network that runs 2 km past the "
+    "city boundary. I used a heatmap because that many single markers would slow the browser down."
 )
 
 bochum_map_path = os.path.join(PROJECT_ROOT, "outputs", "maps", "bochum_interactive_map.html")
@@ -40,23 +38,21 @@ else:
 card(
     kicker("Map Legend")
     + card_body(
-        "Orange Marker — Coal Mine (click for name, dates, source) &nbsp;|&nbsp; "
-        "Light-Blue Marker — Worker Colony (click for name, associated mine, dates, source) &nbsp;|&nbsp; "
-        "Heatmap — No 15-min access (n=9,329 of 69,393 nodes) &nbsp;|&nbsp; "
-        "Use the layer control (top-right) to toggle layers on/off",
+        "Orange marker: coal mine &nbsp;|&nbsp; Light-blue marker: worker colony &nbsp;|&nbsp; "
+        "Heatmap: no 15-min access (9,329 of 69,393 street points) &nbsp;|&nbsp; "
+        "Layers can be switched on and off at the top right",
         large=True,
     )
 )
 
 st.markdown("---")
 
-st.markdown("<h3>Essen — Interactive Map (Python / folium)</h3>", unsafe_allow_html=True)
+st.markdown("<h3>Essen</h3>", unsafe_allow_html=True)
 
 lead(
-    "Built directly in Python (folium) rather than QGIS. Historical sites are clickable markers "
-    "with full detail; the 8,267 low-accessibility nodes (point services, boundary-clipped network of v2.0) "
-    "are rendered as a heatmap layer rather "
-    "than individual points, since that many live markers would overwhelm a browser."
+    "Click a marker for the site's details. This map is still from the earlier network that stops at the "
+    "city boundary. Its heatmap shows the 8,267 street points without access to a point-mapped service "
+    "on that network."
 )
 
 essen_map_path = os.path.join(PROJECT_ROOT, "outputs", "maps", "essen_interactive_map.html")
@@ -70,10 +66,9 @@ else:
 card(
     kicker("Map Legend")
     + card_body(
-        "Orange Marker — Coal Mine (click for name, dates, source) &nbsp;|&nbsp; "
-        "Light-Blue Marker — Worker Colony (click for name, dates, source) &nbsp;|&nbsp; "
-        "Heatmap — Low 15-Min Accessibility (n=8,267 of 72,027 nodes) &nbsp;|&nbsp; "
-        "Use the layer control (top-right) to toggle layers on/off",
+        "Orange marker: coal mine &nbsp;|&nbsp; Light-blue marker: worker colony &nbsp;|&nbsp; "
+        "Heatmap: no 15-min access (8,267 of 72,027 street points, earlier network) &nbsp;|&nbsp; "
+        "Layers can be switched on and off at the top right",
         large=True,
     )
 )
@@ -81,4 +76,4 @@ card(
 st.markdown("---")
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE — Bochum and Essen maps built directly in Python (folium)")
+footer_caption("GHOST INFRASTRUCTURE · maps made in Python with folium")

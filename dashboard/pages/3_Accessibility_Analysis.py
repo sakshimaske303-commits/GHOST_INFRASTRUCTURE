@@ -8,28 +8,27 @@ from styles import apply_custom_style, page_header, lead, footer_caption, card, 
 
 apply_custom_style()
 
-page_header("🚶", "ACCESSIBILITY ANALYSIS", "The 15-Minute City, Measured by Real Street Networks")
+page_header("🚶", "ACCESSIBILITY ANALYSIS", "15-Minute Walking Access, Measured Along Real Streets")
 st.markdown("---")
 
 lead(
-    "Bochum's complete pedestrian street network was acquired via OSMnx from OpenStreetMap, "
-    "along with essential-service points of interest. Since version 2.1 the network and services extend "
-    "2 km beyond the city boundary, so streets near the boundary can reach services in the neighbouring town. A 15-minute walking threshold was "
-    "operationalized as 1,125 meters of true network distance (at 75 meters/minute walking speed) — "
-    "computed via Dijkstra's shortest-path algorithm, not a simple straight-line radius."
+    "I downloaded Bochum's walking network and the essential services from OpenStreetMap with OSMnx. "
+    "Since version 2.1 both run 2 km past the city boundary, so a street near the boundary can reach a "
+    "shop in the next town. I set 15 minutes as 1,125 m along the network, at 75 m a minute, and used "
+    "Dijkstra's shortest-path search to find every street point within that distance of a service."
 )
 
 st.markdown("---")
 
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    stat_card("Network Nodes", "69,393")
+    stat_card("Street Points", "69,393", "inside Bochum")
 with col2:
     stat_card("Network Extends", "2 km", "beyond the city boundary")
 with col3:
     stat_card("Point Services", "426", "in and around Bochum")
 with col4:
-    stat_card("15-Min Coverage", "86.6%", "of street nodes, point services")
+    stat_card("15-Min Access", "86.6%", "of street points, point services")
 
 st.markdown("---")
 
@@ -43,26 +42,24 @@ with s2:
 with s3:
     card(card_body("<strong>Daily Needs</strong><br>Supermarkets, convenience stores, parks"))
 card(card_body(
-    "<strong>Important:</strong> these 8 categories were requested from OpenStreetMap. Inside Bochum the "
-    "summer 2026 download had 786 features, of which only the 248 mapped as <em>points</em> enter the "
-    "point-services definition; the all-services definition uses every feature (polygons as centroids). In Bochum every "
-    "hospital and every park, and most schools, are mapped as polygons, so they are only in the "
-    "all-services definition. The 248 points are 75 pharmacies, 75 supermarkets, 58 kindergartens, "
+    "<strong>Two definitions.</strong> I asked OpenStreetMap for these 8 categories. In the summer 2026 "
+    "download Bochum had 786 features, but only 248 of them are mapped as <em>points</em>. The point-services "
+    "definition uses only those. The all-services definition uses every feature, with each polygon at its "
+    "centre. In Bochum every hospital and every park, and most schools, are mapped as polygons, so they only "
+    "count in the all-services definition. The 248 points are 75 pharmacies, 75 supermarkets, 58 kindergartens, "
     "26 convenience stores, 11 schools and 3 clinics."
 ))
 
 st.markdown("---")
 
-st.markdown("<h3>Why Network Distance, Not a Straight-Line Radius</h3>", unsafe_allow_html=True)
+st.markdown("<h3>Why Distance Along Streets, Not a Circle</h3>", unsafe_allow_html=True)
 
 card(card_body(
-    "A straight-line \"as the crow flies\" radius overstates real accessibility — it ignores "
-    "rivers, rail lines, dead-end streets, and blocks a pedestrian would actually have to walk "
-    "around. Dijkstra's algorithm computes the true shortest walking path along the actual street "
-    "network from every essential-service location, giving a genuinely walkable 15-minute "
-    "catchment rather than an idealized circle.",
+    "A straight-line circle makes access look better than it is. It ignores rivers, rail lines, dead-end "
+    "streets and blocks that a person has to walk around. So I measured the shortest walking path along "
+    "the street network from every service, and a street point counts only if that path is 1,125 m or less.",
     large=True,
 ))
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE — Source: OpenStreetMap via OSMnx")
+footer_caption("GHOST INFRASTRUCTURE · Source: © OpenStreetMap contributors, via OSMnx")

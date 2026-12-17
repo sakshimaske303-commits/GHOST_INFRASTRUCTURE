@@ -7,12 +7,12 @@ ROOT_DIR = os.path.dirname(BASE_DIR)                                     # repo 
 sys.path.append(BASE_DIR)
 from styles import apply_custom_style, page_header, lead, card, kicker, card_title, card_body, PALETTE
 
-st.set_page_config(page_title="Anthropogenic Geomorphology — GHOST INFRASTRUCTURE", page_icon="⛏️", layout="wide")
+st.set_page_config(page_title="What Mining Leaves Behind · GHOST INFRASTRUCTURE", page_icon="⛏️", layout="wide")
 apply_custom_style()
 
 page_header(
     "⛏️", "WHAT MINING LEAVES BEHIND",
-    "Background: How Mining Reshaped the Ruhr Landscape (context, not a tested result)",
+    "Background on how mining changed the Ruhr landscape. This is context, not a result I tested.",
 )
 
 st.markdown("---")
@@ -31,16 +31,14 @@ st.markdown("---")
 # ============================================================
 # SECTION 1 — MINING AS A GEOMORPHIC AGENT
 # ============================================================
-st.markdown("<h3>Mining Doesn't Just Extract Rock — It Reshapes the Surface</h3>", unsafe_allow_html=True)
+st.markdown("<h3>Mining Changes the Ground Surface</h3>", unsafe_allow_html=True)
 
 lead("""
-Bochum's 19th-century coal seams were worked from underground shafts, hollowing out extensive
-subsurface voids as extraction advanced. Rock is not perfectly rigid: once support is removed
-from beneath it, overlying strata gradually sag and settle to fill part of that void — a process
-German mining geomorphology calls <strong>Bergsenkung</strong> (mining subsidence). Because
-extraction rarely proceeds uniformly, this settling is differential, producing a shallow,
-saucer-shaped depression at the surface rather than a sudden collapse, spreading outward from
-the worked area around the old shaft.
+Bochum's coal was mined from underground shafts, and mining left empty space below the surface.
+When the support below is taken away, the rock above slowly sags into part of that space. In German
+this is called <strong>Bergsenkung</strong>, mining subsidence. Mining did not move evenly, so the ground
+sank unevenly too. The usual result is a shallow, saucer-shaped dip at the surface around the worked area,
+not a sudden collapse.
 """)
 
 st.markdown("---")
@@ -48,17 +46,13 @@ st.markdown("---")
 # ============================================================
 # SECTION 2 — SPOIL HEAPS AS NEW LANDFORMS
 # ============================================================
-st.markdown("<h3>The Waste Rock Becomes a New Landform</h3>", unsafe_allow_html=True)
+st.markdown("<h3>Waste Rock Becomes New Hills</h3>", unsafe_allow_html=True)
 
 lead("""
-Everything brought up from underground that isn't coal — waste rock, spoil — has to go
-somewhere, and 19th-century practice was simply to pile it at the surface, building
-<strong>Halde</strong> (spoil heaps): entirely artificial hills, sometimes tens of metres tall,
-now numerous enough across the Ruhr Valley that many have been reclaimed as parks and viewpoints.
-This is <strong>anthropogenic geomorphology</strong> in its most literal form — human industrial
-activity manufacturing genuinely new topographic relief, not merely modifying existing terrain.
-Unlike the mines themselves, these landforms don't disappear when extraction ends; they persist
-in the landscape for as long as any natural hill would.
+Everything brought up from below that was not coal, the waste rock, was piled at the surface. These
+spoil heaps are called <strong>Halden</strong>. They are man-made hills, some of them tens of metres high,
+and many across the Ruhr are now parks and viewpoints. Geographers call landforms made by people
+<strong>anthropogenic</strong>. The mines closed, but the heaps stay in the landscape like any other hill.
 """)
 
 st.markdown("---")
@@ -66,21 +60,18 @@ st.markdown("---")
 # ============================================================
 # SECTION 3 — TIE TO THE PROJECT'S REVERSED FINDING
 # ============================================================
-st.markdown("<h3>A Possible Mechanism (Untested Hypothesis)</h3>", unsafe_allow_html=True)
+st.markdown("<h3>A Possible Link I Did Not Test</h3>", unsafe_allow_html=True)
 
 card(
-    kicker("Connecting the Theory to the Finding")
+    kicker("How This Could Connect to Access")
     + card_body(
-        "Subsidence basins and spoil heaps were never just geological curiosities — mining "
-        "companies built rail lines and roads specifically to reach shafts and move coal, and "
-        "workers' colonies (Zechensiedlungen) were built beside them. That transport network and "
-        "settlement pattern is the leading hypothesized <strong>legacy geomorphology</strong> behind "
-        "present-day Bochum's road grid, though direct digitization of the historical rail and road "
-        "network — needed to test transportation connectivity independently of proximity to mines "
-        "and colonies — is still future work. This mechanism has <strong>not</strong> been tested in "
-        "this project: it is one possible explanation for the statistical association reported on "
-        "The Finding page, and that association may also reflect general urban form rather than "
-        "anything specific to mining.",
+        "Mining companies built rail lines and roads to reach the shafts and move the coal, and the "
+        "colonies for miners were built next to them. If any part of the old mining geography still "
+        "shapes today's street network, it would most likely be through these lines and settlements. "
+        "I have <strong>not</strong> tested this. It would need the historical rail and road network "
+        "mapped from old maps, which is future work. The random-place test on The Finding page does not "
+        "show a link between the old sites and walking access today that goes beyond the general shape "
+        "of the city.",
         large=True,
     ),
     dark=True,
@@ -88,6 +79,6 @@ card(
 
 st.markdown("---")
 st.markdown(
-    "<p class='caption-text' style='text-align:center;'>GHOST INFRASTRUCTURE — The Landform Behind the Legacy</p>",
+    "<p class='caption-text' style='text-align:center;'>GHOST INFRASTRUCTURE · Background, not a tested result</p>",
     unsafe_allow_html=True,
 )

@@ -97,12 +97,11 @@ st.markdown("---")
 card(
     kicker("Why This Matters")
     + card_body(
-        "It is often assumed that a city's industrial past decides which neighbourhoods are well served "
-        "today. This project tested that idea for walking access in two Ruhr cities, Bochum and Essen, and "
-        "tested it properly: against random locations, for residents rather than street nodes, and with "
-        "satellite-derived settlement age. The apparent 'legacy' effect is consistent with general urban form. "
-        "The real access gaps are small, concentrated near the city edges and proportionally more common in "
-        "areas built up after 1975.",
+        "People often say that a city's industrial past still decides which neighbourhoods are well served. "
+        "I tested that for walking access in two Ruhr cities, Bochum and Essen. I compared the old mine and "
+        "colony sites with random places in the same city, counted residents and not only street points, and "
+        "dated each area with satellite data. The mining sites do not stand out. The gaps that exist are small, "
+        "they sit mostly near the city edge, and they are more common in areas built up after 1975.",
         large=True,
     ),
     dark=True,
@@ -115,27 +114,23 @@ col_left, col_right = st.columns([1.1, 1])
 with col_left:
     st.markdown("<h3>What Is Ghost Infrastructure?</h3>", unsafe_allow_html=True)
     lead(
-        "Much of Bochum's urban pattern grew up around <strong>coal mines and steel works</strong>, "
-        "with railways, roads and worker-housing colonies (Zechensiedlungen) laid out to serve "
-        "19th- and early 20th-century industry."
+        "Bochum grew around <strong>coal mines and steel works</strong>. Railways, roads and housing "
+        "colonies for miners (Zechensiedlungen) were laid out to serve them in the 19th and early 20th century."
     )
     lead(
-        "The last colliery in today's Bochum closed in 1974. This project asks: half a century later, "
-        "does that historical industrial geography still leave a measurable imprint on which "
-        "neighborhoods get a genuine <strong>\"15-minute city\"</strong> — walkable access to "
-        "essential services — and which don't?"
+        "The last colliery in today's Bochum closed in 1974. I wanted to know if, half a century later, this "
+        "old industrial map still shows up in who can walk to a shop, a school or a doctor within "
+        "<strong>15 minutes</strong>."
     )
 
 with col_right:
     card(
-        kicker("The Twist")
+        kicker("What Changed My Mind")
         + card_body(
-            "A first comparison suggested that places near old mines have "
-            "<span class='gi-highlight'>better</span> access today. But 1,000 random sets of locations "
-            "in the same city often do as well, and when residents are counted the effect falls below the "
-            "threshold fixed in advance. "
-            "Version 1 of this project reported the first result; version 2 tests it and reports what "
-            "actually holds.",
+            "My first comparison said that places near the old mines have "
+            "<span class='gi-highlight'>better</span> access today. Then I drew 1,000 random sets of places "
+            "in the same city, and they did just as well. Version 1 of this project reported the first result. "
+            "Version 2 tests it, and this page shows what is left.",
             large=True,
         ),
         dark=True,
@@ -150,8 +145,8 @@ with f1:
     card(
         kicker("Finding 1") + card_title("No Mining-Specific Legacy")
         + card_body(
-            "Counted for residents, real mine and colony sites do not pass the pre-set test against random "
-            "built-up locations in either city, for street nodes or for residents."
+            "The old mine and colony sites do not beat random places in either city, for street points or "
+            "for residents."
         )
     )
 with f2:
@@ -166,8 +161,8 @@ with f3:
     card(
         kicker("Finding 3") + card_title("Newer Areas Lag Behind")
         + card_body(
-            "Residents of areas first built up after 1975 (GHSL satellite data) are 2–9 times more "
-            "likely to lack access, although most residents without access live in older areas."
+            "Residents of areas built up after 1975 (GHSL satellite data) are two to nine times more likely "
+            "to lack access. But most residents without access still live in older areas."
         )
     )
 
@@ -176,14 +171,14 @@ st.markdown("---")
 st.markdown("<h3>Explore the Research</h3>", unsafe_allow_html=True)
 
 nav_items = [
-    ("Study Design", "Bochum, methodology, why this city"),
-    ("Theoretical Foundations", "Background: how mining reshaped the Ruhr landscape"),
+    ("Study Design", "Why Bochum, the question and the three steps"),
+    ("Theoretical Foundations", "Background on how mining changed the Ruhr landscape"),
     ("Historical Geography", "13 mines, 4 worker colonies"),
     ("Accessibility Analysis", "The 15-minute network model"),
-    ("The Finding", "Naive comparison, null model, residents"),
-    ("Explore Trends", "Live distance-threshold explorer"),
-    ("Interactive Maps", "Live maps of the historical sites and street-node accessibility"),
-    ("Methodology & Data", "Sources, debugging journey, limitations"),
+    ("The Finding", "Plain comparison, random places, residents"),
+    ("Explore Trends", "Pick your own distance"),
+    ("Interactive Maps", "Maps of the historical sites and walking access"),
+    ("Methodology & Data", "Sources, checks and limits"),
     ("Robustness: Both Cities & Settlement Age", "Essen, urban form, GHSL settlement age"),
 ]
 
@@ -195,30 +190,20 @@ for i, (title, desc) in enumerate(nav_items):
 st.markdown("---")
 
 st.markdown("<h3>Full Project Documentation</h3>", unsafe_allow_html=True)
-lead("The complete research paper, project journal, and development log are available to download below.")
+lead("The research paper, executive summary, development log, site audit and declarations of the current version, on GitHub.")
 
-_all_docs = [
-    {"label": "Executive Summary", "filename": "GI_Executive_Summary.pdf"},
-    {"label": "Research Paper", "filename": "GI_Research_Paper.pdf"},
-    {"label": "Development Log", "filename": "GI_Development_Log.pdf"},
+_docs = [
+    ("Research Paper", "GI_Research_Paper.md"),
+    ("Executive Summary", "GI_Executive_Summary.md"),
+    ("Development Log", "GI_Development_Log.md"),
+    ("Site Audit", "data/historical_maps/SITE_AUDIT.md"),
+    ("Declarations", "GI_Declarations.pdf"),
 ]
-_existing = [d for d in _all_docs if os.path.exists(os.path.join(BASE_DIR, "static", d["filename"]))]
-_missing = [d for d in _all_docs if d not in _existing]
-
-if _existing:
-    _cols = st.columns(len(_existing))
-    for _col, _d in zip(_cols, _existing):
-        with _col:
-            with open(os.path.join(BASE_DIR, "static", _d["filename"]), "rb") as _f:
-                st.download_button(
-                    label=f"⬇ {_d['label']}",
-                    data=_f.read(),
-                    file_name=_d["filename"],
-                    mime="application/pdf",
-                    use_container_width=True,
-                )
-for d in _missing:
-    st.warning(f"{d['filename']} not found.")
+_cols = st.columns(len(_docs))
+for _col, (_label, _path) in zip(_cols, _docs):
+    with _col:
+        st.markdown(f'<a href="{GITHUB_URL}/blob/main/{_path}" target="_blank" class="gi-pill-btn">{_label}</a>',
+                    unsafe_allow_html=True)
 
 st.markdown("---")
 
