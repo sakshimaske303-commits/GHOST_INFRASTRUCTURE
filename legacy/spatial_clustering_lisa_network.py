@@ -9,11 +9,12 @@ import networkx as nx
 from libpysal.weights import W
 from esda.moran import Moran_Local
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repository root (this script is in legacy/)
+LEGACY_DIR = os.path.dirname(os.path.abspath(__file__))
 
 NODES_PATH = os.path.join(BASE_DIR, "data", "accessibility", "bochum_accessibility_with_distance.gpkg")
 GRAPH_PATH = os.path.join(BASE_DIR, "data", "osm_network", "bochum_walk_network.graphml")
-OUT_JSON = os.path.join(BASE_DIR, "outputs", "lisa_network_results.json")
+OUT_JSON = os.path.join(LEGACY_DIR, "lisa_network_results.json")
 
 NETWORK_NEIGHBOR_M = 750  # < the 1,125m / 15-min threshold, on purpose (see module docstring)
 PERMUTATIONS = 999
@@ -97,8 +98,8 @@ def main():
 
     print(json.dumps(results, indent=2))
 
-    np.save(os.path.join(BASE_DIR, "lisa_network_q.npy"), quadrant)
-    np.save(os.path.join(BASE_DIR, "lisa_network_sig.npy"), sig)
+    np.save(os.path.join(LEGACY_DIR, "lisa_network_q.npy"), quadrant)
+    np.save(os.path.join(LEGACY_DIR, "lisa_network_sig.npy"), sig)
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w") as f:
         json.dump(results, f, indent=2)

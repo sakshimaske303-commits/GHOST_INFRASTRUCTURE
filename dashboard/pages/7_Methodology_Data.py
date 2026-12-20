@@ -161,7 +161,7 @@ with lca:
         access were in Low-Low clusters. But access here is a yes-or-no variable built from service
         catchments that touch each other, so that clustering appears by construction. In version 2 I no
         longer use it as evidence. In version 2.3 I handle spatial dependence with the two random-site tests,
-        one of which moves the real clusters of sites as a whole (`robustness_v23.py`).
+        one of which moves the real clusters of sites as a whole (`scripts/analysis/robustness_v23.py`).
         """)
 with lcb:
     st.markdown("<div style='margin-top: 0.5rem;'></div>", unsafe_allow_html=True)

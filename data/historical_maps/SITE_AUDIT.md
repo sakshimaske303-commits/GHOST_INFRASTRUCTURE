@@ -1,6 +1,6 @@
 # Historical sites: fact audit (December 2026, v2.2)
 
-**Version 2.3 no longer uses this site list.** It uses a layer built by a written rule, in `data/sites_v23/`, with every decision and its reason in `colliery_decisions.csv` and `colony_decisions.csv` (`GI_Development_Log.md`, Entries 21 to 23). This file records the v2.2 audit and stays for the record.
+**Version 2.3 no longer uses this site list.** It uses a layer built by a written rule, in `data/sites_v23/`, with every decision and its reason in `colliery_decisions.csv` and `colony_decisions.csv` (`docs/GI_Development_Log.md`, Entries 21 to 23). This file records the v2.2 audit and stays for the record.
 
 This file records how every historical site used in the study was checked. It covers names, districts, dates and coordinates. The corrected tables are `data/historical_maps/coal_mines.csv` and `zechensiedlungen.csv` (Bochum) and the `_essen` versions. Each Bochum row has a `source` and an `audit_note` column. The Essen tables have a `source` column only.
 

@@ -25,7 +25,7 @@ st.markdown("---")
 
 @st.cache_data
 def load_data():
-    # written by export_cell_access_v23.py, same access computation as robustness_v23.py
+    # written by scripts/analysis/export_cell_access_v23.py, same access computation as robustness_v23.py
     return pd.read_csv(os.path.join(PROJECT_ROOT, "outputs", "v23", "cell_access_v23.csv.gz"))
 
 

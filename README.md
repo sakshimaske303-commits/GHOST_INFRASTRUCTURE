@@ -25,7 +25,7 @@ Bochum and Essen, in the Ruhr, grew around coal mines and the housing colonies b
 
 | Dataset | Use | Source / licence |
 |---|---|---|
-| Collieries and colonies by a written rule (`build_site_layer_v23.py`) | Historical sites (points) | Wikidata (CC0), German Wikipedia (CC BY-SA 4.0), Stadt Bochum "Denkmäler - Siedlung" (dl-de/by-2-0). Every decision with its reason in `data/sites_v23/` |
+| Collieries and colonies by a written rule (`scripts/sites/build_site_layer_v23.py`) | Historical sites (points) | Wikidata (CC0), German Wikipedia (CC BY-SA 4.0), Stadt Bochum "Denkmäler - Siedlung" (dl-de/by-2-0). Every decision with its reason in `data/sites_v23/` |
 | OSM walking network and services | Full access (1,125 m, 15 min) | © OpenStreetMap contributors, ODbL. City boundary + 2 km, extracts of 16 and 17 Dec 2026 |
 | Zensus 2022, 100 m population grid | Residents per cell | © Statistische Ämter des Bundes und der Länder, dl-de/by-2-0 |
 | GHSL GHS-BUILT-S R2023A, 1975 and 2020, tile R3_C19 | Settlement age (Earth observation, Landsat + Sentinel-2) | © European Union, JRC, reuse with acknowledgement |
@@ -40,55 +40,70 @@ Bochum and Essen, in the Ruhr, grew around coal mines and the housing colonies b
 5. **Power:** planted differences of 2, 5, 10 and 15 points, 200 each, all toward worse access near the sites.
 6. **Settlement age:** a cell is post-1975 if its GHSL built-up surface in 1975 was below 50% of its 2020 value.
 
-The plan was fixed before the new data were downloaded. Three parts changed after the download but before any result, and the checks added after an independent review are exploratory. Every change is in [`GI_Development_Log.md`](./GI_Development_Log.md) (Entries 21 to 24).
+The plan was fixed before the new data were downloaded. Three parts changed after the download but before any result, and the checks added after an independent review are exploratory. Every change is in [`docs/GI_Development_Log.md`](./docs/GI_Development_Log.md) (Entries 21 to 24).
 
 ## Reproduce
 
+Run everything from the repository root.
+
 ```bash
-pip install -r requirements.txt
-python extract_city_boundaries.py          # needs your own GADM download, see below
-python download_network_buffered.py        # network + services, city boundary + 2 km (skip if the files exist)
-python download_v23_inputs.py              # doctors, bakeries, Wikidata candidates, Bochum monument list
-python download_v23_articles.py            # Wikipedia articles of the candidates (kept out of git)
-python build_site_layer_v23.py             # applies the site rule -> data/sites_v23/site_layer_v23.csv
-python robustness_v23.py                   # all tests -> outputs/v23/results_v23.json (about 2-4 min)
-python exploratory_v23_adjusted_near.py    # the extra check -> outputs/v23/exploratory_adjusted_near.json
-python exploratory_v23_review_checks.py    # checks after review -> outputs/v23/exploratory_review_checks.json
-python plot_v23_figures.py                 # Figures 2 to 4
-python export_cell_access_v23.py           # per-cell access table for the dashboard
-python build_interactive_maps_v23.py       # dashboard maps -> outputs/v23/map_*_v23.html
-python maps/map4_study_area.py             # Figure 1
+pip install -r requirements.txt          # exact versions of the published run: requirements-lock.txt
+python run_all.py                        # site layer, all tests, checks, figures and maps (a few minutes)
+python run_all.py --download             # the same, with the downloads first (fresh copy, needs internet and GADM)
 cd dashboard && streamlit run app.py
+```
+
+`run_all.py` runs these scripts in this order. Each can also be run on its own.
+
+```bash
+python scripts/acquisition/extract_city_boundaries.py      # needs your own GADM download, see below
+python scripts/acquisition/download_network_buffered.py    # network + services, city boundary + 2 km (skips existing files)
+python scripts/acquisition/download_v23_inputs.py          # doctors, bakeries, Wikidata candidates, Bochum monument list
+python scripts/acquisition/download_v23_articles.py        # Wikipedia articles of the candidates (kept out of git)
+python scripts/sites/build_site_layer_v23.py               # applies the site rule -> data/sites_v23/site_layer_v23.csv
+python scripts/analysis/robustness_v23.py                  # all tests -> outputs/v23/results_v23.json
+python scripts/analysis/exploratory_v23_adjusted_near.py   # the extra check -> outputs/v23/exploratory_adjusted_near.json
+python scripts/analysis/exploratory_v23_review_checks.py   # checks after review -> outputs/v23/exploratory_review_checks.json
+python scripts/analysis/export_cell_access_v23.py          # per-cell access table for the dashboard
+python scripts/figures/plot_v23_figures.py                 # Figures 2 to 4
+python scripts/figures/build_interactive_maps_v23.py       # dashboard maps -> outputs/v23/map_*_v23.html
+python scripts/figures/map4_study_area.py                  # Figure 1
+python scripts/build_docs_pdf.py docs/GI_Research_Paper.md # a document as PDF (needs Chrome)
 ```
 
 I ran `robustness_v23.py` on two different machines and every number matched.
 
 Data notes:
 
-- **GADM (you must add this yourself):** download `gadm41_DEU.gpkg` from https://gadm.org and place it in `data/boundaries/`. GADM's licence does not allow redistribution, so the city boundaries are extracted locally by `extract_city_boundaries.py`.
+- **GADM (you must add this yourself):** download `gadm41_DEU.gpkg` from https://gadm.org and place it in `data/boundaries/`. GADM's licence does not allow redistribution, so the city boundaries are extracted locally by `scripts/acquisition/extract_city_boundaries.py`.
 - **Zensus 2022:** the repository includes the official zip `data/population/Zensus2022_Bevoelkerungszahl.zip`. The scripts read it directly. Do not commit the unzipped 153 MB CSV.
 - **GHSL:** `data/ghsl/` contains the two official tile zips for R3_C19. The scripts read them directly.
-- **Wikipedia texts and the Bochum listing texts** are not redistributed. `download_v23_articles.py` downloads the same article revisions again.
+- **Wikipedia texts and the Bochum listing texts** are not redistributed. `scripts/acquisition/download_v23_articles.py` downloads the same article revisions again.
 
 ## Repository structure
 
 ```text
 GHOST_INFRASTRUCTURE/
-├── GI_Research_Paper.md             # The paper (v2.3)
-├── GI_Executive_Summary.md          # Two-page summary
-├── GI_Development_Log.md            # Full development history, including the plan for v2.3 (Entry 21)
-├── GI_Declarations.md               # Declarations (.md and .pdf)
-├── download_v23_*.py                # v2.3 downloads
-├── build_site_layer_v23.py          # The site rule
-├── robustness_v23.py                # All v2.3 tests
-├── exploratory_v23_adjusted_near.py # The extra check (not in the plan)
-├── exploratory_v23_review_checks.py # Checks after an independent review (not in the plan)
-├── plot_v23_figures.py              # Figures 2 to 4
-├── outputs/v23/                     # Frozen v2.3 results (JSON) and figures
-├── data/sites_v23/                  # Site layer, candidates and every decision with its reason
-├── robustness_v2*.py, outputs/robustness*/   # v2.0 to v2.2 analyses and results, kept for the record
-├── maps/, dashboard/, data/         # Map scripts, Streamlit dashboard, inputs
-└── legacy/                          # v1 scripts and outputs, withdrawn, kept for the record (paper Section 9)
+├── README.md, LICENSE, CITATION.cff
+├── requirements.txt, requirements-lock.txt
+├── run_all.py                  # reruns the whole v2.3 analysis in order
+├── docs/                       # Research paper, executive summary, development log, declarations (.md and .pdf)
+├── scripts/
+│   ├── acquisition/            # boundaries, OSM network and services, Wikidata, Wikipedia, Bochum monument list
+│   ├── sites/                  # build_site_layer_v23.py, the written site rule
+│   ├── analysis/               # robustness_v23.py (all tests), the two exploratory checks, the per-cell export,
+│   │                           # and the v2 modules it builds on (robustness_v2*.py, also the v2.0 to v2.2 analyses)
+│   ├── figures/                # Figures 1 to 4 and the interactive maps
+│   └── build_docs_pdf.py       # Markdown to PDF
+├── data/
+│   ├── sites_v23/              # site layer, candidates and every decision with its reason
+│   ├── osm_network/, population/, ghsl/, boundaries/   # inputs
+│   └── historical_maps/, historical_georeferenced/, accessibility/   # v1 to v2.2 inputs, kept for the record
+├── outputs/
+│   ├── v23/                    # frozen v2.3 results (JSON), figures and maps
+│   └── robustness*/, plots/, maps/   # v2.0 to v2.2 and v1 results, kept for the record
+├── dashboard/                  # Streamlit dashboard (app.py and pages/)
+└── legacy/                     # v1 and v2-only scripts and outputs, withdrawn, kept for the record (see legacy/README.md)
 ```
 
 ## What changed in v2.3

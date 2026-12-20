@@ -6,7 +6,8 @@ from matplotlib.lines import Line2D
 from libpysal.weights import KNN
 from esda.moran import Moran_Local
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repository root (this script is in legacy/)
+LEGACY_DIR = os.path.dirname(os.path.abspath(__file__))
 
 NODES_PATH = os.path.join(BASE_DIR, "data", "accessibility", "bochum_accessibility_with_distance.gpkg")
 MINES_PATH = os.path.join(BASE_DIR, "data", "historical_georeferenced", "bochum_coal_mines.gpkg")
@@ -45,8 +46,8 @@ def main():
     print(f"  HL significant: {((quadrant == 4) & sig).sum()}")
     print(f"  LH significant: {((quadrant == 2) & sig).sum()}")
 
-    np.save(os.path.join(BASE_DIR, "lisa_q.npy"), quadrant)
-    np.save(os.path.join(BASE_DIR, "lisa_sig.npy"), sig)
+    np.save(os.path.join(LEGACY_DIR, "lisa_q.npy"), quadrant)
+    np.save(os.path.join(LEGACY_DIR, "lisa_sig.npy"), sig)
 
     # --- Plot ---
     fig, ax = plt.subplots(figsize=(11, 11), facecolor=BACKGROUND)

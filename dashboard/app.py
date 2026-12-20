@@ -206,11 +206,11 @@ st.markdown("<h3>Full Project Documentation</h3>", unsafe_allow_html=True)
 lead("The research paper, executive summary, development log, site decisions and declarations of the current version, on GitHub.")
 
 _docs = [
-    ("Research Paper", "GI_Research_Paper.pdf"),
-    ("Executive Summary", "GI_Executive_Summary.pdf"),
-    ("Development Log", "GI_Development_Log.pdf"),
+    ("Research Paper", "docs/GI_Research_Paper.pdf"),
+    ("Executive Summary", "docs/GI_Executive_Summary.pdf"),
+    ("Development Log", "docs/GI_Development_Log.pdf"),
     ("Site Decisions", "data/sites_v23/colliery_decisions.csv"),
-    ("Declarations", "GI_Declarations.pdf"),
+    ("Declarations", "docs/GI_Declarations.pdf"),
 ]
 _cols = st.columns(len(_docs))
 for _col, (_label, _path) in zip(_cols, _docs):

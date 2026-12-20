@@ -9,8 +9,8 @@ nodes = gpd.read_file("data/accessibility/essen_accessibility_with_distance.gpkg
 mines = gpd.read_file("data/historical_georeferenced/essen_coal_mines.gpkg").to_crs(nodes.crs)
 colonies = gpd.read_file("data/historical_georeferenced/essen_zechensiedlungen.gpkg").to_crs(nodes.crs)
 
-quadrant = np.load("essen_lisa_q.npy")
-sig = np.load("essen_lisa_sig.npy")
+quadrant = np.load("legacy/essen_lisa_q.npy")
+sig = np.load("legacy/essen_lisa_sig.npy")
 
 coords = np.column_stack([nodes.geometry.x.values, nodes.geometry.y.values])
 

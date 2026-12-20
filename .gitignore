@@ -12,7 +12,7 @@ cache/
 data/population/Zensus2022_Bevoelkerungszahl/
 
 # GADM-derived boundaries: GADM does not permit redistribution.
-# Recreate locally with: python extract_city_boundaries.py
+# Recreate locally with: python scripts/acquisition/extract_city_boundaries.py
 data/boundaries/bochum_city.gpkg
 data/boundaries/essen_city.gpkg
 

@@ -43,6 +43,6 @@ print(f"  lisa_hl_outlier:           {hl_sig} vs {committed['lisa_hl_outlier']}"
 print(f"  lisa_lh_outlier:           {lh_sig} vs {committed['lisa_lh_outlier']}")
 print(f"  pct_low_access_in_ll_cluster: {pct_low_in_ll} vs {committed['pct_low_access_in_ll_cluster']}")
 
-np.save("essen_lisa_q.npy", quadrant)
-np.save("essen_lisa_sig.npy", sig)
+np.save("legacy/essen_lisa_q.npy", quadrant)
+np.save("legacy/essen_lisa_sig.npy", sig)
 print("\nSaved: essen_lisa_q.npy, essen_lisa_sig.npy")

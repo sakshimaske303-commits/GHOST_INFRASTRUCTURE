@@ -15,11 +15,12 @@ import networkx as nx
 import statsmodels.formula.api as smf
 from scipy.spatial import cKDTree
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repository root (this script is in legacy/)
+LEGACY_DIR = os.path.dirname(os.path.abspath(__file__))
 
 NODES_PATH = os.path.join(BASE_DIR, "data", "accessibility", "bochum_accessibility_with_distance.gpkg")
 GRAPH_PATH = os.path.join(BASE_DIR, "data", "osm_network", "bochum_walk_network.graphml")
-OUT_JSON = os.path.join(BASE_DIR, "outputs", "network_block_bootstrap_sensitivity_results.json")
+OUT_JSON = os.path.join(LEGACY_DIR, "network_block_bootstrap_sensitivity_results.json")
 
 CITY_CENTER_LONLAT = (7.2162, 51.4818)
 N_BOOT = 999

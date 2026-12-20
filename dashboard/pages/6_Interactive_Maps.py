@@ -14,7 +14,7 @@ page_header("🗺️", "INTERACTIVE MAPS", "The Historical Sites and Full Access
 st.markdown("---")
 
 lead(
-    "I made these maps in Python with folium (`build_interactive_maps_v23.py`). They show the v2.3 site layer, "
+    "I made these maps in Python with folium (`scripts/figures/build_interactive_maps_v23.py`). They show the v2.3 site layer, "
     "the 750 m zone around the sites, and where residents without full access live. The tests are on The Finding "
     "and Robustness pages."
 )
@@ -32,7 +32,7 @@ for city in ["bochum", "essen"]:
         else:
             components.html(html, height=620, scrolling=True)
     else:
-        st.warning(f"{city.capitalize()} map not found. Run build_interactive_maps_v23.py.")
+        st.warning(f"{city.capitalize()} map not found. Run scripts/figures/build_interactive_maps_v23.py.")
     st.markdown("---")
 
 card(

@@ -38,7 +38,7 @@ card(card_body(
     "colliery or mining company as the builder. In Essen, every Wikidata settlement whose Wikipedia article says "
     "a colliery or mining company built it. Krupp's steelworks settlements and the housing cooperatives are out.<br><br>"
     "Every decision, with its reason and source, is in <code>data/sites_v23/</code>, and "
-    "<code>build_site_layer_v23.py</code> rebuilds the whole layer.",
+    "<code>scripts/sites/build_site_layer_v23.py</code> rebuilds the whole layer.",
     large=True,
 ))
 
