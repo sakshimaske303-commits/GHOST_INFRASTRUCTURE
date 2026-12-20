@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, lead, footer_caption, card, 
 
 apply_custom_style()
 
-page_header("🚶", "ACCESSIBILITY ANALYSIS", "Six Everyday Needs Within a 15-Minute Walk")
+page_header("", "ACCESSIBILITY ANALYSIS", "Six Everyday Needs Within a 15-Minute Walk")
 st.markdown("---")
 
 with open(os.path.join(PROJECT_ROOT, "outputs", "v23", "results_v23.json"), encoding="utf-8") as f:

@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, footer_caption, card, kicker
 
 apply_custom_style()
 
-page_header("🧪", "ROBUSTNESS: BOTH CITIES & SETTLEMENT AGE", "Every Check, Both Cities, One Plan Set in Advance")
+page_header("", "ROBUSTNESS: BOTH CITIES & SETTLEMENT AGE", "Every Check, Both Cities, One Plan Set in Advance")
 
 with open(os.path.join(PROJECT_ROOT, "outputs", "v23", "results_v23.json"), encoding="utf-8") as f:
     RES = json.load(f)

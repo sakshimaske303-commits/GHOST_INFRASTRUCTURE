@@ -13,7 +13,6 @@ from styles import (
 
 st.set_page_config(
     page_title="GHOST INFRASTRUCTURE",
-    page_icon="🏭",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -23,7 +22,7 @@ apply_custom_style()
 GITHUB_URL = "https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE"
 
 page_header(
-    "🏭", "GHOST INFRASTRUCTURE",
+    "", "GHOST INFRASTRUCTURE",
     "Are Early 20th-Century Coal-Mining Sites Linked to Who Can Walk to Everyday Services? A Null-Model Test in Bochum and Essen",
 )
 

@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, footer_caption, card, kicker
 
 apply_custom_style()
 
-page_header("📊", "THE FINDING", "Residents Near the Old Sites, Tested Against Random Sites")
+page_header("", "THE FINDING", "Residents Near the Old Sites, Tested Against Random Sites")
 
 
 def load(name):

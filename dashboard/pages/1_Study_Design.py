@@ -8,7 +8,7 @@ from styles import apply_custom_style, page_header, lead, footer_caption, card, 
 
 apply_custom_style()
 
-page_header("🏛️", "STUDY DESIGN", "Why Bochum, What I Asked, and How I Tested It")
+page_header("", "STUDY DESIGN", "Why Bochum, What I Asked, and How I Tested It")
 st.markdown("---")
 
 lead(

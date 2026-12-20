@@ -157,6 +157,21 @@ def apply_custom_style():
         .gi-card * {
             color: #081D33 !important;
         }
+        .gi-card code {
+            background: rgba(15, 60, 101, 0.12) !important;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .gi-card-dark code {
+            background: rgba(255, 242, 186, 0.15) !important;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9em;
+        }
         .gi-card-dark {
             background: rgba(9, 37, 66, 0.55);
             border: 1.5px solid rgba(255, 242, 186, 0.45);
@@ -329,7 +344,8 @@ def apply_custom_style():
 
 def page_header(icon, title, subtitle=None):
     """H1 page title + optional centered subtitle line."""
-    st.markdown(f"<h1>{icon} {title}</h1>", unsafe_allow_html=True)
+    heading = f"{icon} {title}" if icon else title
+    st.markdown(f"<h1>{heading}</h1>", unsafe_allow_html=True)
     if subtitle:
         st.markdown(f"<p class='gi-subtitle'>{subtitle}</p>", unsafe_allow_html=True)
 

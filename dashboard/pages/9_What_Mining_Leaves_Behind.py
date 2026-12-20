@@ -7,11 +7,11 @@ ROOT_DIR = os.path.dirname(BASE_DIR)                                     # repo 
 sys.path.append(BASE_DIR)
 from styles import apply_custom_style, page_header, lead, card, kicker, card_title, card_body, PALETTE
 
-st.set_page_config(page_title="What Mining Leaves Behind · GHOST INFRASTRUCTURE", page_icon="⛏️", layout="wide")
+st.set_page_config(page_title="What Mining Leaves Behind · GHOST INFRASTRUCTURE", layout="wide")
 apply_custom_style()
 
 page_header(
-    "⛏️", "WHAT MINING LEAVES BEHIND",
+    "", "WHAT MINING LEAVES BEHIND",
     "Background on how mining changed the Ruhr landscape. This is context, not a result I tested.",
 )
 

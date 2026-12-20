@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, footer_caption, card, stat_c
 
 apply_custom_style()
 
-page_header("⛏️", "HISTORICAL GEOGRAPHY", "Collieries and Colonies, Chosen by a Written Rule")
+page_header("", "HISTORICAL GEOGRAPHY", "Collieries and Colonies, Chosen by a Written Rule")
 st.markdown("---")
 
 sites = pd.read_csv(os.path.join(PROJECT_ROOT, "data", "sites_v23", "site_layer_v23.csv"))

@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, lead, footer_caption, card, 
 
 apply_custom_style()
 
-page_header("🗺️", "INTERACTIVE MAPS", "The Historical Sites and Full Access, on a Map")
+page_header("", "INTERACTIVE MAPS", "The Historical Sites and Full Access, on a Map")
 st.markdown("---")
 
 lead(

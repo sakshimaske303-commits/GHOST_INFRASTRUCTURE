@@ -10,7 +10,7 @@ from styles import apply_custom_style, page_header, lead, footer_caption, PALETT
 
 apply_custom_style()
 
-page_header("📈", "EXPLORE TRENDS", "Pick Your Own Distance")
+page_header("", "EXPLORE TRENDS", "Pick Your Own Distance")
 st.markdown("---")
 
 lead(
