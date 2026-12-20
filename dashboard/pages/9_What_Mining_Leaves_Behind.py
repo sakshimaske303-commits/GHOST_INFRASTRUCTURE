@@ -18,17 +18,6 @@ page_header(
 st.markdown("---")
 
 # ============================================================
-# DIAGRAM
-# ============================================================
-col_a, col_b, col_c = st.columns([0.2, 5.9, 0.2])
-with col_b:
-    # imgg1.png is no longer displayed: it is an illustration, not a data-derived map, and its
-    # map-like panels (with scale bars) could be mistaken for project results.
-    pass
-
-st.markdown("---")
-
-# ============================================================
 # SECTION 1 — MINING AS A GEOMORPHIC AGENT
 # ============================================================
 st.markdown("<h3>Mining Changes the Ground Surface</h3>", unsafe_allow_html=True)
