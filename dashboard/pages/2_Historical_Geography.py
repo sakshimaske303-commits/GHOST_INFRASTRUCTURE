@@ -47,7 +47,7 @@ st.markdown("---")
 st.markdown("<h3>Where the Sites Are</h3>", unsafe_allow_html=True)
 img = os.path.join(PROJECT_ROOT, "outputs", "v23", "fig2_site_layer_v23.png")
 if os.path.exists(img):
-    st.image(img, use_container_width=True)
+    st.image(img, width="stretch")
 card(card_body(
     "Collieries are dark triangles and colonies are orange squares. Each site is one point, so a large colony "
     "counts the same as a single house. Sites less than 100 m apart count as one."
@@ -59,7 +59,7 @@ st.markdown("<h3>The Site List</h3>", unsafe_allow_html=True)
 city = st.radio("City", ["Bochum", "Essen"], horizontal=True)
 show = sites[sites.city == city.lower()][["layer", "name", "years", "reason"]].fillna("")
 show.columns = ["Type", "Name", "Working years (infobox)", "Why it is in"]
-st.dataframe(show, use_container_width=True, hide_index=True)
+st.dataframe(show, width="stretch", hide_index=True)
 
 st.markdown("---")
 footer_caption("GHOST INFRASTRUCTURE v2.3 · Sources: Wikidata, German Wikipedia, Stadt Bochum (Denkmäler - Siedlung)")

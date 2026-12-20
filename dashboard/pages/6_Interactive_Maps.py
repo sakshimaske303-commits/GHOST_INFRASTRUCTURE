@@ -26,7 +26,11 @@ for city in ["bochum", "essen"]:
     path = os.path.join(PROJECT_ROOT, "outputs", "v23", f"map_{city}_v23.html")
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            components.html(f.read(), height=620, scrolling=True)
+            html = f.read()
+        if hasattr(st, "iframe"):
+            st.iframe(html, height=620)  # components.html is deprecated in recent Streamlit
+        else:
+            components.html(html, height=620, scrolling=True)
     else:
         st.warning(f"{city.capitalize()} map not found. Run build_interactive_maps_v23.py.")
     st.markdown("---")

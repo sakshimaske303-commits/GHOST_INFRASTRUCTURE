@@ -58,7 +58,7 @@ and many across the Ruhr are now parks and viewpoints. Geographers call landform
 st.markdown("---")
 
 # ============================================================
-# SECTION 3 — TIE TO THE PROJECT'S REVERSED FINDING
+# SECTION 3 — A POSSIBLE LINK, NOT TESTED
 # ============================================================
 st.markdown("<h3>A Possible Link I Did Not Test</h3>", unsafe_allow_html=True)
 
@@ -69,9 +69,8 @@ card(
         "colonies for miners were built next to them. If any part of the old mining geography still "
         "shapes today's street network, it would most likely be through these lines and settlements. "
         "I have <strong>not</strong> tested this. It would need the historical rail and road network "
-        "mapped from old maps, which is future work. The random-place test on The Finding page does not "
-        "show a link between the old sites and walking access today that goes beyond the general shape "
-        "of the city.",
+        "mapped from old maps, which is future work. The Finding page tests something narrower, whether "
+        "residents near the old sites lack full walking access more often than random sites would show.",
         large=True,
     ),
     dark=True,

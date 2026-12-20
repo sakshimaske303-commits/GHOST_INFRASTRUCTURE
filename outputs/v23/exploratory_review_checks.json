@@ -1,0 +1,280 @@
+{
+  "bochum": {
+    "services_inside_city": {
+      "food": 294,
+      "doctor": 293,
+      "pharmacy": 76,
+      "school": 121,
+      "kindergarten": 175,
+      "park": 238
+    },
+    "services_per_10000_residents": {
+      "food": 8.31,
+      "doctor": 8.28,
+      "pharmacy": 2.15,
+      "school": 3.42,
+      "kindergarten": 4.95,
+      "park": 6.73
+    },
+    "residents": 353661,
+    "six_needs_750m": {
+      "n_sites": 44,
+      "pct_without_near": 34.9,
+      "pct_without_elsewhere": 35.08,
+      "difference_pp": -0.18,
+      "reach_iid_pct": 10.9,
+      "reach_cluster_pct": 18.3,
+      "null_iid_2_5_97_5": [
+        -22.962,
+        5.071
+      ],
+      "null_cluster_2_5_97_5": [
+        -23.905,
+        8.123
+      ],
+      "unusual_in_both": false
+    },
+    "five_needs_no_doctor_750m": {
+      "n_sites": 44,
+      "pct_without_near": 31.98,
+      "pct_without_elsewhere": 32.82,
+      "difference_pp": -0.84,
+      "reach_iid_pct": 13.0,
+      "reach_cluster_pct": 18.6,
+      "null_iid_2_5_97_5": [
+        -22.195,
+        3.648
+      ],
+      "null_cluster_2_5_97_5": [
+        -21.96,
+        6.948
+      ],
+      "unusual_in_both": false
+    },
+    "pct_without_five_needs_overall": 32.46,
+    "zone_sizes": {
+      "500m": {
+        "n_sites": 44,
+        "pct_without_near": 38.63,
+        "pct_without_elsewhere": 34.02,
+        "difference_pp": 4.61,
+        "reach_iid_pct": 6.8,
+        "reach_cluster_pct": 9.7,
+        "null_iid_2_5_97_5": [
+          -18.11,
+          8.403
+        ],
+        "null_cluster_2_5_97_5": [
+          -21.352,
+          9.972
+        ],
+        "unusual_in_both": false
+      },
+      "1000m": {
+        "n_sites": 44,
+        "pct_without_near": 34.51,
+        "pct_without_elsewhere": 35.87,
+        "difference_pp": -1.36,
+        "reach_iid_pct": 10.9,
+        "reach_cluster_pct": 18.5,
+        "null_iid_2_5_97_5": [
+          -27.677,
+          4.384
+        ],
+        "null_cluster_2_5_97_5": [
+          -25.865,
+          7.36
+        ],
+        "unusual_in_both": false
+      },
+      "1250m": {
+        "n_sites": 44,
+        "pct_without_near": 34.48,
+        "pct_without_elsewhere": 36.99,
+        "difference_pp": -2.52,
+        "reach_iid_pct": 12.2,
+        "reach_cluster_pct": 20.2,
+        "null_iid_2_5_97_5": [
+          -33.759,
+          4.201
+        ],
+        "null_cluster_2_5_97_5": [
+          -28.47,
+          6.82
+        ],
+        "unusual_in_both": false
+      }
+    },
+    "rule_only_sites_750m": {
+      "n_sites": 37,
+      "pct_without_near": 35.47,
+      "pct_without_elsewhere": 34.75,
+      "difference_pp": 0.72,
+      "reach_iid_pct": 11.7,
+      "reach_cluster_pct": 14.2,
+      "null_iid_2_5_97_5": [
+        -22.381,
+        6.986
+      ],
+      "null_cluster_2_5_97_5": [
+        -23.568,
+        9.021
+      ],
+      "unusual_in_both": false,
+      "n_collieries_left_out": 7
+    },
+    "site_vs_cells": {
+      "pct_sites_more_than_100m_from_a_populated_cell": 31.8,
+      "median_residents_within_500m_of_sites": 1695,
+      "median_residents_within_500m_of_populated_cells": 2691
+    },
+    "odds_ratio_near": {
+      "near + centre + density (Entry 23)": 0.892,
+      "+ north-south position": 0.873,
+      "+ north-south position + built up after 1975": 0.873
+    },
+    "km_north_of_centre_near_vs_elsewhere": [
+      -1.33,
+      -0.87
+    ]
+  },
+  "essen": {
+    "services_inside_city": {
+      "food": 434,
+      "doctor": 234,
+      "pharmacy": 118,
+      "school": 325,
+      "kindergarten": 335,
+      "park": 369
+    },
+    "services_per_10000_residents": {
+      "food": 7.6,
+      "doctor": 4.1,
+      "pharmacy": 2.07,
+      "school": 5.69,
+      "kindergarten": 5.87,
+      "park": 6.46
+    },
+    "residents": 571031,
+    "six_needs_750m": {
+      "n_sites": 60,
+      "pct_without_near": 38.91,
+      "pct_without_elsewhere": 27.56,
+      "difference_pp": 11.35,
+      "reach_iid_pct": 0.7,
+      "reach_cluster_pct": 0.7,
+      "null_iid_2_5_97_5": [
+        -21.145,
+        8.023
+      ],
+      "null_cluster_2_5_97_5": [
+        -23.376,
+        8.224
+      ],
+      "unusual_in_both": true
+    },
+    "five_needs_no_doctor_750m": {
+      "n_sites": 60,
+      "pct_without_near": 20.28,
+      "pct_without_elsewhere": 16.91,
+      "difference_pp": 3.38,
+      "reach_iid_pct": 2.1,
+      "reach_cluster_pct": 2.5,
+      "null_iid_2_5_97_5": [
+        -15.13,
+        2.631
+      ],
+      "null_cluster_2_5_97_5": [
+        -15.24,
+        3.252
+      ],
+      "unusual_in_both": false
+    },
+    "pct_without_five_needs_overall": 18.32,
+    "zone_sizes": {
+      "500m": {
+        "n_sites": 60,
+        "pct_without_near": 42.65,
+        "pct_without_elsewhere": 29.73,
+        "difference_pp": 12.92,
+        "reach_iid_pct": 0.6,
+        "reach_cluster_pct": 1.1,
+        "null_iid_2_5_97_5": [
+          -16.475,
+          8.4
+        ],
+        "null_cluster_2_5_97_5": [
+          -21.23,
+          8.994
+        ],
+        "unusual_in_both": true
+      },
+      "1000m": {
+        "n_sites": 60,
+        "pct_without_near": 36.42,
+        "pct_without_elsewhere": 26.22,
+        "difference_pp": 10.21,
+        "reach_iid_pct": 1.1,
+        "reach_cluster_pct": 1.1,
+        "null_iid_2_5_97_5": [
+          -27.843,
+          7.307
+        ],
+        "null_cluster_2_5_97_5": [
+          -27.167,
+          7.718
+        ],
+        "unusual_in_both": true
+      },
+      "1250m": {
+        "n_sites": 60,
+        "pct_without_near": 34.67,
+        "pct_without_elsewhere": 26.15,
+        "difference_pp": 8.53,
+        "reach_iid_pct": 2.7,
+        "reach_cluster_pct": 2.6,
+        "null_iid_2_5_97_5": [
+          -33.511,
+          8.965
+        ],
+        "null_cluster_2_5_97_5": [
+          -30.554,
+          8.633
+        ],
+        "unusual_in_both": false
+      }
+    },
+    "rule_only_sites_750m": {
+      "n_sites": 45,
+      "pct_without_near": 41.32,
+      "pct_without_elsewhere": 27.68,
+      "difference_pp": 13.65,
+      "reach_iid_pct": 0.3,
+      "reach_cluster_pct": 1.1,
+      "null_iid_2_5_97_5": [
+        -20.642,
+        8.689
+      ],
+      "null_cluster_2_5_97_5": [
+        -21.824,
+        10.063
+      ],
+      "unusual_in_both": true,
+      "n_collieries_left_out": 15
+    },
+    "site_vs_cells": {
+      "pct_sites_more_than_100m_from_a_populated_cell": 31.7,
+      "median_residents_within_500m_of_sites": 2046,
+      "median_residents_within_500m_of_populated_cells": 3168
+    },
+    "odds_ratio_near": {
+      "near + centre + density (Entry 23)": 1.862,
+      "+ north-south position": 1.63,
+      "+ north-south position + built up after 1975": 1.612
+    },
+    "km_north_of_centre_near_vs_elsewhere": [
+      0.78,
+      -0.84
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # GHOST INFRASTRUCTURE: Declarations
 
-**Ghost Infrastructure? Testing Whether 19th-Century Coal-Mining Geography Shapes 15-Minute Walking Access in Bochum and Essen, Germany**
+**Ghost Infrastructure? Testing Whether Early 20th-Century Coal-Mining Sites Are Linked to 15-Minute Walking Access in Bochum and Essen, Germany**
 
 Sakshi D. Maske · Independent Geospatial Researcher · ORCID [0009-0002-5683-5966](https://orcid.org/0009-0002-5683-5966)
 
@@ -10,9 +10,10 @@ Version 1.1 is archived on Zenodo, DOI [10.5281/zenodo.21761320](https://doi.org
 ## Highlights
 
 - About a third of residents in Bochum (35.0%) and Essen (32.3%) cannot reach all six everyday needs within a 15-minute walk.
-- In Bochum, living within 750 m of an old colliery or colony makes no difference (34.9% against 35.1% without full access).
-- In Essen it does (38.9% against 27.6%). This passes a test against random site sets fixed before the data were downloaded, and stays when the centre and density are taken into account.
-- The Essen difference comes mostly from doctors' practices and from the collieries, not the colonies. The test can see a difference of 10 points but not of 5.
+- In Bochum, residents within 750 m of an old colliery or colony lack full access as often as other residents (34.9% against 35.1%).
+- In Essen they lack it more often (38.9% against 27.6%). This passes the fixed test against two kinds of random site sets.
+- The Essen difference comes mostly from doctors' practices, which OpenStreetMap maps about half as densely in Essen as in Bochum. Without doctors it falls to 3.4 points.
+- The test sees a gap of 10 points toward worse access near the sites, but not smaller gaps and not better access.
 - Areas where most built-up surface was added after 1975 have higher rates, but about four in five residents without full access live in older areas.
 
 ## Use of AI tools
@@ -45,11 +46,11 @@ All code is in the repository, and the README gives the run order. The walking n
 
 ## Analysis transparency
 
-For version 2.3 I wrote the outcome, the site rule, the tests, the decision rule and the power test into the development log before downloading the new data (Entry 21). Three parts could not be done as written, and I changed them before seeing any result (Entry 22). These were the source of the Bochum builders, the check of the colliery points, and the second null model, which in its planned form could not be drawn. After the first run I found and fixed a bug in the power test, and the main results were identical before and after (Entry 23). One check, a model of living near a site with distance to the centre and density, was added after seeing the results and is reported as exploratory. The regressions treat each resident as one observation, so I do not use their p-values. The 750 m zone, the 1 km cluster distance, the 1975 cut-off and the 50% rule are my choices.
+For version 2.3 I wrote the outcome, the site rule, the tests, the decision rule and the power test into the development log before downloading the new data (Entry 21). Three parts could not be done as written, and I changed them after the download but before seeing any result (Entry 22). These were the source of the Bochum builders, the check of the colliery points, and the second null model, which in its planned form could not be drawn. After the first run I found and fixed a bug in the power test, and the main results were identical before and after (Entry 23). One check, a model of living near a site with distance to the centre and density, was added after seeing the results and is reported as exploratory. After an independent review I added further exploratory checks, on doctor mapping, zone size, rule-only sites and north-south position (Entry 24). The regressions treat each resident as one observation, so I do not use their p-values. The 750 m zone, the 1 km cluster distance, the 1975 cut-off and the 50% rule are my choices.
 
 ## Corrections and version history
 
-Version 1.1 read the plain difference in distance as a legacy of the mines. It was never tested against random places, and I withdrew it. Version 2.0 added the random-place test, residents from the Zensus grid and settlement age from GHSL. Version 2.1 extended the walking network and services 2 km beyond each city boundary. Version 2.2 corrected two site coordinates, four dates and several names, and withdrew the borderline Bochum result of version 2.1. Version 2.3 replaced the any-one-service outcome with full access to six everyday needs, the hand-picked site list with a written rule, and added a second null model and a power test. With these, Bochum still shows no link and Essen now meets the rule. Every change is recorded in `GI_Development_Log.md`.
+Version 1.1 read the plain difference in distance as a legacy of the mines. It was never tested against random places, and I withdrew it. Version 2.0 added the random-place test, residents from the Zensus grid and settlement age from GHSL. Version 2.1 extended the walking network and services 2 km beyond each city boundary. Version 2.2 corrected two site coordinates, four dates and several names, and withdrew the borderline Bochum result of version 2.1. Version 2.3 replaced the any-one-service outcome with full access to six everyday needs, the hand-picked site list with a written rule, and added a second null model and a power test. With these, Bochum still shows no gap and Essen now meets the rule, mostly through doctors, whose mapping in Essen looks incomplete. Every change is recorded in `GI_Development_Log.md`.
 
 ## Licence and citation
 

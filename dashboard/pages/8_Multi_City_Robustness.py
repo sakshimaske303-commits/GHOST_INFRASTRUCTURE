@@ -53,9 +53,11 @@ st.table([{"True difference": k, "Bochum": f"{100 * pb[k]['power']:.0f}%", "Esse
           for k in ("2pp", "5pp", "10pp", "15pp")])
 card(card_body(
     "I made outcomes where I knew the true difference, 200 for each size, and checked how often my rule found it. "
-    "The test sees a difference of 10 points every time and one of 5 points never. So Bochum's 'no link' rules out "
-    "a big link, not a small one. The first version of this check had a bug, which I fixed before writing anything "
-    "up (development log, Entry 23)."
+    "The test sees a difference of 10 points every time and one of 5 points never. All the planted differences make "
+    "access near the sites worse, so the test only covers that direction. Bochum's result rules out a gap of 10 "
+    "points or more toward worse access near the sites. It does not rule out a smaller gap, or better access near "
+    "the sites, because the random differences reach down to about -23 points. The first version of this check had "
+    "a bug, which I fixed before writing anything up (development log, Entry 23)."
 ))
 
 st.markdown("---")
@@ -73,13 +75,42 @@ card(card_body(
 ))
 
 st.markdown("---")
+st.markdown("<h3>Checks after an independent review (exploratory)</h3>", unsafe_allow_html=True)
+_rv_path = os.path.join(PROJECT_ROOT, "outputs", "v23", "exploratory_review_checks.json")
+if os.path.exists(_rv_path):
+    with open(_rv_path, encoding="utf-8") as f:
+        RV = json.load(f)
+    _setups = [("Main result, six needs, 750 m", lambda c: RV[c]["six_needs_750m"]),
+               ("Five needs, doctors left out", lambda c: RV[c]["five_needs_no_doctor_750m"]),
+               ("Zone of 500 m", lambda c: RV[c]["zone_sizes"]["500m"]),
+               ("Zone of 1,000 m", lambda c: RV[c]["zone_sizes"]["1000m"]),
+               ("Zone of 1,250 m", lambda c: RV[c]["zone_sizes"]["1250m"]),
+               ("Rule-only collieries and the colonies", lambda c: RV[c]["rule_only_sites_750m"])]
+    st.table([{"Set-up": name,
+               "Bochum, difference": f"{g('bochum')['difference_pp']:+.1f}",
+               "Bochum, random places / clusters reach it": f"{g('bochum')['reach_iid_pct']:.1f}% / {g('bochum')['reach_cluster_pct']:.1f}%",
+               "Essen, difference": f"{g('essen')['difference_pp']:+.1f}",
+               "Essen, random places / clusters reach it": f"{g('essen')['reach_iid_pct']:.1f}% / {g('essen')['reach_cluster_pct']:.1f}%"}
+              for name, g in _setups])
+    card(card_body(
+        f"OpenStreetMap holds {RV['bochum']['services_per_10000_residents']['doctor']:.1f} doctors per 10,000 residents in Bochum "
+        f"and {RV['essen']['services_per_10000_residents']['doctor']:.1f} in Essen, so doctors look under-mapped in Essen. "
+        "Without doctors the Essen gap no longer passes the rule. It holds for zones of 500 and 1,000 m, weakens at 1,250 m, "
+        "and holds when I leave out the collieries I added by reading the articles. With north-south position in the model "
+        f"the Essen odds ratio is {RV['essen']['odds_ratio_near']['+ north-south position']:.2f}. The random sites come from "
+        f"populated cells, but {RV['essen']['site_vs_cells']['pct_sites_more_than_100m_from_a_populated_cell']:.0f}% of the "
+        "Essen sites lie more than 100 m from one. I ran these checks after seeing the results (Entry 24)."
+    ))
+
+st.markdown("---")
 st.markdown("<h3>Other checks</h3>", unsafe_allow_html=True)
 ub, ue = RES["bochum"]["urban_form_model"], RES["essen"]["urban_form_model"]
 db, de = RES["bochum"]["test_combined"]["d_iid"], RES["essen"]["test_combined"]["d_iid"]
 card(card_body(
     f"<strong>Distance instead of near-or-not.</strong> The weighted Cohen's d of the distance to the nearest site is "
     f"{RES['bochum']['test_combined']['weighted_d']:.3f} in Bochum and {RES['essen']['test_combined']['weighted_d']:.3f} in Essen, "
-    f"and random sets reach it {100 * db['share_null_ge_observed']:.1f}% and {100 * de['share_null_ge_observed']:.1f}% of the time.<br>"
+    f"and random sets reach it {100 * min(db['share_null_le_observed'], db['share_null_ge_observed']):.1f}% and "
+    f"{100 * min(de['share_null_le_observed'], de['share_null_ge_observed']):.1f}% of the time.<br>"
     "<strong>Shape of the city.</strong> In a model with distance to the nearest site, distance to the centre and "
     f"density, random sets give a coefficient at least as low {100 * ub['share_null_le_observed']:.1f}% of the time in Bochum "
     f"and {100 * ue['share_null_le_observed']:.1f}% in Essen.<br>"
@@ -88,7 +119,7 @@ card(card_body(
 img = os.path.join(PROJECT_ROOT, "outputs", "plots", "threshold_sensitivity_comparison.png")
 if os.path.exists(img):
     with st.expander("Version 1 check: 10, 15 and 20 minutes (plain comparison, old site layer and old measure)"):
-        st.image(img, use_container_width=True)
+        st.image(img, width="stretch")
         st.caption("Kept for the record. It uses the version 1 sites and the any-one-service measure.")
 
 st.markdown("---")

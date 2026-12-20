@@ -29,6 +29,7 @@ The project started with one question. Do the places where Bochum's coal mines a
 21. [Entry 21](#entry-21)
 22. [Entry 22](#entry-22)
 23. [Entry 23](#entry-23)
+24. [Entry 24](#entry-24)
 
 ## Entry 1
 
@@ -270,3 +271,25 @@ When I first wrote the headline I said the Essen gap came from the collieries ly
 The same script splits the gap by need. In Essen it comes mostly from doctors' practices. 28.7% of residents near the sites have no doctor within 15 minutes, against 19.8% elsewhere. Pharmacies add a little (13.9% against 10.3%). For food shops, schools and kindergartens, residents near the sites are better off. Doctors are also the need whose OpenStreetMap mapping I trust least, and I have not checked it against an official list. So the Essen result could partly reflect where doctors are mapped rather than where they are.
 
 The headline of v2.3 is therefore this. In Bochum, residents near the old mining sites are no more likely to lack full 15-minute access than other residents. In Essen they are, and this passes the fixed test and stays when the centre and density are taken into account. It is a difference between the area within 750 m of the old collieries and the rest of the city, not a steady change with distance, and it comes mostly from doctors' practices. It is a description, not a cause.
+
+## Entry 24
+
+Before releasing v2.3 I had it reviewed by someone who had not worked on it. The review found that the main numbers match the outputs, and it raised points that change how the Essen result should be read. I checked the main ones myself before changing anything.
+
+Doctors. OpenStreetMap holds 439 doctors in the Bochum buffer and only 309 in the Essen buffer, although Essen has about 1.6 times Bochum's residents. Inside the city boundaries this is 8.3 doctors per 10,000 residents in Bochum and 4.1 in Essen, while food shops and parks have similar rates in both cities. The city of Essen's statistics office lists 1,287 physicians and psychotherapists with a statutory licence in 2024, 365 of them general practitioners and 51 paediatricians, against 234 doctor points in OpenStreetMap. A practice can hold several doctors, so the counts are not directly comparable, but doctors in Essen are probably mapped less completely. I did not compare doctors with the KV Nordrhein search district by district. That remains future work.
+
+The power test. The planted difference always made access near the sites worse. So the test covers only that direction, and the random differences reach down to about -23 points. The sentence that Bochum rules out a difference of 10 points now says a gap of 10 points toward worse access near the sites.
+
+The plan wording. Three parts of the plan changed after the download, though before any result (Entry 22), and I chose the 1 km cluster distance while looking at where the sites are. When I chose the outcome I also knew from the older data roughly how many residents lacked five of the six needs (Entry 21). The paper, summary, README and dashboard now say this instead of only "fixed before the data were downloaded".
+
+I added one script, `exploratory_v23_review_checks.py`, which uses the same two nulls and the same rule. All of it is exploratory, because I ran it after seeing the results.
+
+- Without doctors, the Essen difference falls from 11.3 to 3.4 points. Random sets reach it 2.1% and 2.5% of the time, so it no longer passes the rule. Bochum stays ordinary (-0.8 points).
+- With zones of 500 and 1,000 m the Essen result holds (12.9 and 10.2 points). At 1,250 m it weakens (8.5 points, 2.7% and 2.6%). Bochum is ordinary at every size.
+- Leaving out the 15 Essen collieries and 7 Bochum collieries that I added by reading the articles, Essen gives 13.7 points (0.3% and 1.1%). Reading the articles never took out a colliery that the plain rule would have kept. The 24 exclusions by reading were all of candidates that the rule left out anyway.
+- The random sites do not match the real ones. 32% of the real sites lie more than 100 m from any populated cell, and fewer people live around them (median 1,695 against 2,691 residents within 500 m in Bochum, 2,046 against 3,168 in Essen).
+- Residents near the Essen sites live on average 0.8 km north of the centre, others 0.8 km south. Adding north-south position to the model of Entry 23 lowers the odds ratio from 1.86 to 1.63, and adding areas built up after 1975 as well gives 1.61. In Bochum it stays below 1 (0.87).
+
+Other changes from the review. Every excluded Essen settlement now has its own reason, taken from its article, in `build_site_layer_v23.py` and `colony_decisions.csv`. The Zollvereinsiedlung Heinrich-Lersch-Straße stays out, because a housing company built it, but I name it as a borderline case. The site layer itself did not change, and the script rebuilds the same 104 sites. In the paper, the d result in Section 4.3 now uses the same "reaching it" rule as Table 2 (19.9% and 18.3%, not 80.1% and 81.7%), the titles say "early 20th-century" because the rule selects collieries working in 1900 to 1914, and the version-history notes name the version whose sections they cite. On the dashboard, the background page no longer repeats the v2.2 conclusion and has its own number, the methods page no longer names the old grid bootstrap, and the deprecated Streamlit calls are replaced. `requirements-lock.txt` lists the exact package versions of the run.
+
+No number of the main analysis changed. The headline stays as in Entry 23, with one addition. The Essen gap comes mostly from doctors, doctors look under-mapped in Essen, and without them the gap does not pass the rule. So the Essen result may partly reflect the map rather than the city.

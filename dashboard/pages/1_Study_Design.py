@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 import sys
 import os
 
@@ -47,7 +46,7 @@ st.markdown("<h3>Study Area</h3>", unsafe_allow_html=True)
 
 study_area_path = os.path.join(PROJECT_ROOT, "outputs", "plots", "study_area_bochum.png")
 if os.path.exists(study_area_path):
-    st.image(study_area_path, use_container_width=True)
+    st.image(study_area_path, width="stretch")
     footer_caption("Bochum with its neighbouring cities and the 2 km buffer of the walking network (Figure 1 of the paper).")
 
 st.markdown("---")

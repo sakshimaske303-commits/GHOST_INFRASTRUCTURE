@@ -46,7 +46,7 @@ def proof_popover(filename, caption):
     path = os.path.join(PROOF_DIR, filename)
     with st.popover("View"):
         if os.path.exists(path):
-            st.image(path, caption=caption, use_container_width=True)
+            st.image(path, caption=caption, width="stretch")
         else:
             st.caption(f"Screenshot not added yet. Save it as `outputs/proof_screenshots/{filename}`.")
 
@@ -98,9 +98,10 @@ with st.expander("**Version 2.3: a plan written down before the data**"):
     A second review showed three problems. My access measure counted one park as access, my site list had no
     rule, and my random sites ignored how the real sites cluster. Before I downloaded any new data I wrote the
     whole v2.3 plan into the development log (Entry 21). Three parts could not be done as written, and I changed
-    them before seeing any result (Entry 22). After the first run I found a bug in the power test, fixed it, and
+    them after the download but before seeing any result (Entry 22). After the first run I found a bug in the power test, fixed it, and
     the main results stayed the same (Entry 23). I also ran the main script on my own laptop, and every number
-    matched.
+    matched. An independent review then asked about doctor mapping, the zone size and the north of Essen. I ran
+    those checks after seeing the results, so they are exploratory (Entry 24).
     """)
 
 with st.expander("**Mines and colonies are two separate layers**"):
@@ -159,8 +160,8 @@ with lca:
         (k = 8 nearest neighbours, 999 permutations, `libpysal` and `esda`), and 97.1% of the places without
         access were in Low-Low clusters. But access here is a yes-or-no variable built from service
         catchments that touch each other, so that clustering appears by construction. In version 2 I no
-        longer use it as evidence. I handle spatial dependence with a 2 km grid bootstrap and, above all,
-        the random-place test (`robustness_v2.py`).
+        longer use it as evidence. In version 2.3 I handle spatial dependence with the two random-site tests,
+        one of which moves the real clusters of sites as a whole (`robustness_v23.py`).
         """)
 with lcb:
     st.markdown("<div style='margin-top: 0.5rem;'></div>", unsafe_allow_html=True)
@@ -172,9 +173,12 @@ st.markdown("<h3>Limits</h3>", unsafe_allow_html=True)
 
 card(card_body(
     "Each historical site is a single point, so a large colony counts the same as one house. The site rule depends "
-    "on Wikidata and Wikipedia, and the two cities use different sources for colonies. Doctors and schools were not "
-    "checked against official registers, and doctors drive the Essen result. The test can see a difference of 10 "
-    "points but not one of 5. Distances to the sites are straight lines, and the 750 m line is one choice. I have no "
+    "on Wikidata and Wikipedia, and the two cities use different sources for colonies. Doctors drive the Essen result, "
+    "and OpenStreetMap holds about half as many doctors per resident in Essen as in Bochum. I compared Essen only with "
+    "the city-wide official count, not district by district, and schools were not checked. The random sites come from "
+    "populated cells, while about a third of the real sites lie on former colliery land. The test can see a gap of 10 "
+    "points toward worse access near the sites, but not one of 5, and not better access. Distances to the sites are "
+    "straight lines, and the 750 m line is one choice. I have no "
     "data on income, age or car ownership. So these are descriptive associations, not causal effects. The paper "
     "lists the full limits and future work.",
     large=True,

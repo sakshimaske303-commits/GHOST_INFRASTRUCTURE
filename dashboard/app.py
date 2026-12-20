@@ -24,7 +24,7 @@ GITHUB_URL = "https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE"
 
 page_header(
     "🏭", "GHOST INFRASTRUCTURE",
-    "Does 19th-Century Coal-Mining Geography Still Shape Who Can Walk to Everyday Services? A Null-Model Test in Bochum and Essen",
+    "Are Early 20th-Century Coal-Mining Sites Linked to Who Can Walk to Everyday Services? A Null-Model Test in Bochum and Essen",
 )
 
 st.markdown(
@@ -107,9 +107,10 @@ card(
         "People often say that a city's industrial past still decides which neighbourhoods are well served. "
         "I tested that for walking access in two Ruhr cities, Bochum and Essen. A resident has full access if a "
         "food shop, a doctor, a pharmacy, a school, a kindergarten and a park are all within a 15-minute walk. "
-        "About a third of residents in both cities miss at least one of them. In Bochum the old mining sites "
-        "make no difference. In Essen they do, mostly because there are fewer doctors within walking distance "
-        "of the old collieries.",
+        "About a third of residents in both cities miss at least one of them. In Bochum, residents near the old "
+        "mining sites lack full access as often as everyone else. In Essen they lack it more often, mostly because "
+        "fewer mapped doctors are within walking distance of the old collieries. OpenStreetMap shows about half as "
+        "many doctors per resident in Essen as in Bochum, so part of this gap may come from the map.",
         large=True,
     ),
     dark=True,
@@ -159,12 +160,13 @@ with f1:
     )
 with f2:
     card(
-        kicker("Finding 2") + card_title("Bochum No, Essen Yes")
+        kicker("Finding 2") + card_title("A Gap in Essen, Not in Bochum")
         + card_body(
             f"Near the old sites in Bochum, {B['test_combined']['pct_without_full_near']:.1f}% lack full access, against "
             f"{B['test_combined']['pct_without_full_elsewhere']:.1f}% elsewhere. In Essen it is "
             f"{E['test_combined']['pct_without_full_near']:.1f}% against {E['test_combined']['pct_without_full_elsewhere']:.1f}%, "
-            "which passes the test I fixed in advance. The Essen gap is mostly doctors."
+            "which passes the test I fixed in advance. The Essen gap is mostly doctors, and doctors look "
+            "under-mapped in Essen."
         )
     )
 with f3:
@@ -201,13 +203,13 @@ for i, (title, desc) in enumerate(nav_items):
 st.markdown("---")
 
 st.markdown("<h3>Full Project Documentation</h3>", unsafe_allow_html=True)
-lead("The research paper, executive summary, development log, site audit and declarations of the current version, on GitHub.")
+lead("The research paper, executive summary, development log, site decisions and declarations of the current version, on GitHub.")
 
 _docs = [
-    ("Research Paper", "GI_Research_Paper.md"),
-    ("Executive Summary", "GI_Executive_Summary.md"),
-    ("Development Log", "GI_Development_Log.md"),
-    ("Site Audit", "data/historical_maps/SITE_AUDIT.md"),
+    ("Research Paper", "GI_Research_Paper.pdf"),
+    ("Executive Summary", "GI_Executive_Summary.pdf"),
+    ("Development Log", "GI_Development_Log.pdf"),
+    ("Site Decisions", "data/sites_v23/colliery_decisions.csv"),
     ("Declarations", "GI_Declarations.pdf"),
 ]
 _cols = st.columns(len(_docs))

@@ -161,6 +161,26 @@ def degrees(s):
     return float(m.group(0)) if m else np.nan
 
 
+ESSEN_EXCLUDED = {  # Entry 24: each excluded Essen settlement with its own reason, from its article
+    "Arbeiterkolonie Baumhof": "Article: built in 1871 by the firm Krupp for its workers. Not a colliery or mining company.",
+    "Arbeiterkolonie Kronenberg": "Article: built mostly 1871-1874 by the firm Fried. Krupp for its workers. Not a colliery or mining company.",
+    "Arbeiterkolonie Nordhof": "Article: built in 1871 by the firm Krupp for its workers. Not a colliery or mining company.",
+    "Arbeiterkolonie Schederhof": "Article: built in 1873 by the firm Krupp for its workers. Not a colliery or mining company.",
+    "Arbeiterkolonie Westend": "Article: the first works settlement of the firm Krupp in Essen, from 1863. Not a colliery or mining company.",
+    "Eyhofsiedlung": "Article: an early Weimar-era settlement planned for the Gemeinnütziger Bauverein Essen-Stadtwald, for the middle class. Not a colliery or mining company.",
+    "Siedlung Alfredshof": "Article: a workers' settlement of the firm Krupp, planned from 1891. Not a colliery or mining company.",
+    "Siedlung Brandenbusch": "Article: laid out by the Friedrich Krupp AG for staff of the Villa Hügel, from 1885. Not a colliery or mining company.",
+    "Siedlung Breilsort": "Article: built from 1916 through the Margarethe-Krupp-Stiftung für Wohnungsfürsorge. Not a colliery or mining company.",
+    "Siedlung Feldhaushof": "Article: the first settlement of the Allgemeiner Bauverein Essen AG (Allbau), founded by the City of Essen in 1919. Not a colliery or mining company.",
+    "Siedlung Friedrichshof": "Article: a workers' settlement for the Krupp steelworks, from the 1890s. Not a colliery or mining company.",
+    "Siedlung Luisenhof": "Article: 151 works flats built 1910-1912 and 140 more in 1916-1917 for Krupp workers. Not a colliery or mining company.",
+    "Siedlung Margarethenhöhe": "No German Wikipedia article is linked to this Wikidata entry in the download, so the rule cannot be applied. Left out.",
+    "Siedlung Pottgießerhof": "Article: a Krupp housing settlement built in the mid-1930s. Not a colliery or mining company.",
+    "Verwaltungsgebäude des Siedlungsverbands Ruhrkohlenbezirk": "An administration building, not a settlement, and no German Wikipedia article is linked to it in the download. Left out.",
+    "Zollvereinsiedlung Heinrich-Lersch-Straße": "Article: built 1921-1931 by the housing company Bergmannsiedlung Essen-Nord, not by the colliery itself, although tenancy stayed tied to work at Zeche Zollverein. The builder rule is not met, so it is left out. A borderline case.",
+}
+
+
 def title_of(url):
     return urllib.parse.unquote(url.rsplit("/wiki/", 1)[-1]).replace("_", " ")
 
@@ -216,8 +236,7 @@ def colonies():
     for _, r in c.iterrows():
         rows.append(dict(city="essen", layer="colony", name=r.label, source_id=r.qid, source=r.dewiki, lat=r.lat, lon=r.lon,
                          include=r.label in ESSEN_COLONIES,
-                         reason=ESSEN_COLONIES.get(r.label, "Article: not built by a colliery or mining company "
-                                                            "(Krupp steel, housing association, or not a settlement).")))
+                         reason=ESSEN_COLONIES.get(r.label, ESSEN_EXCLUDED.get(r.label, "Not checked."))))
     col = pd.DataFrame(rows)
     col.to_csv(D + "colony_decisions.csv", index=False)
     return col

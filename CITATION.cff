@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its findings, please cite it using the metadata below."
-title: "Ghost Infrastructure? Testing Whether 19th-Century Coal-Mining Geography Shapes 15-Minute Walking Access in Bochum and Essen, Germany"
+title: "Ghost Infrastructure? Testing Whether Early 20th-Century Coal-Mining Sites Are Linked to 15-Minute Walking Access in Bochum and Essen, Germany"
 type: software
 authors:
   - family-names: "Maske"
@@ -22,11 +22,14 @@ abstract: >-
   grid, sites are chosen by a written rule from Wikidata, Wikipedia and the
   Bochum monument list, and settlement age comes from GHSL (1975, 2020).
   35.0% of Bochum's and 32.3% of Essen's residents lack full access. In Bochum
-  living within 750 m of a site makes no difference (34.9% against 35.1%). In
-  Essen it does (38.9% against 27.6%), passing a pre-specified test against two
-  null models, mostly through doctors' practices. The test detects differences
-  of 10 percentage points but not 5. Version 2.3 replaces the any-one-service
-  outcome and the hand-picked site list of version 2.2.
+  residents within 750 m of a site lack full access as often as others (34.9%
+  against 35.1%). In Essen they lack it more often (38.9% against 27.6%),
+  passing a pre-specified test against two null models. The Essen gap comes
+  mostly from doctors' practices, which OpenStreetMap maps about half as densely
+  in Essen as in Bochum, and without doctors it does not pass the test. The test
+  detects gaps of 10 percentage points toward worse access near the sites, but
+  not 5. Version 2.3 replaces the any-one-service outcome and the hand-picked
+  site list of version 2.2.
 keywords:
   - 15-minute city
   - walking accessibility

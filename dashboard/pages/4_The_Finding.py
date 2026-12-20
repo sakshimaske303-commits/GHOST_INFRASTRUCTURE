@@ -18,7 +18,7 @@ def load(name):
         return json.load(f)
 
 
-RES, EXP = load("results_v23.json"), load("exploratory_adjusted_near.json")
+RES, EXP, RV = load("results_v23.json"), load("exploratory_adjusted_near.json"), load("exploratory_review_checks.json")
 tb, te = RES["bochum"]["test_combined"], RES["essen"]["test_combined"]
 
 
@@ -37,8 +37,8 @@ with c2:
     stat_card("Essen, without full access", f"{te['pct_without_full_near']:.1f}% vs {te['pct_without_full_elsewhere']:.1f}%",
               "within 750 m of a site vs elsewhere")
 card(card_body(
-    f"In Bochum the difference is {tb['risk_difference_pp']:+.1f} points, so living near an old site makes no "
-    f"difference. In Essen it is {te['risk_difference_pp']:+.1f} points. On its own that could still be chance, "
+    f"In Bochum the difference is {tb['risk_difference_pp']:+.1f} points, so residents near the old sites lack full "
+    f"access about as often as everyone else. In Essen it is {te['risk_difference_pp']:+.1f} points. On its own that could still be chance, "
     "or something any set of places would show. So the next step is the real test.",
     large=True,
 ))
@@ -49,7 +49,9 @@ card(card_body(
     "I made 1,000 random site sets in two ways. In the first, I placed the same number of sites one by one in "
     "populated cells. In the second, I kept the real clusters of sites and moved each cluster as a whole to a "
     "random place in the city. For each set I worked out the same difference. My rule, written down before I "
-    "downloaded any new data, was that the real value has to be outside the middle 95% of both.<br><br>"
+    "downloaded any new data, was that the real value has to be outside the middle 95% of both. The second "
+    "way replaced my first plan after the download, because the planned version could not be drawn, but before "
+    "I saw any result.<br><br>"
     f"<strong>Bochum.</strong> Random sets reach the real value {reach(tb, 'iid'):.1f}% and {reach(tb, 'cluster'):.1f}% "
     "of the time. Nothing unusual.<br>"
     f"<strong>Essen.</strong> Random sets reach it only {reach(te, 'iid'):.1f}% and {reach(te, 'cluster'):.1f}% of the time. "
@@ -58,7 +60,7 @@ card(card_body(
 ))
 img = os.path.join(PROJECT_ROOT, "outputs", "v23", "fig4_null_models_v23.png")
 if os.path.exists(img):
-    st.image(img, use_container_width=True, caption="The difference for the real sites (line) against 1,000 random site sets in each test")
+    st.image(img, width="stretch", caption="The difference for the real sites (line) against 1,000 random site sets in each test")
 
 st.markdown("---")
 st.markdown("<h3>Step 3. What is behind the Essen result</h3>", unsafe_allow_html=True)
@@ -75,7 +77,15 @@ card(card_body(
     "near the sites are actually better off.<br>"
     "<strong>Only the collieries.</strong> The six colonies alone show nothing.<br>"
     "<strong>A near-or-not contrast.</strong> The statistics that use distance to the nearest site, which were also "
-    "in my plan, do not show it.",
+    "in my plan, do not show it.<br>"
+    f"<strong>Doctors may be under-mapped.</strong> OpenStreetMap holds {RV['bochum']['services_per_10000_residents']['doctor']:.1f} "
+    f"doctors per 10,000 residents in Bochum and {RV['essen']['services_per_10000_residents']['doctor']:.1f} in Essen. "
+    f"Without doctors the Essen difference falls to {RV['essen']['five_needs_no_doctor_750m']['difference_pp']:+.1f} points "
+    f"and random sets reach it {RV['essen']['five_needs_no_doctor_750m']['reach_iid_pct']:.1f}% and "
+    f"{RV['essen']['five_needs_no_doctor_750m']['reach_cluster_pct']:.1f}% of the time, so the rule is no longer met.<br>"
+    f"<strong>Partly the north.</strong> Most Essen collieries lie in the north. With north-south position in the model "
+    f"the odds ratio is {RV['essen']['odds_ratio_near']['+ north-south position']:.2f}, so most of the gap stays. "
+    "These last two checks came after an independent review and are exploratory.",
     large=True,
 ))
 
@@ -85,15 +95,16 @@ p = RES["essen"]["power_combined"]
 card(
     kicker("My answer to the research question")
     + card_body(
-        "In Bochum the old mining sites are <strong>not</strong> linked to full access. In Essen they are, and the "
-        "link does not come from the centre or from density. But it is narrow, it comes mostly from doctors, whose "
-        "mapping I could not check, and it is only a description, not a cause. The test sees a difference of 10 "
-        f"points {100 * p['10pp']['power']:.0f}% of the time and one of 5 points {100 * p['5pp']['power']:.0f}% of the "
-        "time, so in Bochum a smaller link cannot be ruled out.",
+        "In Bochum I found no gap near the old mining sites. In Essen residents near the old collieries lack full "
+        "access more often, and this does not come from the centre or from density. But the gap is narrow, it comes "
+        "mostly from doctors, who seem to be mapped less completely in Essen, and it is only a description, not a "
+        f"cause. The test sees a gap of 10 points toward worse access near the sites {100 * p['10pp']['power']:.0f}% of "
+        f"the time and one of 5 points {100 * p['5pp']['power']:.0f}% of the time. So in Bochum a smaller gap, or better "
+        "access near the sites, cannot be ruled out.",
         large=True,
     ),
     dark=True,
 )
 
 st.markdown("---")
-footer_caption("GHOST INFRASTRUCTURE v2.3 · numbers read from outputs/v23/results_v23.json and exploratory_adjusted_near.json")
+footer_caption("GHOST INFRASTRUCTURE v2.3 · numbers read from outputs/v23/results_v23.json, exploratory_adjusted_near.json and exploratory_review_checks.json")
