@@ -5,7 +5,7 @@
 Sakshi D. Maske · Independent Geospatial Researcher · ORCID [0009-0002-5683-5966](https://orcid.org/0009-0002-5683-5966)
 
 Version 2.3.0 · Code and data: [github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE](https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE)  
-Version 1.1 is archived on Zenodo, DOI [10.5281/zenodo.21761320](https://doi.org/10.5281/zenodo.21761320), and posted as an EarthArXiv preprint. Its main claim was later withdrawn (see Corrections and version history).
+Version 2.3.0 is archived on Zenodo, DOI [10.5281/zenodo.25471867](https://doi.org/10.5281/zenodo.25471867), and posted as an EarthArXiv preprint. The earlier version 1.1 is archived under DOI [10.5281/zenodo.21761320](https://doi.org/10.5281/zenodo.21761320). Its main claim was later withdrawn (see Corrections and version history).
 
 ## Highlights
 

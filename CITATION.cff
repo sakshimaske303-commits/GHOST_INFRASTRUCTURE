@@ -10,9 +10,9 @@ repository-code: "https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE
 url: "https://github.com/sakshimaske303-commits/GHOST_INFRASTRUCTURE"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.21761320"
-    description: "Zenodo archive of GHOST INFRASTRUCTURE v1.1.0"
-doi: "10.5281/zenodo.21761320"
+    value: "10.5281/zenodo.25471867"
+    description: "Zenodo archive of GHOST INFRASTRUCTURE v2.3.0"
+doi: "10.5281/zenodo.25471867"
 abstract: >-
   Asks whether residents who live near the historical coal mines and worker
   colonies of Bochum and Essen (Ruhr, Germany) are more or less likely than
@@ -43,4 +43,4 @@ keywords:
   - network analysis
 license: MIT
 version: 2.3.0
-date-released: "2026-12-17"
+date-released: "2026-12-21"

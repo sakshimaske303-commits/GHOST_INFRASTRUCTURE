@@ -54,7 +54,7 @@ st.markdown(
                 </div>
             </div>
         </a>
-        <a href="https://doi.org/10.5281/zenodo.21761320" target="_blank" class="doi-badge-link" style="text-decoration:none;">
+        <a href="https://doi.org/10.5281/zenodo.25471867" target="_blank" class="doi-badge-link" style="text-decoration:none;">
             <div class="doi-badge-card" style="
                 display:flex; align-items:center; gap:18px;
                 background: linear-gradient(145deg, {PALETTE['bg_sidebar']}, {PALETTE['bg_main']});
@@ -69,7 +69,7 @@ st.markdown(
                         <span style="opacity:0.8; font-size:0.95rem;">↗</span>
                     </div>
                     <div style="color:{PALETTE['text_primary']}; font-family:'Bitter',serif; font-weight:900; font-size:1.35rem; margin-top:2px;">
-                        DOI: 10.5281/zenodo.21761320
+                        DOI: 10.5281/zenodo.25471867
                     </div>
                 </div>
             </div>
